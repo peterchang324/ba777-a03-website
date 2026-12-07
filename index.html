@@ -1,0 +1,3743 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111820'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-weight='700' font-size='13' fill='%23f4efe6'%3EA03%3C/text%3E%3C/svg%3E">
+<title>Public Tuition &amp; Local Wages (2020–26) — BA 777 · Team 3</title>
+<meta name="description" content="Interactive 51-state atlas, Q1–Q8 research lab, affordability simulator, and BigQuery/Tableau ERD for Boston University Questrom BA 777 Project A03 (Team 3).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  --paper: #f4efe6;
+  --paper-alt: #ece5d8;
+  --paper-deep: #e2d9c8;
+  --surface: #fcfaf5;
+  --surface-elev: #ffffff;
+  --ink: #111820;
+  --ink-2: #36414d;
+  --muted: #5d6875;
+  --faint: #848e99;
+  --rule: #d5cdbe;
+  --rule-strong: #b4a996;
+  --vermilion: #c03329;
+  --vermilion-soft: rgba(192, 51, 41, 0.11);
+  --viridian: #156a61;
+  --viridian-soft: rgba(21, 106, 97, 0.11);
+  --ochre: #b07412;
+  --ochre-soft: rgba(176, 116, 18, 0.12);
+  --navy: #19385a;
+  --navy-soft: rgba(25, 56, 90, 0.1);
+  --callout-bg: #131c26;
+  --callout-ink: #f3efe6;
+  --callout-muted: #b7c2ce;
+  --glow-rgb: 192, 51, 41;
+  --shadow-sm: 0 1px 2px rgba(17, 24, 32, 0.05);
+  --shadow-md: 0 10px 28px -16px rgba(17, 24, 32, 0.24), 0 1px 3px rgba(17, 24, 32, 0.06);
+  --shadow-lg: 0 24px 54px -24px rgba(17, 24, 32, 0.34), 0 2px 6px rgba(17, 24, 32, 0.08);
+  --font-serif: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --radius: 8px;
+  --radius-lg: 14px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #0d1116;
+  --paper-alt: #141a22;
+  --paper-deep: #1b232e;
+  --surface: #131921;
+  --surface-elev: #19212c;
+  --ink: #f0ece3;
+  --ink-2: #ced5de;
+  --muted: #93a0ae;
+  --faint: #677483;
+  --rule: #25303d;
+  --rule-strong: #39485a;
+  --vermilion: #e86258;
+  --vermilion-soft: rgba(232, 98, 88, 0.16);
+  --viridian: #41b89e;
+  --viridian-soft: rgba(65, 184, 158, 0.15);
+  --ochre: #e0aa45;
+  --ochre-soft: rgba(224, 170, 69, 0.16);
+  --navy: #7ca8db;
+  --navy-soft: rgba(124, 168, 219, 0.15);
+  --callout-bg: #17202b;
+  --callout-ink: #f4f0e7;
+  --callout-muted: #9fb0c2;
+  --glow-rgb: 232, 98, 88;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 14px 36px -18px rgba(0, 0, 0, 0.7), 0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 28px 64px -24px rgba(0, 0, 0, 0.85), 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 15.5px;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  transition: background-color 0.35s var(--ease-out), color 0.35s var(--ease-out);
+}
+
+/* Tactile fine archival grain overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 900;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+[data-theme="dark"] body::before { opacity: 0.045; }
+
+a { color: var(--navy); text-underline-offset: 3px; }
+button, select, input { font: inherit; color: inherit; }
+h1, h2, h3, h4 { font-family: var(--font-serif); font-weight: 600; color: var(--ink); margin: 0; letter-spacing: -0.02em; line-height: 1.12; }
+.mono, .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+@media (max-width: 640px) { .wrap { padding: 0 18px; } }
+
+/* Custom Editorial Telemetry Cursor (desktop pointer only) */
+.cursor-ring, .cursor-tag {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0;
+  transition: opacity 0.25s ease, width 0.22s var(--ease-out), height 0.22s var(--ease-out), border-color 0.2s ease, background-color 0.2s ease;
+  will-change: transform;
+}
+.cursor-ring {
+  width: 28px;
+  height: 28px;
+  margin: -14px 0 0 -14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--vermilion);
+  background: transparent;
+}
+.cursor-ring.active { opacity: 0.85; }
+.cursor-ring.hover-link {
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  background: var(--vermilion-soft);
+  border-color: var(--vermilion);
+}
+.cursor-ring.hover-data {
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border-style: dashed;
+  border-color: var(--ink);
+}
+.cursor-ring.pressed { transform-origin: center; background: var(--vermilion-soft); }
+.cursor-tag {
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: var(--shadow-sm);
+}
+.cursor-tag.show { opacity: 0.94; }
+@media (hover: none), (pointer: coarse) { .cursor-ring, .cursor-tag { display: none !important; } }
+
+/* Floating Chart / Map Hover HUD */
+.hud-tip {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9500;
+  pointer-events: none;
+  opacity: 0;
+  min-width: 215px;
+  max-width: 290px;
+  padding: 12px 14px;
+  background: var(--callout-bg);
+  color: var(--callout-ink);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  box-shadow: var(--shadow-lg);
+  font-size: 12.5px;
+  line-height: 1.45;
+  transition: opacity 0.15s ease;
+  will-change: transform;
+}
+.hud-tip.show { opacity: 1; }
+.hud-tip .ht-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; border-bottom: 1px solid rgba(255,255,255,0.14); padding-bottom: 6px; margin-bottom: 7px; }
+.hud-tip .ht-title { font-family: var(--font-serif); font-size: 16px; font-weight: 600; color: #fff; }
+.hud-tip .ht-badge { font-family: var(--font-mono); font-size: 10.5px; font-weight: 600; padding: 2px 6px; border-radius: 4px; background: rgba(255,255,255,0.12); color: #e2e8f0; }
+.hud-tip .ht-row { display: flex; justify-content: space-between; gap: 12px; margin: 3px 0; color: var(--callout-muted); }
+.hud-tip .ht-row b { font-family: var(--font-mono); color: #fff; font-weight: 600; }
+.hud-tip .ht-foot { margin-top: 7px; padding-top: 6px; border-top: 1px dashed rgba(255,255,255,0.14); font-size: 11px; color: #9ab0c4; }
+
+/* Sticky Masthead + Reading Wire */
+.masthead {
+  position: sticky;
+  top: 0;
+  z-index: 500;
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--rule);
+}
+.read-wire {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--vermilion), var(--ochre), var(--viridian));
+  pointer-events: none;
+  transition: width 0.08s linear;
+}
+.mast-in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 0;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--ink);
+  flex-shrink: 0;
+}
+.brand-mark {
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--paper);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  transition: transform 0.25s var(--ease-spring), background 0.25s ease;
+}
+.brand:hover .brand-mark { transform: rotate(-6deg) scale(1.06); background: var(--vermilion); color: #fff; }
+.brand-txt { display: flex; flex-direction: column; line-height: 1.1; }
+.brand-txt b { font-family: var(--font-serif); font-size: 16.5px; font-weight: 700; }
+.brand-txt span { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nav::-webkit-scrollbar { display: none; }
+.nav a {
+  position: relative;
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 11px;
+  border-radius: 6px;
+  white-space: nowrap;
+  transition: color 0.18s ease, background 0.18s ease;
+}
+.nav a:hover { color: var(--ink); background: var(--paper-alt); }
+.nav a.active { color: var(--ink); background: var(--paper-deep); }
+.nav a.active::after {
+  content: "";
+  position: absolute;
+  left: 11px;
+  right: 11px;
+  bottom: 3px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--vermilion);
+}
+
+.mast-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.cmd-btn, .theme-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--rule-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.2s var(--ease-spring), background 0.2s ease;
+}
+.cmd-btn:hover, .theme-btn:hover { border-color: var(--ink); background: var(--surface-elev); }
+.cmd-btn kbd {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--paper-alt);
+  border: 1px solid var(--rule);
+  color: var(--muted);
+}
+@media (max-width: 960px) { .cmd-btn span.lbl { display: none; } }
+@media (max-width: 720px) { .nav { display: none; } }
+
+/* Interactive Specular Spotlight Surface */
+.tactile {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.28s var(--ease-out), box-shadow 0.28s var(--ease-out), border-color 0.22s ease;
+}
+.tactile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(var(--glow-rgb), 0.11), transparent 62%);
+  transition: opacity 0.3s ease;
+}
+.tactile:hover::after { opacity: 1; }
+.tactile:hover { border-color: var(--rule-strong); box-shadow: var(--shadow-md); }
+
+/* HERO — Broadsheet + Live 51-State Physics Canvas */
+.hero {
+  position: relative;
+  padding: 46px 0 36px;
+  border-bottom: 1px solid var(--rule);
+  overflow: hidden;
+}
+.hero-grid-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--rule) 42%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--rule) 42%, transparent) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 85% 75% at 62% 35%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 62% 35%, #000 35%, transparent 100%);
+}
+.hero-top {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 32px;
+  align-items: center;
+}
+@media (max-width: 960px) { .hero-top { grid-template-columns: 1fr; } }
+
+.issue-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--vermilion);
+  margin-bottom: 16px;
+}
+.issue-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--vermilion);
+  box-shadow: 0 0 0 4px var(--vermilion-soft);
+  animation: pulseDot 2.2s infinite;
+}
+@keyframes pulseDot {
+  0%, 100% { box-shadow: 0 0 0 3px var(--vermilion-soft); }
+  50% { box-shadow: 0 0 0 7px transparent; }
+}
+.hero h1 {
+  font-size: clamp(36px, 5vw, 60px);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.028em;
+  margin-bottom: 18px;
+}
+.hero h1 em {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--vermilion);
+  background: linear-gradient(transparent 72%, var(--vermilion-soft) 72%);
+  padding: 0 4px;
+}
+.hero-lede {
+  font-size: 16.5px;
+  line-height: 1.68;
+  color: var(--ink-2);
+  max-width: 54ch;
+  margin: 0 0 24px;
+}
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.btn-primary, .btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.22s var(--ease-spring), background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.btn-primary {
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: var(--shadow-sm);
+}
+.btn-primary:hover { background: var(--vermilion); color: #fff; box-shadow: var(--shadow-md); }
+.btn-ghost {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--rule-strong);
+}
+.btn-ghost:hover { border-color: var(--ink); background: var(--surface-elev); }
+
+.byline-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--rule-strong);
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.byline-strip b { color: var(--ink); font-weight: 600; }
+
+/* Hero Interactive 51-State Stage */
+.hero-stage {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: 16px 16px 12px;
+}
+.stage-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.stage-title {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.stage-pills { display: flex; gap: 4px; background: var(--paper-alt); padding: 3px; border-radius: 999px; border: 1px solid var(--rule); }
+.stage-pill {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.stage-pill.active { background: var(--ink); color: var(--paper); }
+#heroCanvas {
+  width: 100%;
+  height: 318px;
+  display: block;
+  border-radius: 8px;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  cursor: crosshair;
+}
+.stage-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 9px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.stage-foot .legend { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.dot-swatch { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
+
+/* Executive Callout Banner + 4 Interactive KPI Tiles */
+.kpi-strip {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-top: 28px;
+}
+@media (max-width: 960px) { .kpi-strip { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .kpi-strip { grid-template-columns: 1fr; } }
+.kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--navy);
+  border-radius: var(--radius);
+  padding: 16px 18px 18px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+}
+.kpi-card[data-accent="vermilion"] { border-top-color: var(--vermilion); }
+.kpi-card[data-accent="ochre"] { border-top-color: var(--ochre); }
+.kpi-card[data-accent="viridian"] { border-top-color: var(--viridian); }
+.kpi-top { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.kpi-arrow { opacity: 0.45; transition: transform 0.22s var(--ease-spring), opacity 0.2s; }
+.kpi-card:hover .kpi-arrow { opacity: 1; transform: translate(3px, -3px); }
+.kpi-val {
+  font-family: var(--font-serif);
+  font-size: clamp(32px, 3.2vw, 42px);
+  font-weight: 600;
+  line-height: 1.08;
+  margin: 8px 0 6px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.kpi-val small { font-family: var(--font-mono); font-size: 16px; color: var(--faint); font-weight: 500; }
+.kpi-desc { font-size: 13px; color: var(--muted); margin: 0; line-height: 1.48; }
+.kpi-spark { height: 26px; margin-top: 12px; display: flex; align-items: flex-end; gap: 3px; }
+.kpi-spark i { flex: 1; background: var(--paper-deep); border-radius: 2px 2px 0 0; transition: background 0.2s ease, transform 0.2s ease; }
+.kpi-card:hover .kpi-spark i:last-child { background: var(--vermilion); }
+
+/* Live Interactive Financial-Style State Ticker */
+.ticker-wrap {
+  background: var(--callout-bg);
+  color: var(--callout-ink);
+  border-bottom: 1px solid var(--rule);
+  overflow: hidden;
+  position: relative;
+}
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: tickerScroll 44s linear infinite;
+}
+.ticker-wrap:hover .ticker-track { animation-play-state: paused; }
+@keyframes tickerScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.tick-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 22px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--callout-muted);
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  background: transparent;
+  border-top: none;
+  border-bottom: none;
+  border-left: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+.tick-item:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
+.tick-item b { color: #fff; }
+.tick-item .up { color: #ff867c; }
+.tick-item .ok { color: #6ae0c2; }
+.tick-item .gold { color: #f2c464; }
+
+/* Sections */
+section.band {
+  padding: 68px 0;
+  border-bottom: 1px solid var(--rule);
+  scroll-margin-top: 66px;
+}
+.sec-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+.sec-head-left { max-width: 720px; }
+.sec-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--vermilion);
+  margin-bottom: 8px;
+}
+.sec-head h2 { font-size: clamp(27px, 3.3vw, 38px); }
+.sec-head p { color: var(--muted); margin: 10px 0 0; font-size: 15.5px; }
+
+/* SECTION 01: 51-STATE INTERACTIVE US ATLAS + DUEL */
+.atlas-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+.metric-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.pill-btn {
+  border: 1px solid var(--rule-strong);
+  background: var(--surface);
+  color: var(--ink-2);
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s var(--ease-out);
+}
+.pill-btn:hover { border-color: var(--ink); color: var(--ink); transform: translateY(-1px); }
+.pill-btn.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+.atlas-grid {
+  display: grid;
+  grid-template-columns: 1.38fr 0.62fr;
+  gap: 22px;
+  align-items: start;
+}
+@media (max-width: 980px) { .atlas-grid { grid-template-columns: 1fr; } }
+
+.map-card {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  padding: 20px 20px 16px;
+  box-shadow: var(--shadow-sm);
+}
+.map-legend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.legend-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+.legend-grad {
+  width: 140px;
+  height: 9px;
+  border-radius: 99px;
+  border: 1px solid var(--rule);
+}
+
+/* 12-column US Tile Grid Cartogram */
+.us-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 6px;
+  user-select: none;
+}
+@media (max-width: 560px) { .us-grid { gap: 4px; } }
+.us-grid:hover .st-tile:not(:hover):not(.pinned-a):not(.pinned-b) { opacity: 0.72; }
+.st-tile {
+  aspect-ratio: 1 / 0.96;
+  border-radius: 7px;
+  border: 1px solid rgba(17, 24, 32, 0.14);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  padding: 2px;
+  transition: transform 0.22s var(--ease-spring), box-shadow 0.22s ease, border-color 0.18s ease, background-color 0.35s ease, opacity 0.22s ease;
+}
+.st-tile .code { font-family: var(--font-mono); font-size: 12px; font-weight: 700; line-height: 1.05; }
+.st-tile .val { font-family: var(--font-mono); font-size: 9.2px; opacity: 0.88; margin-top: 2px; }
+@media (max-width: 600px) { .st-tile .code { font-size: 10px; } .st-tile .val { display: none; } }
+.st-tile:hover {
+  transform: translateY(-4px) scale(1.1);
+  z-index: 20;
+  box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.42);
+  border-color: var(--ink);
+}
+.st-tile.pinned-a { outline: 2.5px solid var(--ink); outline-offset: 2px; z-index: 10; }
+.st-tile.pinned-b { outline: 2.5px dashed var(--vermilion); outline-offset: 2px; z-index: 10; }
+.st-tile .pin-dot {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 1.5px rgba(0,0,0,0.45);
+}
+
+/* Live State Dossier & Duel Sidebar */
+.dossier {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+}
+.dos-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding-bottom: 14px; border-bottom: 1px solid var(--rule); }
+.dos-name { font-family: var(--font-serif); font-size: 26px; font-weight: 600; line-height: 1.08; }
+.dos-sub { font-family: var(--font-mono); font-size: 11px; color: var(--muted); margin-top: 4px; }
+.dos-badge {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: var(--paper-alt);
+  border: 1px solid var(--rule);
+  white-space: nowrap;
+}
+.dos-kpis {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 14px 0;
+}
+.dos-k {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 10px 11px;
+}
+.dos-k label { display: block; font-size: 10.5px; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.dos-k strong { display: block; font-family: var(--font-mono); font-size: 18px; font-weight: 700; margin-top: 2px; color: var(--ink); }
+.dos-k span { font-size: 11px; color: var(--muted); }
+.dos-spark-box { background: var(--paper); border: 1px solid var(--rule); border-radius: 8px; padding: 10px 12px; margin-bottom: 14px; }
+.dos-spark-box svg { width: 100%; height: auto; display: block; }
+.duel-bar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding-top: 12px;
+  border-top: 1px dashed var(--rule-strong);
+}
+.duel-bar select {
+  flex: 1;
+  min-width: 0;
+  padding: 7px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--rule-strong);
+  background: var(--paper);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.duel-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 12px; }
+.duel-table th, .duel-table td { padding: 6px 5px; border-bottom: 1px solid var(--rule); text-align: right; font-family: var(--font-mono); }
+.duel-table th:first-child, .duel-table td:first-child { text-align: left; font-family: var(--font-sans); color: var(--muted); font-weight: 500; }
+.duel-win { color: var(--viridian); font-weight: 700; }
+.duel-lose { color: var(--vermilion); font-weight: 700; }
+
+/* SECTION 02: FINDINGS BENTO WITH MICRO-PLAYABLES */
+.bento {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 20px;
+}
+@media (max-width: 900px) { .bento { grid-template-columns: 1fr; } }
+.bento-card {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  padding: 26px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.bento-side { display: grid; gap: 20px; }
+.bento-num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--vermilion);
+}
+.bento-card h3 { font-size: 23px; }
+.bento-card p { margin: 0; color: var(--ink-2); font-size: 14.5px; }
+.mini-lab {
+  margin-top: auto;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+.mini-lab-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); }
+.mini-lab-head b { color: var(--ink); font-size: 14px; }
+.gap-bars { display: grid; gap: 8px; }
+.gbar-row { display: grid; grid-template-columns: 64px 1fr 68px; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 12px; }
+.gbar-track { height: 12px; background: var(--paper-deep); border-radius: 99px; overflow: hidden; }
+.gbar-fill { height: 100%; border-radius: 99px; transition: width 0.35s var(--ease-out); }
+.exc-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.exc-pill {
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--vermilion);
+  background: var(--vermilion-soft);
+  color: var(--vermilion);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-spring), background 0.2s, color 0.2s;
+}
+.exc-pill:hover { background: var(--vermilion); color: #fff; transform: translateY(-2px); }
+
+/* SECTION 03: Q1-Q8 INTERACTIVE RESEARCH LAB */
+.q-rail {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 18px;
+}
+@media (max-width: 900px) { .q-rail { grid-template-columns: repeat(4, 1fr); } }
+@media (max-width: 480px) { .q-rail { grid-template-columns: repeat(2, 1fr); } }
+.q-tab {
+  text-align: left;
+  padding: 11px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  cursor: pointer;
+  transition: all 0.22s var(--ease-out);
+}
+.q-tab:hover { border-color: var(--ink); transform: translateY(-2px); }
+.q-tab.active { background: var(--callout-bg); color: var(--callout-ink); border-color: var(--callout-bg); box-shadow: var(--shadow-md); }
+.q-tab .qt-id { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--vermilion); display: block; }
+.q-tab.active .qt-id { color: #ff867c; }
+.q-tab .qt-sub { font-size: 12px; font-weight: 600; display: block; margin-top: 2px; line-height: 1.25; }
+
+.q-stage {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: 28px;
+}
+@media (max-width: 640px) { .q-stage { padding: 18px; } }
+.q-layout {
+  display: grid;
+  grid-template-columns: 1.48fr 0.52fr;
+  gap: 28px;
+  align-items: start;
+}
+@media (max-width: 960px) { .q-layout { grid-template-columns: 1fr; } }
+.q-meta-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 8px; }
+.q-chip {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 5px;
+  background: var(--vermilion-soft);
+  color: var(--vermilion);
+}
+.q-lead { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); }
+.q-stage h3 { font-size: clamp(22px, 2.4vw, 29px); margin-bottom: 8px; }
+.q-body { color: var(--ink-2); font-size: 14.5px; margin: 0 0 16px; max-width: 66ch; }
+
+.chart-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.seg-group { display: inline-flex; background: var(--paper-alt); border: 1px solid var(--rule); border-radius: 8px; padding: 3px; gap: 2px; }
+.seg-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.seg-btn.active { background: var(--ink); color: var(--paper); }
+.chart-select {
+  padding: 6px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--rule-strong);
+  background: var(--paper);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.chart-canvas {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 16px 14px 12px;
+  position: relative;
+  overflow-x: auto;
+}
+.chart-canvas svg { width: 100%; height: auto; display: block; overflow: visible; }
+.svg-axis { font-family: var(--font-mono); font-size: 10.5px; fill: var(--muted); paint-order: stroke; stroke: var(--paper); stroke-width: 3.5px; stroke-linejoin: round; }
+.svg-label { font-family: var(--font-sans); font-size: 11.5px; font-weight: 600; fill: var(--ink); paint-order: stroke; stroke: var(--paper); stroke-width: 3.5px; stroke-linejoin: round; }
+.svg-grid { stroke: var(--rule); stroke-width: 1; stroke-dasharray: 2 3; }
+.svg-dot { cursor: pointer; transition: r 0.18s var(--ease-spring), opacity 0.18s ease, stroke-width 0.18s; }
+.svg-dot:hover { stroke: var(--ink); stroke-width: 2.4; }
+.svg-bar { cursor: pointer; transition: opacity 0.18s ease, filter 0.18s ease; }
+.svg-bar:hover { filter: brightness(1.08); }
+.svg-xhair { pointer-events: none; stroke: var(--vermilion); stroke-width: 1; stroke-dasharray: 3 3; opacity: 0; transition: opacity 0.12s ease; }
+
+/* Tactile Press Ripple Wave */
+.ink-ripple {
+  position: fixed;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border-radius: 50%;
+  border: 1.5px solid var(--vermilion);
+  pointer-events: none;
+  z-index: 9400;
+  animation: inkWave 0.55s var(--ease-out) forwards;
+}
+@keyframes inkWave {
+  0% { transform: scale(0.5); opacity: 0.78; }
+  100% { transform: scale(4.2); opacity: 0; }
+}
+.tilt-card { transform-style: preserve-3d; will-change: transform; }
+
+.q-aside { display: flex; flex-direction: column; gap: 14px; }
+.insight-card {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--ochre);
+  border-radius: 10px;
+  padding: 18px;
+}
+.insight-card h4 { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ochre); margin-bottom: 10px; }
+.insight-card ul { margin: 0; padding-left: 18px; font-size: 13.8px; color: var(--ink-2); }
+.insight-card li { margin: 8px 0; }
+.insight-card li b { color: var(--ink); }
+.sql-box {
+  background: var(--callout-bg);
+  color: var(--callout-ink);
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+.sql-box summary {
+  cursor: pointer;
+  padding: 11px 14px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #b7c6d8;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.sql-box pre {
+  margin: 0;
+  padding: 0 14px 14px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.5;
+  color: #dfe9f3;
+  overflow-x: auto;
+  white-space: pre-wrap;
+}
+
+/* SECTION 04: SPOTLIGHT EDITORIAL DECK */
+.spot-controls { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+.spot-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.spot-card {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: 32px;
+  display: grid;
+  grid-template-columns: 270px 1fr;
+  gap: 32px;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+@media (max-width: 780px) { .spot-card { grid-template-columns: 1fr; gap: 20px; padding: 22px; } }
+.spot-prog { position: absolute; bottom: 0; left: 0; height: 3px; background: var(--vermilion); width: 0%; }
+.spot-vis {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  padding: 18px;
+  text-align: center;
+}
+.spot-big { font-family: var(--font-serif); font-size: 50px; font-weight: 600; line-height: 1; color: var(--vermilion); font-variant-numeric: tabular-nums; }
+.spot-cap { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-top: 6px; }
+.spot-txt h3 { font-size: 26px; margin-bottom: 10px; }
+.spot-txt p { color: var(--ink-2); margin: 0 0 16px; font-size: 15px; }
+.spot-facts { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+.spot-fact { background: var(--paper); border: 1px solid var(--rule); border-radius: 7px; padding: 7px 11px; font-family: var(--font-mono); font-size: 12px; }
+
+/* SECTION 05: INTERACTIVE AFFORDABILITY SIMULATOR */
+.preset-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+}
+.preset-label { font-family: var(--font-mono); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-right: 4px; }
+.sim-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+@media (max-width: 900px) { .sim-grid { grid-template-columns: 1fr; } }
+.sim-card {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+}
+.sim-card h3 { font-size: 22px; margin-bottom: 4px; }
+.sim-card .sub { color: var(--muted); font-size: 13.5px; margin: 0 0 16px; }
+.slider-field { margin: 14px 0; }
+.slider-field label { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; font-weight: 600; margin-bottom: 7px; }
+.slider-field output { font-family: var(--font-mono); font-size: 15px; font-weight: 700; color: var(--vermilion); }
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 7px;
+  border-radius: 99px;
+  background: var(--paper-deep);
+  outline: none;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 3px solid var(--surface);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+  transition: transform 0.18s var(--ease-spring), background 0.18s;
+}
+input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.2); background: var(--vermilion); }
+
+.input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0; }
+.num-input label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+.num-input input {
+  width: 100%;
+  padding: 9px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--rule-strong);
+  background: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 600;
+}
+.num-input input:focus { outline: 2px solid var(--vermilion); outline-offset: 1px; }
+
+.sim-output {
+  margin-top: auto;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+.sim-out-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.sim-big { font-family: var(--font-serif); font-size: 38px; font-weight: 600; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.sim-rank { font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; padding: 4px 9px; border-radius: 99px; background: var(--paper-deep); }
+.rank-strip { position: relative; height: 34px; margin: 12px 0 6px; }
+.rank-strip svg { width: 100%; height: 34px; display: block; overflow: visible; }
+.sim-note { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
+
+/* SECTION 06: INTERACTIVE ERD & PIPELINE */
+.erd-card {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  padding: 26px;
+  margin-bottom: 22px;
+}
+.erd-flow {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-top: 18px;
+  position: relative;
+}
+@media (max-width: 920px) { .erd-flow { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .erd-flow { grid-template-columns: 1fr; } }
+.erd-node {
+  text-align: left;
+  background: var(--paper);
+  border: 1.5px solid var(--rule);
+  border-radius: 10px;
+  padding: 16px;
+  cursor: pointer;
+  transition: all 0.22s var(--ease-out);
+  position: relative;
+}
+.erd-node:hover { border-color: var(--ink); transform: translateY(-3px); box-shadow: var(--shadow-sm); }
+.erd-node.active { border-color: var(--vermilion); background: var(--surface-elev); box-shadow: var(--shadow-md); }
+.erd-step { font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; color: var(--vermilion); text-transform: uppercase; letter-spacing: 0.08em; }
+.erd-node h4 { font-family: var(--font-sans); font-size: 15px; font-weight: 700; margin: 5px 0 4px; }
+.erd-node .erd-rows { font-family: var(--font-mono); font-size: 12px; color: var(--viridian); font-weight: 700; }
+.erd-node p { font-size: 12.5px; color: var(--muted); margin: 6px 0 0; line-height: 1.45; }
+
+.erd-inspector {
+  margin-top: 16px;
+  background: var(--callout-bg);
+  color: var(--callout-ink);
+  border-radius: 10px;
+  padding: 18px 20px;
+  font-size: 13px;
+}
+.erd-insp-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; border-bottom: 1px solid rgba(255,255,255,0.12); padding-bottom: 10px; margin-bottom: 12px; }
+.erd-insp-table { width: 100%; border-collapse: collapse; font-family: var(--font-mono); font-size: 11.5px; }
+.erd-insp-table th { text-align: left; color: #9ab0c4; padding: 6px 8px; border-bottom: 1px solid rgba(255,255,255,0.12); }
+.erd-insp-table td { padding: 6px 8px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #eef3f8; }
+
+.method-cols { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 22px; }
+@media (max-width: 860px) { .method-cols { grid-template-columns: 1fr; } }
+.info-card {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  padding: 24px 26px;
+}
+.info-card h3 { font-size: 21px; margin-bottom: 14px; }
+.team-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+@media (max-width: 520px) { .team-grid { grid-template-columns: 1fr; } }
+.member-pill {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 11px 13px;
+}
+.member-pill b { display: block; font-size: 14px; color: var(--ink); }
+.member-pill span { font-size: 12px; color: var(--muted); display: block; margin-top: 2px; }
+
+/* SECTION 07: FILES & COMPLIANCE */
+.files-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+@media (max-width: 860px) { .files-grid { grid-template-columns: 1fr; } }
+.file-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule);
+  text-decoration: none;
+  color: var(--ink);
+  transition: padding-left 0.2s var(--ease-out);
+}
+.file-row:hover { padding-left: 6px; color: var(--vermilion); }
+.file-row:last-child { border-bottom: none; }
+.file-row small { display: block; font-size: 12px; color: var(--muted); }
+details.prompt-acc {
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--surface);
+  margin: 8px 0;
+  transition: border-color 0.2s;
+}
+details.prompt-acc[open] { border-color: var(--ink); }
+details.prompt-acc summary {
+  cursor: pointer;
+  padding: 12px 16px;
+  font-weight: 600;
+  font-size: 13.5px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  list-style: none;
+}
+details.prompt-acc blockquote {
+  margin: 0;
+  padding: 0 16px 14px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+}
+
+/* Command Palette Modal (⌘K State Search) */
+.cmd-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9800;
+  background: rgba(13, 17, 22, 0.56);
+  backdrop-filter: blur(6px);
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 11vh;
+}
+.cmd-backdrop.open { display: flex; }
+.cmd-modal {
+  width: min(560px, 92vw);
+  background: var(--surface-elev);
+  border: 1px solid var(--rule-strong);
+  border-radius: 14px;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+.cmd-input-wrap { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--rule); }
+.cmd-input-wrap input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-size: 15.5px;
+  outline: none;
+  color: var(--ink);
+}
+.cmd-results { max-height: 340px; overflow-y: auto; padding: 6px; }
+.cmd-item {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  border: none;
+  background: transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.14s ease;
+}
+.cmd-item:hover, .cmd-item.sel { background: var(--paper-alt); }
+.cmd-item b { font-size: 14px; color: var(--ink); }
+.cmd-item span { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); }
+
+/* Scroll Reveal */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.65s var(--ease-out), transform 0.65s var(--ease-out); }
+.reveal.in { opacity: 1; transform: none; }
+
+footer {
+  padding: 36px 0 54px;
+  color: var(--muted);
+  font-size: 13px;
+}
+footer .foot-in { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; flex-wrap: wrap; }
+footer b { color: var(--ink); }
+
+</style>
+</head>
+<body>
+<div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+<div class="cursor-tag" id="cursorTag" aria-hidden="true"></div>
+<div class="hud-tip" id="hudTip" role="status" aria-live="polite"></div>
+
+<!-- ⌘K State Quick-Finder Modal -->
+<div class="cmd-backdrop" id="cmdBackdrop" role="dialog" aria-modal="true" aria-label="Search any U.S. state or DC">
+  <div class="cmd-modal">
+    <div class="cmd-input-wrap">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--vermilion)" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+      <input type="text" id="cmdInput" placeholder="Jump to any of the 51 places (e.g. Massachusetts, Missouri, PA)…" autocomplete="off">
+      <kbd class="mono" style="font-size:11px;color:var(--muted)">ESC</kbd>
+    </div>
+    <div class="cmd-results" id="cmdResults"></div>
+  </div>
+</div>
+
+<!-- Sticky Editorial Masthead -->
+<header class="masthead">
+  <div class="read-wire" id="readWire"></div>
+  <div class="wrap mast-in">
+    <a class="brand" href="#overview" data-cursor="TOP">
+      <span class="brand-mark">A03</span>
+      <span class="brand-txt">
+        <b>BA 777 · Team 3</b>
+        <span>BU Questrom · Tuition vs Wages</span>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="Primary sections">
+      <a href="#overview" class="active">Overview</a>
+      <a href="#atlas">51-State Atlas</a>
+      <a href="#findings">Findings</a>
+      <a href="#explorer">Q1–Q8 Lab</a>
+      <a href="#spotlight">Spotlight</a>
+      <a href="#calculator">Simulator</a>
+      <a href="#method">ERD &amp; Method</a>
+      <a href="#files">Files</a>
+    </nav>
+
+    <div class="mast-actions">
+      <button class="cmd-btn magnetic" id="openCmd" type="button" data-cursor="FIND STATE">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+        <span class="lbl">Find State</span><kbd>⌘K</kbd>
+      </button>
+      <button class="theme-btn magnetic" id="themeToggle" type="button" aria-label="Switch paper or dark theme" data-cursor="THEME">
+        <span id="themeIcon">◐</span><span id="themeLabel">Ink</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="overview">
+    <div class="hero-grid-bg" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="hero-top">
+        <div>
+          <div class="issue-line">
+            <span class="issue-dot"></span>
+            <span>Boston University · Questrom BA 777 · Analytics Project A03</span>
+          </div>
+          <h1>Public tuition rose. <em>Local pay rose faster</em> — in most states.</h1>
+          <p class="hero-lede">
+            Between <b>2020–21 and 2025–26</b>, we lined up published in-state tuition for public two- and four-year colleges against local BLS wages across all <b>50 states and DC</b>. On average, affordability improved — yet where you live and which tier you choose matter far more than the national headline.
+          </p>
+          <div class="hero-cta">
+            <a href="#atlas" class="btn-primary magnetic" data-cursor="EXPLORE MAP">Explore the 51-State Atlas →</a>
+            <a href="#explorer" class="btn-ghost magnetic" data-cursor="Q1–Q8">Open Q1–Q8 Research Lab</a>
+            <a href="#calculator" class="btn-ghost magnetic" data-cursor="SIMULATE">Run Your Budget</a>
+          </div>
+          <div class="byline-strip">
+            <span><b>Team 3:</b> Ateh Nji-Tanji · Chao Tsun Hsu (Sonic) · Fang Han Chang (Peter) · Jingjia Hao (Sally)</span>
+            <span><b>Data:</b> College Board CP-5 × BLS OEWS (May 2020–2025) · BigQuery + Tableau</span>
+          </div>
+        </div>
+
+        <!-- Live Interactive 51-State Physics Canvas -->
+        <div class="hero-stage tactile" data-cursor="HOVER DOTS">
+          <div class="stage-head">
+            <span class="stage-title" id="heroStageCaption">Live 51-Place Field · Move cursor to inspect</span>
+            <div class="stage-pills" role="tablist" aria-label="Hero field view">
+              <button class="stage-pill active" data-mode="burden" type="button">Burden</button>
+              <button class="stage-pill" data-mode="race" type="button">Growth Race</button>
+              <button class="stage-pill" data-mode="saving" type="button">2-Yr Saving</button>
+            </div>
+          </div>
+          <canvas id="heroCanvas" width="540" height="318" aria-label="Interactive scatter field of all 51 US places"></canvas>
+          <div class="stage-foot">
+            <div class="legend" id="heroLegend">
+              <span><i class="dot-swatch" style="background:var(--vermilion)"></i>High burden / Exception</span>
+              <span><i class="dot-swatch" style="background:var(--viridian)"></i>Lower burden / Pay won</span>
+            </div>
+            <span class="mono" style="font-size:10.5px">Click any state dot → Atlas</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Interactive KPI Cards -->
+      <div class="kpi-strip" role="list">
+        <div class="kpi-card tactile tilt-card reveal" role="listitem" data-jump-q="0" data-cursor="OPEN Q1">
+          <div class="kpi-top"><span>Q1 · Four-Year Gap</span><span class="kpi-arrow">↗</span></div>
+          <div class="kpi-val"><span class="count" data-to="6960" data-pre="$">$6,960</span></div>
+          <p class="kpi-desc">2025–26 gap between 4-year and 2-year average tuition — stretched <b>+$884 wider</b> from $6,076.</p>
+          <div class="kpi-spark" aria-hidden="true">
+            <i style="height:68%"></i><i style="height:72%"></i><i style="height:77%"></i><i style="height:84%"></i><i style="height:91%"></i><i style="height:100%"></i>
+          </div>
+        </div>
+
+        <div class="kpi-card tactile tilt-card reveal" role="listitem" data-accent="vermilion" data-jump-q="1" data-cursor="OPEN Q2">
+          <div class="kpi-top"><span>Q2 · Pay Lost Race</span><span class="kpi-arrow">↗</span></div>
+          <div class="kpi-val"><span class="count" data-to="5">5</span><small> / 51</small></div>
+          <p class="kpi-desc">Places where 4-year tuition beat wages. <b>Missouri</b> leads the pack by <b>+16.90 pp</b>.</p>
+          <div class="kpi-spark" aria-hidden="true">
+            <i style="height:12%"></i><i style="height:22%"></i><i style="height:34%"></i><i style="height:56%"></i><i style="height:100%;background:var(--vermilion)"></i>
+          </div>
+        </div>
+
+        <div class="kpi-card tactile tilt-card reveal" role="listitem" data-accent="ochre" data-jump-q="4" data-cursor="OPEN Q5">
+          <div class="kpi-top"><span>Q5 · Peak Burden</span><span class="kpi-arrow">↗</span></div>
+          <div class="kpi-val"><span class="count" data-to="34.19" data-dec="2">34.19</span><small>%</small></div>
+          <p class="kpi-desc">Share of median pay consumed by one year of tuition in <b>Pennsylvania</b> — vs <b>9.43%</b> in DC.</p>
+          <div class="kpi-spark" aria-hidden="true">
+            <i style="height:28%;background:var(--viridian)"></i><i style="height:44%"></i><i style="height:62%"></i><i style="height:82%"></i><i style="height:100%"></i>
+          </div>
+        </div>
+
+        <div class="kpi-card tactile tilt-card reveal" role="listitem" data-accent="viridian" data-jump-q="6" data-cursor="OPEN Q7">
+          <div class="kpi-top"><span>Q7 · 2-Year Saving</span><span class="kpi-arrow">↗</span></div>
+          <div class="kpi-val"><span class="count" data-to="6828" data-pre="$">$6,828</span></div>
+          <p class="kpi-desc">Median first-year savings starting at a 2-year college in-state. Up to <b>$12,135</b> in Connecticut.</p>
+          <div class="kpi-spark" aria-hidden="true">
+            <i style="height:25%"></i><i style="height:48%"></i><i style="height:62%"></i><i style="height:78%"></i><i style="height:100%;background:var(--viridian)"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIVE FINANCIAL-STYLE TICKER -->
+  <div class="ticker-wrap" aria-label="Verified state highlights ticker">
+    <div class="ticker-track" id="tickerTrack"></div>
+  </div>
+
+  <!-- SECTION 01: 51-STATE INTERACTIVE US ATLAS + STATE DUEL -->
+  <section class="band" id="atlas">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-head-left">
+          <span class="sec-kicker">01 · Interactive Geographic Explorer</span>
+          <h2>The 51-State Affordability Atlas</h2>
+          <p>Every tile is real verified data from our BigQuery table and Tableau extract. Hover to live-scan, click to pin a state dossier, or duel any two states side-by-side.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn-ghost magnetic" id="atlasRandomBtn" type="button" data-cursor="RANDOM DUEL">↻ Random State Duel</button>
+          <button class="btn-ghost magnetic" id="atlasSearchBtn" type="button" data-cursor="SEARCH">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+            Search State (⌘K)
+          </button>
+        </div>
+      </div>
+
+      <div class="atlas-controls reveal">
+        <div class="metric-pills" id="atlasMetrics" role="tablist" aria-label="Atlas color metric">
+          <button class="pill-btn active" data-metric="bm" type="button">Q5 · Median Burden (%)</button>
+          <button class="pill-btn" data-metric="gap" type="button">Q2 · Tuition − Wage Growth (pp)</button>
+          <button class="pill-btn" data-metric="sav" type="button">Q7 · 2-Year Saving ($)</button>
+          <button class="pill-btn" data-metric="sf4" type="button">Q8 · 450-Hr Shortfall ($)</button>
+          <button class="pill-btn" data-metric="t4" type="button">Q4 · 4-Year Tuition ($)</button>
+          <button class="pill-btn" data-metric="v4" type="button">Q3 · 4-Year Volatility (pp)</button>
+        </div>
+      </div>
+
+      <div class="atlas-grid reveal">
+        <div class="map-card tactile">
+          <div class="map-legend">
+            <span id="atlasMetricDesc"><b>Median-Pay Burden (2025–26):</b> Published 4-year tuition ÷ local annual median wage.</span>
+            <div class="legend-bar">
+              <span id="legMin">9.4%</span>
+              <span class="legend-grad" id="legGrad"></span>
+              <span id="legMax">34.2%</span>
+            </div>
+          </div>
+          <div class="us-grid" id="usGrid" data-cursor="INSPECT STATE"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:14px;font-size:11.5px;color:var(--muted)">
+            <span>Click any tile to pin as <b>State A</b> · Shift-click (or pick on right) to compare with <b>State B</b></span>
+            <span class="mono">N = 51 (4-yr) · N = 49 (2-yr; no AK/DC)</span>
+          </div>
+        </div>
+
+        <aside class="dossier tactile" id="stateDossier" aria-live="polite">
+          <!-- Populated dynamically by JS -->
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 02: FINDINGS BENTO WITH INTERACTIVE MICRO-LABS -->
+  <section class="band" id="findings">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-head-left">
+          <span class="sec-kicker">02 · Executive Findings</span>
+          <h2>Three realities behind the national average</h2>
+          <p>Drag the year scrubber, hover the five exceptions, or flip the work-test tier right inside each card.</p>
+        </div>
+      </div>
+
+      <div class="bento">
+        <!-- Finding 1 + Interactive 2020-2025 Year Scrubber -->
+        <article class="bento-card tactile reveal">
+          <span class="bento-num">Finding 01 · Q1 + Q7 — The Tier Gap</span>
+          <h3>The four-year premium stretched $884 wider in five years</h3>
+          <p>Between 2020–21 and 2025–26, average four-year tuition rose <b>+$1,461</b> (+13.7%) while two-year tuition rose <b>+$577</b> (+12.6%) — roughly <b>2.5× faster</b> in dollars. Starting in-state at a two-year college now saves a median <b>$6,828/year</b> (up to <b>$12,135</b> in Connecticut).</p>
+
+          <div class="mini-lab" data-cursor="SCRUB YEAR">
+            <div class="mini-lab-head">
+              <div style="display:flex;align-items:center;gap:8px">
+                <button class="seg-btn active" id="playYearsBtn" type="button" style="padding:3px 9px;font-size:11px">▶ Play</button>
+                <span>Year · <b id="scrubYearLbl">2025–26</b></span>
+              </div>
+              <span>Gap: <b id="scrubGapVal" style="color:var(--vermilion)">$6,960</b></span>
+            </div>
+            <div class="gap-bars">
+              <div class="gbar-row">
+                <span>4-Year</span>
+                <div class="gbar-track"><div class="gbar-fill" id="scrubBar4" style="width:100%;background:var(--navy)"></div></div>
+                <b id="scrubVal4">$12,100</b>
+              </div>
+              <div class="gbar-row">
+                <span>2-Year</span>
+                <div class="gbar-track"><div class="gbar-fill" id="scrubBar2" style="width:42%;background:var(--viridian)"></div></div>
+                <b id="scrubVal2">$5,140</b>
+              </div>
+            </div>
+            <div style="margin-top:12px">
+              <input type="range" id="yearScrubber" min="0" max="5" step="1" value="5" aria-label="Scrub academic year from 2020-21 to 2025-26">
+              <div class="mono" style="display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);margin-top:4px">
+                <span>2020–21</span><span>2021–22</span><span>2022–23</span><span>2023–24</span><span>2024–25</span><span>2025–26</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <div class="bento-side">
+          <!-- Finding 2 + Interactive 5 Exceptions Inspector -->
+          <article class="bento-card tactile reveal">
+            <span class="bento-num">Finding 02 · Q2 — The Five Exceptions</span>
+            <h3>Missouri breaks the national “pay won” story</h3>
+            <p>Local mean pay outgrew four-year tuition in <b>46 of 51</b> places. Only five places went the other way — click any exception below to inspect it in the Atlas:</p>
+            <div class="exc-pills" id="excPills"></div>
+            <div id="excDetail" class="mono" style="font-size:12px;color:var(--muted);margin-top:4px">
+              Missouri: Tuition +40.87% vs Wages +23.97% → <b style="color:var(--vermilion)">+16.90 pp gap</b>
+            </div>
+          </article>
+
+          <!-- Finding 3 + Interactive 450-Hr Tier Switcher -->
+          <article class="bento-card tactile reveal">
+            <span class="bento-num">Finding 03 · Q8 — The 450-Hour Campus Job</span>
+            <h3>A campus job covers two-year everywhere — four-year falls short in 12 states</h3>
+            <p>At <b>15 hrs/wk × 30 wks (450 hrs)</b> on the local average hourly wage (gross), coverage splits sharply by tier.</p>
+            <div class="mini-lab">
+              <div class="mini-lab-head">
+                <div class="seg-group" id="findingWorkSeg">
+                  <button class="seg-btn active" data-tier="4yr" type="button">4-Year (39/51)</button>
+                  <button class="seg-btn" data-tier="2yr" type="button">2-Year (49/49)</button>
+                </div>
+                <b id="findingWorkPct" style="color:var(--ochre)">76.5%</b>
+              </div>
+              <div class="gbar-track" style="height:10px;margin-bottom:8px">
+                <div class="gbar-fill" id="findingWorkBar" style="width:76.5%;background:var(--ochre)"></div>
+              </div>
+              <div id="findingWorkNote" style="font-size:12px;color:var(--muted)">
+                12 places fall short — <b>Vermont</b> worst at <b>−$3,160</b> (needs 545.2 hrs).
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 03: Q1-Q8 INTERACTIVE RESEARCH LAB -->
+  <section class="band" id="explorer">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-head-left">
+          <span class="sec-kicker">03 · Complete BigQuery &amp; Tableau Research Lab</span>
+          <h2>All 8 Research Questions — full 51-state interactive charts</h2>
+          <p>Not summary highlights: every chart below renders the complete, verified 51-place dataset from our BigQuery notebook and Tableau <span class="mono">.hyper</span> extract. Hover any point, switch views, or overlay your own state.</p>
+        </div>
+      </div>
+
+      <div class="q-rail reveal" id="qRail" role="tablist" aria-label="Research questions Q1 to Q8"></div>
+
+      <div class="q-stage tactile reveal" id="qStage" aria-live="polite">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 04: STATE SPOTLIGHT CAROUSEL -->
+  <section class="band" id="spotlight">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-head-left">
+          <span class="sec-kicker">04 · Case-File Extremes</span>
+          <h2>Five places that anchor the entire study</h2>
+          <p>Each headline outlier surfaced directly from our SQL queries — click any place or use arrows to step through.</p>
+        </div>
+      </div>
+
+      <div class="spot-controls reveal">
+        <div class="spot-pills" id="spotPills"></div>
+        <div style="display:flex;gap:8px">
+          <button class="pill-btn magnetic" id="spotPrev" type="button" aria-label="Previous spotlight" data-cursor="PREV">← Prev</button>
+          <button class="pill-btn magnetic" id="spotNext" type="button" aria-label="Next spotlight" data-cursor="NEXT">Next →</button>
+        </div>
+      </div>
+
+      <div class="spot-card tactile reveal" id="spotCard"></div>
+    </div>
+  </section>
+
+  <!-- SECTION 05: INTERACTIVE AFFORDABILITY & WORK SIMULATOR -->
+  <section class="band" id="calculator">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-head-left">
+          <span class="sec-kicker">05 · Live Decision Simulator</span>
+          <h2>Test your state, your hours, and your own budget</h2>
+          <p>Pre-load any of the 51 real states from 2025–26 or drag the sliders freely — watch where your custom scenario ranks across all 51 places in real time.</p>
+        </div>
+      </div>
+
+      <div class="preset-bar reveal">
+        <span class="preset-label">Load real 2025–26 state:</span>
+        <button class="pill-btn" data-preset="Massachusetts" type="button">Massachusetts (BU)</button>
+        <button class="pill-btn" data-preset="Pennsylvania" type="button">Pennsylvania</button>
+        <button class="pill-btn" data-preset="Vermont" type="button">Vermont</button>
+        <button class="pill-btn" data-preset="Connecticut" type="button">Connecticut</button>
+        <button class="pill-btn" data-preset="Missouri" type="button">Missouri</button>
+        <button class="pill-btn" data-preset="California" type="button">California</button>
+        <button class="pill-btn" data-preset="Washington, DC" type="button">DC</button>
+        <select id="simStateSelect" class="chart-select" aria-label="Pick any of the 51 states" style="margin-left:auto"></select>
+        <div class="seg-group" id="simTierSeg">
+          <button class="seg-btn active" data-tier="4yr" type="button">4-Yr</button>
+          <button class="seg-btn" data-tier="2yr" type="button">2-Yr</button>
+        </div>
+      </div>
+
+      <div class="sim-grid reveal">
+        <!-- Q5 Burden Simulator -->
+        <div class="sim-card tactile">
+          <h3>Tuition Burden — The Q5 Test</h3>
+          <p class="sub">Share of one year’s median local pay required for one year of published tuition.</p>
+
+          <div class="slider-field">
+            <label for="rTuition">Annual Tuition &amp; Fees <output id="oTuition">$15,883</output></label>
+            <input type="range" id="rTuition" min="1000" max="25000" step="1" value="15883">
+          </div>
+
+          <div class="slider-field">
+            <label for="rPay">Local Median Annual Pay <output id="oPay">$63,590</output></label>
+            <input type="range" id="rPay" min="30000" max="115000" step="1" value="63590">
+          </div>
+
+          <div class="sim-output">
+            <div class="sim-out-head">
+              <div class="sim-big" id="burdenNum">25.0%</div>
+              <span class="sim-rank" id="burdenRank">Rank #16 of 51</span>
+            </div>
+            <div class="rank-strip" id="burdenStrip"></div>
+            <p class="sim-note" id="burdenText"></p>
+          </div>
+        </div>
+
+        <!-- Q8 Campus Job Simulator -->
+        <div class="sim-card tactile">
+          <h3>Campus Job Coverage — The Q8 Test</h3>
+          <p class="sub">Notebook baseline uses 15 hrs/wk × 30 wks (450 hrs) at mean hourly wage, gross.</p>
+
+          <div class="slider-field">
+            <label for="rHrs">Paid Hours per Week <output id="oHrs">15 hrs</output></label>
+            <input type="range" id="rHrs" min="5" max="35" step="1" value="15">
+          </div>
+
+          <div class="slider-field">
+            <label for="rWks">Weeks Worked per Year <output id="oWks">30 wks</output></label>
+            <input type="range" id="rWks" min="10" max="48" step="1" value="30">
+          </div>
+
+          <div class="input-row">
+            <div class="num-input">
+              <label for="nWage">Hourly Wage ($)</label>
+              <input type="number" id="nWage" min="7.25" max="75" step="0.25" value="41.16">
+            </div>
+            <div class="num-input">
+              <label for="nGoal">Tuition Target ($)</label>
+              <input type="number" id="nGoal" min="500" max="40000" step="100" value="15883">
+            </div>
+          </div>
+
+          <div class="sim-output">
+            <div class="sim-out-head">
+              <div class="sim-big" id="earnNum">$18,522</div>
+              <span class="sim-rank" id="earnBadge">116% Covered</span>
+            </div>
+            <div class="gbar-track" style="height:10px;margin:12px 0 8px">
+              <div class="gbar-fill" id="earnBar" style="width:100%;background:var(--viridian)"></div>
+            </div>
+            <p class="sim-note" id="earnText"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 06: INTERACTIVE ERD & METHOD -->
+  <section class="band" id="method">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-head-left">
+          <span class="sec-kicker">06 · Data Engineering &amp; Method</span>
+          <h2>Interactive Data Pipeline (ERD) &amp; Verification</h2>
+          <p>Click any stage in our BigQuery → Tableau pipeline below to inspect its exact primary key, row counts, join rule, and sample rows from <span class="mono">ba-777-g3.a03_tuition_wages</span>.</p>
+        </div>
+      </div>
+
+      <div class="erd-card tactile reveal">
+        <div class="erd-flow" id="erdFlow">
+          <button class="erd-node active" data-stage="raw" type="button" data-cursor="INSPECT">
+            <span class="erd-step">Stage 01 · Source</span>
+            <h4>10 Raw Input Tables</h4>
+            <div class="erd-rows">224,131 total rows</div>
+            <p>4 College Board CP-5 tables (51×26) + 6 BLS OEWS state tables (2020–2025).</p>
+          </button>
+          <button class="erd-node" data-stage="clean" type="button" data-cursor="INSPECT">
+            <span class="erd-step">Stage 02 · Clean</span>
+            <h4>7 Cleaned Tables</h4>
+            <div class="erd-rows">306 + (6 × 51) rows</div>
+            <p><span class="mono">tuition_clean</span> unpivoted by year; OEWS filtered to All Occupations (<span class="mono">00-0000</span>).</p>
+          </button>
+          <button class="erd-node" data-stage="joined" type="button" data-cursor="INSPECT">
+            <span class="erd-step">Stage 03 · Join</span>
+            <h4>tuition_and_wages</h4>
+            <div class="erd-rows">306 place-year rows</div>
+            <p>1:1 BigQuery view joined on <span class="mono">LOWER(TRIM(state))</span> + <span class="mono">start_year</span>.</p>
+          </button>
+          <button class="erd-node" data-stage="tableau" type="button" data-cursor="INSPECT">
+            <span class="erd-step">Stage 04 · Publish</span>
+            <h4>Tableau CollegePanel</h4>
+            <div class="erd-rows">600 extract rows</div>
+            <p>Reshaped to 1 row per place-year-sector (49×6 two-yr + 51×6 four-yr) in <span class="mono">.hyper</span>.</p>
+          </button>
+        </div>
+        <div class="erd-inspector" id="erdInspector"></div>
+      </div>
+
+      <div class="method-cols reveal">
+        <div class="info-card tactile">
+          <h3>Methodology &amp; Key Caveats</h3>
+          <ol style="margin:0;padding-left:19px;color:var(--ink-2);font-size:14px;display:grid;gap:9px">
+            <li><b>Published Sticker Price Only:</b> Uses in-state public tuition and required fees (College Board Table CP-5, 2020–21 to 2025–26). Excludes grant aid, net price, housing, and out-of-state rates.</li>
+            <li><b>Matched Local Pay:</b> Pairs each starting academic year with May BLS OEWS state All-Occupations wages (<span class="mono">A_MEAN</span> for Q2/Q3/Q6, <span class="mono">A_MEDIAN</span> for Q5, <span class="mono">H_MEAN</span> for Q8).</li>
+            <li><b>Nominal Dollars &amp; Coverage:</b> All amounts are nominal USD (unadjusted for inflation). Equal weight per geography: 51 places for four-year, 49 for two-year (Alaska &amp; DC lack separate public two-year figures).</li>
+            <li><b>Work Budget Assumptions:</b> Q8 multiplies 450 paid hours by state mean hourly pay (gross, pre-tax); actual student part-time pay, taxes, and living expenses will alter net coverage.</li>
+            <li><b>Verification:</b> All 54 BigQuery code cells executed Dec 3, 2026; cross-checked locally and reconciled to the dollar against all 100 published 2025–26 College Board values.</li>
+          </ol>
+        </div>
+
+        <div class="info-card tactile">
+          <h3>Team 3 Contributions &amp; Deliverables</h3>
+          <p style="font-size:13.5px;color:var(--muted);margin:0 0 10px">Boston University Questrom · BA 777 · Due Wed Dec 9, 5:00 pm (Slides + BigQuery Notebook + Tableau <span class="mono">.twbx</span> + Interactive Web Layer).</p>
+          <div class="team-grid">
+            <div class="member-pill">
+              <b>Ateh Nji-Tanji</b>
+              <span>Tuition cleaning · Q2 Growth vs Wages · Q3 Volatility</span>
+            </div>
+            <div class="member-pill">
+              <b>Jingjia Hao (Sally)</b>
+              <span>Tuition cleaning · Q5 Median Burden · Q6 Mean-Wage Group</span>
+            </div>
+            <div class="member-pill">
+              <b>Chao Tsun Hsu (Sonic)</b>
+              <span>Wage cleaning · Q1 Tuition Trends · Q7 In-State Savings</span>
+            </div>
+            <div class="member-pill">
+              <b>Fang Han Chang (Peter)</b>
+              <span>Wage cleaning · Q4 Price Spread · Q8 450-Hr Work Budget</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 07: FILES & AI COMPLIANCE -->
+  <section class="band" id="files">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-head-left">
+          <span class="sec-kicker">07 · Archive &amp; Compliance</span>
+          <h2>Project Artifacts &amp; Generative AI Disclosure</h2>
+          <p>Direct links to Team 3’s notebook, Tableau workbook, source datasets, and transparent AI usage log.</p>
+        </div>
+      </div>
+
+      <div class="files-grid reveal">
+        <div class="info-card tactile">
+          <h3>Source Artifacts</h3>
+          <a class="file-row" href="https://drive.google.com/file/d/1YtdacYJk6djXsy8Vuw6IWdcHXFrtGFNY/view?usp=sharing" target="_blank" rel="noopener">
+            <div><b>Team 3 — A03-Public-Tuition-and-Wages.ipynb</b><small>BigQuery SQL notebook · 103 cells (Google Drive)</small></div>
+            <span class="mono">↗</span>
+          </a>
+          <a class="file-row" href="https://colab.research.google.com/drive/1u5jFYMMC-ou7nYFw8oz6OEyK-Nu_pPUK" target="_blank" rel="noopener">
+            <div><b>Open Notebook in Google Colab</b><small>Interactive cloud notebook view</small></div>
+            <span class="mono">↗</span>
+          </a>
+          <a class="file-row" href="https://drive.google.com/file/d/1nKetPdw1OR11SluZFcvhynlFWiyvH1ZB/view?usp=sharing" target="_blank" rel="noopener">
+            <div><b>A03-Public-Tuition-and-Wages.twbx</b><small>4 analytical dashboards + method dashboard + 4-point storyboard</small></div>
+            <span class="mono">↗</span>
+          </a>
+          <a class="file-row" href="https://drive.google.com/drive/folders/1fkLL_PPUw7YaA810o73tNXK2Tfz5BpyX" target="_blank" rel="noopener">
+            <div><b>Raw Data Folder</b><small>College Board Table CP-5 + BLS OEWS May 2020–2025 Excel files</small></div>
+            <span class="mono">↗</span>
+          </a>
+          <a class="file-row" href="https://drive.google.com/drive/folders/10HuRozkDpV-tFEhqDhxOeexrSgK-inB_" target="_blank" rel="noopener">
+            <div><b>BA 777 A03 Project Folder</b><small>Full Team 3 shared Drive directory</small></div>
+            <span class="mono">↗</span>
+          </a>
+        </div>
+
+        <div class="info-card tactile">
+          <h3>How Team 3 Used AI</h3>
+          <p style="font-size:14px;color:var(--ink-2);margin:0 0 12px">AI tools assisted our team with SQL debugging, logical consistency checks across notebook cells, grammar refinement (as non-native English speakers), Tableau workflow references, and building this interactive web presentation layer from our verified BigQuery and Tableau outputs.</p>
+          <p style="font-size:13.5px;color:var(--muted);margin:0 0 14px">Every numeric figure rendered on this website was programmatically audited against our BigQuery notebook outputs and embedded Tableau <span class="mono">Team-A03.hyper</span> extract with zero discrepancies.</p>
+
+          <details class="prompt-acc"><summary><span>1 · Logical review of notebook</span><span class="mono">+</span></summary><blockquote>Find the parts of this notebook that don't make logical sense.</blockquote></details>
+          <details class="prompt-acc"><summary><span>2 · SQL &amp; code error check</span><span class="mono">+</span></summary><blockquote>Find the errors in my code.</blockquote></details>
+          <details class="prompt-acc"><summary><span>3 · Query optimization</span><span class="mono">+</span></summary><blockquote>Improve and optimize my code according to my ideas.</blockquote></details>
+          <details class="prompt-acc"><summary><span>4 · Language &amp; grammar polish</span><span class="mono">+</span></summary><blockquote>Improve the grammar of this passage.</blockquote></details>
+          <details class="prompt-acc"><summary><span>5 · Web visualization build &amp; interactive upgrade</span><span class="mono">+</span></summary><blockquote>Combine the memo, notebook, and Tableau extract into an interactive, publication-grade web explorer and deploy on Vercel.</blockquote></details>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <div>
+      <b>BA 777 A03 · Team 3</b> — Public College Tuition &amp; Local Wages, 2020–21 to 2025–26<br>
+      <span>Ateh Nji-Tanji · Chao Tsun Hsu (Sonic) · Fang Han Chang (Peter) · Jingjia Hao (Sally) · Boston University Questrom</span>
+    </div>
+    <div class="mono" style="font-size:11.5px;text-align:right">
+      Verified against BigQuery (Dec 3, 2026) &amp; Tableau Team-A03.hyper<br>
+      Sources: College Board Table CP-5 · BLS OEWS May 2020–2025
+    </div>
+  </div>
+</footer>
+
+<script>window.__STATES_51__ = [{"s":"Alabama","c":"AL","t4":12448,"t2":5620,"t4h":[10996,11338,11683,11888,12195,12448],"t2h":[4929,4929,4980,5072,5152,5620],"wm":57500,"wmed":45670,"wmh":[46840,48110,50620,53400,55350,57500],"wmedh":[36250,37250,38470,41350,43830,45670],"hr":27.65,"tg":13.2,"wg":22.76,"gap":-9.55,"v4":0.53,"v2":3.25,"vw":1.03,"bm":27.26,"sm":21.65,"wg_hi":false,"sav":6828,"h4":450.2,"h2":203.3,"sf4":5.5,"sf2":0.0,"gb":12442.5},{"s":"Alaska","c":"AK","t4":9704,"t2":null,"t4h":[8610,8815,9024,9081,9423,9704],"t2h":[null,null,null,null,null,null],"wm":74720,"wmed":61000,"wmh":[61760,63480,66130,69880,72810,74720],"wmedh":[50860,48820,52000,56140,59400,61000],"hr":35.92,"tg":12.71,"wg":20.98,"gap":-8.28,"v4":1.03,"v2":null,"vw":1.11,"bm":15.91,"sm":12.99,"wg_hi":true,"sav":null,"h4":270.2,"h2":null,"sf4":0.0,"sf2":null,"gb":16164.0},{"s":"Arizona","c":"AZ","t4":13159,"t2":2917,"t4h":[11811,11820,12184,12585,12865,13159],"t2h":[2259,2591,2608,2870,2899,2917],"wm":67620,"wmed":50060,"wmh":[53400,55170,58620,63040,65740,67620],"wmedh":[40260,39500,45290,47680,48810,50060],"hr":32.51,"tg":11.41,"wg":26.63,"gap":-15.22,"v4":1.14,"v2":5.88,"vw":1.78,"bm":26.29,"sm":19.46,"wg_hi":true,"sav":10242,"h4":404.8,"h2":89.7,"sf4":0.0,"sf2":0.0,"gb":14629.5},{"s":"Arkansas","c":"AR","t4":10482,"t2":4811,"t4h":[9078,9250,9478,9740,10105,10482],"t2h":[3887,3887,4118,4356,4551,4811],"wm":54890,"wmed":43630,"wmh":[44780,46500,48570,51250,53070,54890],"wmedh":[34330,36680,37270,39060,41020,43630],"hr":26.39,"tg":15.47,"wg":22.58,"gap":-7.11,"v4":0.72,"v2":2.25,"vw":0.77,"bm":24.02,"sm":19.1,"wg_hi":false,"sav":5671,"h4":397.2,"h2":182.3,"sf4":0.0,"sf2":0.0,"gb":11875.5},{"s":"California","c":"CA","t4":11932,"t2":1438,"t4h":[9924,9943,10353,10737,11337,11932],"t2h":[1428,1428,1433,1435,1435,1438],"wm":80690,"wmed":58240,"wmh":[65740,68510,73220,76960,79900,80690],"wmedh":[47290,47920,49740,54030,56940,58240],"hr":38.79,"tg":20.23,"wg":22.74,"gap":-2.51,"v4":1.92,"v2":0.13,"vw":1.92,"bm":20.49,"sm":14.79,"wg_hi":true,"sav":10494,"h4":307.6,"h2":37.1,"sf4":0.0,"sf2":0.0,"gb":17455.5},{"s":"Colorado","c":"CO","t4":13729,"t2":5501,"t4h":[11483,11769,12185,12767,13201,13729],"t2h":[4783,4798,4870,5116,5339,5501],"wm":77190,"wmed":59800,"wmh":[60840,62900,67870,71960,75560,77190],"wmedh":[46850,47940,50250,54050,58210,59800],"hr":37.11,"tg":19.56,"wg":26.87,"gap":-7.31,"v4":0.75,"v2":1.76,"vw":2.01,"bm":22.96,"sm":17.79,"wg_hi":true,"sav":8228,"h4":370.0,"h2":148.2,"sf4":0.0,"sf2":0.0,"gb":16699.5},{"s":"Connecticut","c":"CT","t4":17353,"t2":5218,"t4h":[14221,14914,15780,16523,17195,17353],"t2h":[4515,4515,4740,4972,5218,5218],"wm":77420,"wmed":59690,"wmh":[65450,66130,69310,73740,76050,77420],"wmedh":[51090,48720,51780,56130,58400,59690],"hr":37.22,"tg":22.02,"wg":18.29,"gap":3.73,"v4":1.67,"v2":2.42,"vw":1.96,"bm":29.07,"sm":22.41,"wg_hi":true,"sav":12135,"h4":466.2,"h2":140.2,"sf4":604.0,"sf2":0.0,"gb":16749.0},{"s":"Washington, DC","c":"DC","t4":8636,"t2":null,"t4h":[8636,8636,8636,8636,8636,8636],"t2h":[null,null,null,null,null,null],"wm":111010,"wmed":91540,"wmh":[95330,98370,102060,106230,109420,111010],"wmedh":[79650,79960,82930,84450,88000,91540],"hr":53.37,"tg":0.0,"wg":16.45,"gap":-16.45,"v4":0.0,"v2":null,"vw":0.91,"bm":9.43,"sm":7.78,"wg_hi":true,"sav":null,"h4":161.8,"h2":null,"sf4":0.0,"sf2":null,"gb":24016.5},{"s":"Delaware","c":"DE","t4":16527,"t2":4945,"t4h":[13593,13901,14190,15024,15676,16527],"t2h":[4945,4945,4945,4945,4945,4945],"wm":69880,"wmed":52190,"wmh":[56700,59820,62260,65990,67640,69880],"wmedh":[43090,46700,47150,49280,51030,52190],"hr":33.6,"tg":21.58,"wg":23.25,"gap":-1.66,"v4":1.57,"v2":0.0,"vw":1.31,"bm":31.67,"sm":23.65,"wg_hi":true,"sav":11582,"h4":491.9,"h2":147.2,"sf4":1407.0,"sf2":0.0,"gb":15120.0},{"s":"Florida","c":"FL","t4":6359,"t2":3237,"t4h":[6365,6366,6364,6362,6359,6359],"t2h":[3235,3242,3242,3238,3232,3237],"wm":64670,"wmed":47880,"wmh":[50020,51950,55980,60210,62990,64670],"wmedh":[37580,37920,40820,45070,46860,47880],"hr":31.09,"tg":-0.09,"wg":29.29,"gap":-29.38,"v4":0.02,"v2":0.15,"vw":2.03,"bm":13.28,"sm":9.83,"wg_hi":false,"sav":3122,"h4":204.5,"h2":104.1,"sf4":0.0,"sf2":0.0,"gb":13990.5},{"s":"Georgia","c":"GA","t4":8478,"t2":4223,"t4h":[8865,8885,8291,8345,8529,8478],"t2h":[4012,4026,3990,4012,4226,4223],"wm":65920,"wmed":48170,"wmh":[51940,53940,58000,61250,64210,65920],"wmedh":[38660,38340,42890,45480,47020,48170],"hr":31.69,"tg":-4.37,"wg":26.92,"gap":-31.28,"v4":3.06,"v2":2.2,"vw":1.64,"bm":17.6,"sm":12.86,"wg_hi":false,"sav":4255,"h4":267.5,"h2":133.3,"sf4":0.0,"sf2":0.0,"gb":14260.5},{"s":"Hawaii","c":"HI","t4":11491,"t2":4017,"t4h":[10999,10999,11102,11185,11237,11491],"t2h":[4017,4017,4019,4018,4017,4017],"wm":70270,"wmed":56320,"wmh":[58190,59760,61420,65030,68280,70270],"wmedh":[46680,47700,48560,50510,53260,56320],"hr":33.78,"tg":4.47,"wg":20.76,"gap":-16.29,"v4":0.76,"v2":0.03,"vw":1.33,"bm":20.4,"sm":16.35,"wg_hi":true,"sav":7474,"h4":340.2,"h2":118.9,"sf4":0.0,"sf2":0.0,"gb":15201.0},{"s":"Idaho","c":"ID","t4":9175,"t2":4564,"t4h":[7992,8000,8186,8604,8864,9175],"t2h":[4175,4175,4200,4201,4240,4564],"wm":61170,"wmed":47970,"wmh":[46800,47940,51350,55640,58440,61170],"wmedh":[37010,37550,40060,44240,46470,47970],"hr":29.41,"tg":14.8,"wg":30.71,"gap":-15.9,"v4":1.64,"v2":2.92,"vw":2.05,"bm":19.13,"sm":15.0,"wg_hi":false,"sav":4611,"h4":312.0,"h2":155.2,"sf4":0.0,"sf2":0.0,"gb":13234.5},{"s":"Illinois","c":"IL","t4":15623,"t2":4808,"t4h":[14450,14667,15012,15176,15333,15623],"t2h":[4383,4419,4480,4572,4702,4808],"wm":71130,"wmed":51960,"wmh":[58070,59650,63930,67130,69020,71130],"wmedh":[43700,46630,47480,48730,50000,51960],"hr":34.2,"tg":8.12,"wg":22.49,"gap":-14.37,"v4":0.5,"v2":0.7,"vw":1.73,"bm":30.07,"sm":21.96,"wg_hi":true,"sav":10815,"h4":456.8,"h2":140.6,"sf4":233.0,"sf2":0.0,"gb":15390.0},{"s":"Indiana","c":"IN","t4":10614,"t2":5506,"t4h":[9812,9937,10095,10386,10646,10614],"t2h":[4967,4997,5054,5299,5524,5506],"wm":60840,"wmed":47860,"wmh":[48650,50440,53500,56420,58800,60840],"wmedh":[38600,38330,42100,45470,46930,47860],"hr":29.25,"tg":8.17,"wg":25.06,"gap":-16.88,"v4":1.11,"v2":2.06,"vw":1.02,"bm":22.18,"sm":17.45,"wg_hi":false,"sav":5108,"h4":362.9,"h2":188.2,"sf4":0.0,"sf2":0.0,"gb":13162.5},{"s":"Iowa","c":"IA","t4":11189,"t2":6655,"t4h":[9374,9668,10115,10577,10870,11189],"t2h":[5669,5786,6045,6299,6489,6655],"wm":59830,"wmed":48540,"wmh":[49280,51140,53520,56400,58350,59830],"wmedh":[39920,39070,44350,46460,47670,48540],"hr":28.76,"tg":19.36,"wg":21.41,"gap":-2.05,"v4":0.82,"v2":0.93,"vw":0.98,"bm":23.05,"sm":18.7,"wg_hi":false,"sav":4534,"h4":389.0,"h2":231.4,"sf4":0.0,"sf2":0.0,"gb":12942.0},{"s":"Kansas","c":"KS","t4":10607,"t2":3889,"t4h":[9277,9363,9456,9914,10338,10607],"t2h":[3285,3387,3477,3580,3745,3889],"wm":60640,"wmed":48010,"wmh":[48610,49680,52850,56270,58230,60640],"wmedh":[38670,38050,41870,45250,46850,48010],"hr":29.15,"tg":14.34,"wg":24.75,"gap":-10.41,"v4":1.62,"v2":0.7,"vw":1.67,"bm":22.09,"sm":17.49,"wg_hi":false,"sav":6718,"h4":363.9,"h2":133.4,"sf4":0.0,"sf2":0.0,"gb":13117.5},{"s":"Kentucky","c":"KY","t4":12486,"t2":6090,"t4h":[11010,11169,11410,11859,12036,12486],"t2h":[5610,5610,5700,5820,5910,6090],"wm":58990,"wmed":46920,"wmh":[46000,48170,51490,54030,56310,58990],"wmedh":[37230,37660,40180,43730,45740,46920],"hr":28.36,"tg":13.41,"wg":28.24,"gap":-14.83,"v4":1.08,"v2":0.99,"vw":0.92,"bm":26.61,"sm":21.17,"wg_hi":false,"sav":6396,"h4":440.3,"h2":214.7,"sf4":0.0,"sf2":0.0,"gb":12762.0},{"s":"Louisiana","c":"LA","t4":10705,"t2":5248,"t4h":[9930,10042,10233,10351,10288,10705],"t2h":[4197,4200,4191,4373,4491,5248],"wm":56600,"wmed":45520,"wmh":[46460,47740,50940,53440,55130,56600],"wmedh":[36460,37320,38970,41320,43770,45520],"hr":27.21,"tg":7.8,"wg":21.83,"gap":-14.02,"v4":1.51,"v2":6.28,"vw":1.56,"bm":23.52,"sm":18.91,"wg_hi":false,"sav":5457,"h4":393.4,"h2":192.9,"sf4":0.0,"sf2":0.0,"gb":12244.5},{"s":"Maine","c":"ME","t4":12729,"t2":4156,"t4h":[10800,11031,11238,11824,12319,12729],"t2h":[3837,3837,3843,3845,4156,4156],"wm":65780,"wmed":51430,"wmh":[51220,53230,55960,60000,63760,65780],"wmedh":[40460,42950,45420,47590,49440,51430],"hr":31.63,"tg":17.86,"wg":28.43,"gap":-10.57,"v4":1.25,"v2":3.22,"vw":1.48,"bm":24.75,"sm":19.35,"wg_hi":false,"sav":8573,"h4":402.4,"h2":131.4,"sf4":0.0,"sf2":0.0,"gb":14233.5},{"s":"Maryland","c":"MD","t4":11445,"t2":5077,"t4h":[10136,10317,10573,10819,11117,11445],"t2h":[4821,4856,4909,4943,4994,5077],"wm":77580,"wmed":59510,"wmh":[63610,65900,69750,73620,76130,77580],"wmedh":[48740,48460,51420,55810,58050,59510],"hr":37.3,"tg":12.91,"wg":21.96,"gap":-9.05,"v4":0.4,"v2":0.35,"vw":1.46,"bm":19.23,"sm":14.75,"wg_hi":true,"sav":6368,"h4":306.8,"h2":136.1,"sf4":0.0,"sf2":0.0,"gb":16785.0},{"s":"Massachusetts","c":"MA","t4":15883,"t2":7621,"t4h":[13982,13986,14488,14892,15292,15883],"t2h":[6812,6840,6891,7062,7461,7621],"wm":85610,"wmed":63590,"wmh":[70010,72940,76600,80330,83050,85610],"wmedh":[53550,58540,58450,60690,62270,63590],"hr":41.16,"tg":13.6,"wg":22.28,"gap":-8.69,"v4":1.36,"v2":1.86,"vw":0.77,"bm":24.98,"sm":18.55,"wg_hi":true,"sav":8262,"h4":385.9,"h2":185.2,"sf4":0.0,"sf2":0.0,"gb":18522.0},{"s":"Michigan","c":"MI","t4":16678,"t2":4652,"t4h":[13975,14339,14864,15461,15998,16678],"t2h":[4069,4117,4287,4420,4530,4652],"wm":64920,"wmed":49270,"wmh":[53390,55160,58000,60600,63120,64920],"wmedh":[40920,45190,45500,46940,48300,49270],"hr":31.21,"tg":19.34,"wg":21.6,"gap":-2.25,"v4":0.57,"v2":0.95,"vw":0.82,"bm":33.85,"sm":25.69,"wg_hi":false,"sav":12026,"h4":534.4,"h2":149.1,"sf4":2633.5,"sf2":0.0,"gb":14044.5},{"s":"Minnesota","c":"MN","t4":14690,"t2":6411,"t4h":[12027,12450,13020,13442,13886,14690],"t2h":[5632,5900,6140,6155,6181,6411],"wm":71160,"wmed":56920,"wmh":[58720,60480,63640,66700,68880,71160],"wmedh":[46610,47590,48760,50880,53810,56920],"hr":34.21,"tg":22.14,"wg":21.19,"gap":0.96,"v4":0.98,"v2":1.92,"vw":0.91,"bm":25.81,"sm":20.64,"wg_hi":true,"sav":8279,"h4":429.4,"h2":187.4,"sf4":0.0,"sf2":0.0,"gb":15394.5},{"s":"Mississippi","c":"MS","t4":10115,"t2":4121,"t4h":[8665,8872,9109,9392,9722,10115],"t2h":[3455,3581,3732,3839,3998,4121],"wm":50810,"wmed":40120,"wmh":[41600,42700,45180,47570,49740,50810],"wmedh":[32710,35070,36100,37500,39070,40120],"hr":24.43,"tg":16.73,"wg":22.14,"gap":-5.41,"v4":0.59,"v2":0.55,"vw":1.45,"bm":25.21,"sm":19.91,"wg_hi":false,"sav":5994,"h4":414.0,"h2":168.7,"sf4":0.0,"sf2":0.0,"gb":10993.5},{"s":"Missouri","c":"MO","t4":13146,"t2":4822,"t4h":[9332,9803,10294,11769,12477,13146],"t2h":[3949,4133,4317,4492,4718,4822],"wm":62160,"wmed":47800,"wmh":[50140,51390,54520,57580,59630,62160],"wmedh":[38890,38130,42310,45080,46390,47800],"hr":29.89,"tg":40.87,"wg":23.97,"gap":16.9,"v4":3.61,"v2":0.99,"vw":1.32,"bm":27.5,"sm":21.15,"wg_hi":false,"sav":8324,"h4":439.8,"h2":161.3,"sf4":0.0,"sf2":0.0,"gb":13450.5},{"s":"Montana","c":"MT","t4":8790,"t2":4548,"t4h":[7204,7265,7467,7869,8253,8790],"t2h":[3836,3937,3912,4145,4302,4548],"wm":60880,"wmed":48740,"wmh":[47270,49340,52220,55920,58160,60880],"wmedh":[37860,38050,42210,45690,47360,48740],"hr":29.27,"tg":22.02,"wg":28.79,"gap":-6.78,"v4":2.02,"v2":2.4,"vw":1.13,"bm":18.03,"sm":14.44,"wg_hi":false,"sav":4242,"h4":300.3,"h2":155.4,"sf4":0.0,"sf2":0.0,"gb":13171.5},{"s":"Nebraska","c":"NE","t4":10158,"t2":3729,"t4h":[9078,9093,9018,9352,9514,10158],"t2h":[3383,3408,3500,3563,3600,3729],"wm":62400,"wmed":48980,"wmh":[50260,52110,55070,58080,60230,62400],"wmedh":[39850,38780,44100,46440,47990,48980],"hr":30.0,"tg":11.9,"wg":24.15,"gap":-12.26,"v4":2.71,"v2":1.05,"vw":0.94,"bm":20.74,"sm":16.28,"wg_hi":false,"sav":6429,"h4":338.6,"h2":124.3,"sf4":0.0,"sf2":0.0,"gb":13500.0},{"s":"Nevada","c":"NV","t4":9853,"t2":4507,"t4h":[8269,8383,8600,8811,9336,9853],"t2h":[3737,3798,3917,4060,4291,4507],"wm":62050,"wmed":47660,"wmh":[50360,51080,55490,58900,60310,62050],"wmedh":[38580,37900,40810,44810,46440,47660],"hr":29.83,"tg":19.16,"wg":23.21,"gap":-4.06,"v4":1.82,"v2":1.43,"vw":2.69,"bm":20.67,"sm":15.88,"wg_hi":false,"sav":5346,"h4":330.3,"h2":151.1,"sf4":0.0,"sf2":0.0,"gb":13423.5},{"s":"New Hampshire","c":"NH","t4":17955,"t2":7543,"t4h":[16976,16991,17094,17284,17478,17955],"t2h":[7095,7095,7096,7093,7096,7543],"wm":71360,"wmed":55880,"wmh":[56730,59270,62550,66110,68800,71360],"wmedh":[44130,46960,47920,49980,52610,55880],"hr":34.31,"tg":5.77,"wg":25.79,"gap":-20.02,"v4":0.89,"v2":2.52,"vw":0.79,"bm":32.13,"sm":25.16,"wg_hi":true,"sav":10412,"h4":523.3,"h2":219.8,"sf4":2515.5,"sf2":0.0,"gb":15439.5},{"s":"New Jersey","c":"NJ","t4":17965,"t2":6431,"t4h":[14414,14963,15479,16252,17058,17965],"t2h":[5397,5482,5672,5867,6051,6431],"wm":78040,"wmed":58570,"wmh":[63690,67120,70890,73980,76320,78040],"wmedh":[48130,48200,51080,54860,57230,58570],"hr":37.52,"tg":24.64,"wg":22.53,"gap":2.1,"v4":0.74,"v2":1.52,"vw":1.29,"bm":30.67,"sm":23.02,"wg_hi":true,"sav":11534,"h4":478.8,"h2":171.4,"sf4":1081.0,"sf2":0.0,"gb":16884.0},{"s":"New Mexico","c":"NM","t4":9262,"t2":2263,"t4h":[8106,7975,8955,9109,9183,9262],"t2h":[1937,1959,2100,2129,2208,2263],"wm":62330,"wmed":47210,"wmh":[49650,51860,54400,57520,60290,62330],"wmedh":[37380,37810,39900,43620,45870,47210],"hr":29.96,"tg":14.26,"wg":25.54,"gap":-11.28,"v4":4.87,"v2":2.21,"vw":0.76,"bm":19.62,"sm":14.86,"wg_hi":false,"sav":6999,"h4":309.1,"h2":75.5,"sf4":0.0,"sf2":0.0,"gb":13482.0},{"s":"New York","c":"NY","t4":8748,"t2":6246,"t4h":[8477,8556,8582,8654,8722,8748],"t2h":[5677,5746,5745,5936,6100,6246],"wm":82460,"wmed":59670,"wmh":[67850,70460,74870,78620,80630,82460],"wmedh":[49580,48800,52470,56840,58560,59670],"hr":39.65,"tg":3.2,"wg":21.53,"gap":-18.34,"v4":0.27,"v2":1.2,"vw":1.5,"bm":14.66,"sm":10.61,"wg_hi":true,"sav":2502,"h4":220.6,"h2":157.5,"sf4":0.0,"sf2":0.0,"gb":17842.5},{"s":"North Carolina","c":"NC","t4":7522,"t2":2574,"t4h":[7264,7378,7392,7449,7480,7522],"t2h":[2457,2484,2497,2527,2530,2574],"wm":64290,"wmed":47970,"wmh":[51010,53100,56220,59730,62440,64290],"wmedh":[38740,38370,41810,45440,46950,47970],"hr":30.91,"tg":3.55,"wg":26.03,"gap":-22.48,"v4":0.47,"v2":0.56,"vw":1.2,"bm":15.68,"sm":11.7,"wg_hi":false,"sav":4948,"h4":243.4,"h2":83.3,"sf4":0.0,"sf2":0.0,"gb":13909.5},{"s":"North Dakota","c":"ND","t4":11089,"t2":6480,"t4h":[9650,10089,10375,10428,10490,11089],"t2h":[5295,5471,5613,5630,5744,6480],"wm":64050,"wmed":52480,"wmh":[52450,53380,55800,59050,61810,64050],"wmedh":[44220,46960,47410,48830,50320,52480],"hr":30.79,"tg":14.91,"wg":22.12,"gap":-7.2,"v4":2.08,"v2":4.41,"vw":1.35,"bm":21.13,"sm":17.31,"wg_hi":false,"sav":4609,"h4":360.1,"h2":210.5,"sf4":0.0,"sf2":0.0,"gb":13855.5},{"s":"Ohio","c":"OH","t4":13829,"t2":5934,"t4h":[11699,12052,12609,13065,13456,13829],"t2h":[4975,5081,5245,5618,5762,5934],"wm":64390,"wmed":49380,"wmh":[51510,53170,56530,59890,62280,64390],"wmedh":[40300,39680,44750,46690,48060,49380],"hr":30.96,"tg":18.21,"wg":25.0,"gap":-6.8,"v4":0.67,"v2":1.79,"vw":1.3,"bm":28.01,"sm":21.48,"wg_hi":false,"sav":7895,"h4":446.7,"h2":191.7,"sf4":0.0,"sf2":0.0,"gb":13932.0},{"s":"Oklahoma","c":"OK","t4":10283,"t2":4849,"t4h":[9012,9233,9444,9631,10047,10283],"t2h":[4558,4583,4672,4687,4773,4849],"wm":56950,"wmed":45600,"wmh":[47340,48360,50940,53450,54960,56950],"wmedh":[37110,37500,39100,41480,43950,45600],"hr":27.38,"tg":14.1,"wg":20.3,"gap":-6.2,"v4":0.84,"v2":0.68,"vw":1.21,"bm":22.55,"sm":18.06,"wg_hi":false,"sav":5434,"h4":375.6,"h2":177.1,"sf4":0.0,"sf2":0.0,"gb":12321.0},{"s":"Oregon","c":"OR","t4":14885,"t2":6894,"t4h":[11907,12251,12962,13560,14188,14885],"t2h":[5839,6034,6182,6431,6666,6894],"wm":72460,"wmed":57000,"wmh":[56880,59070,62680,66710,70290,72460],"wmedh":[43760,46910,47770,50010,53390,57000],"hr":34.84,"tg":25.01,"wg":27.39,"gap":-2.38,"v4":0.95,"v2":0.52,"vw":1.3,"bm":26.11,"sm":20.54,"wg_hi":true,"sav":7991,"h4":427.2,"h2":197.9,"sf4":0.0,"sf2":0.0,"gb":15678.0},{"s":"Pennsylvania","c":"PA","t4":16991,"t2":6299,"t4h":[15029,15312,15841,16072,16312,16991],"t2h":[5578,5632,5816,6027,6131,6299],"wm":65730,"wmed":49690,"wmh":[53950,55490,58470,61920,63690,65730],"wmedh":[41760,44900,45790,47430,48550,49690],"hr":31.6,"tg":13.05,"wg":21.84,"gap":-8.78,"v4":1.11,"v2":0.99,"vw":1.32,"bm":34.19,"sm":25.85,"wg_hi":false,"sav":10692,"h4":537.7,"h2":199.3,"sf4":2771.0,"sf2":0.0,"gb":14220.0},{"s":"Rhode Island","c":"RI","t4":16014,"t2":5868,"t4h":[13741,14100,14696,15201,15619,16014],"t2h":[4845,4980,5090,5326,5550,5868],"wm":71900,"wmed":56780,"wmh":[60240,62120,64530,66610,69270,71900],"wmedh":[47360,47780,49360,50970,54040,56780],"hr":34.57,"tg":16.54,"wg":19.36,"gap":-2.81,"v4":0.64,"v2":1.27,"vw":0.36,"bm":28.2,"sm":22.27,"wg_hi":true,"sav":10146,"h4":463.2,"h2":169.7,"sf4":457.5,"sf2":0.0,"gb":15556.5},{"s":"South Carolina","c":"SC","t4":13249,"t2":6281,"t4h":[13104,13119,13130,13137,13189,13249],"t2h":[5891,5910,5948,6010,6100,6281],"wm":59280,"wmed":46490,"wmh":[46230,47490,50650,54250,56990,59280],"wmedh":[36100,37250,38870,42220,44760,46490],"hr":28.5,"tg":1.11,"wg":28.23,"gap":-27.12,"v4":0.17,"v2":0.92,"vw":1.63,"bm":28.5,"sm":22.35,"wg_hi":false,"sav":6968,"h4":464.9,"h2":220.4,"sf4":424.0,"sf2":0.0,"gb":12825.0},{"s":"South Dakota","c":"SD","t4":9438,"t2":7658,"t4h":[9129,9295,9124,9192,9155,9438],"t2h":[7062,7237,7291,7256,7238,7658],"wm":57610,"wmed":47080,"wmh":[44960,46810,49890,53230,55480,57610],"wmedh":[36820,37710,39870,43680,45620,47080],"hr":27.7,"tg":3.38,"wg":28.14,"gap":-24.75,"v4":1.71,"v2":2.32,"vw":1.27,"bm":20.05,"sm":16.38,"wg_hi":false,"sav":1780,"h4":340.7,"h2":276.5,"sf4":0.0,"sf2":0.0,"gb":12465.0},{"s":"Tennessee","c":"TN","t4":11806,"t2":5164,"t4h":[10450,10570,10627,10920,11364,11806],"t2h":[4569,4637,4639,4767,5000,5164],"wm":60800,"wmed":47380,"wmh":[47530,49330,52820,56030,58700,60800],"wmedh":[37440,37700,39930,43820,46120,47380],"hr":29.23,"tg":12.98,"wg":27.92,"gap":-14.94,"v4":1.42,"v2":1.64,"vw":1.34,"bm":24.92,"sm":19.42,"wg_hi":false,"sav":6642,"h4":403.9,"h2":176.7,"sf4":0.0,"sf2":0.0,"gb":13153.5},{"s":"Texas","c":"TX","t4":11211,"t2":3302,"t4h":[10827,11095,11136,11198,11253,11211],"t2h":[2863,2889,3041,3170,3238,3302],"wm":65750,"wmed":48620,"wmh":[52400,54230,57300,61240,63660,65750],"wmedh":[39640,39030,43460,45970,47500,48620],"hr":31.61,"tg":3.55,"wg":25.48,"gap":-21.93,"v4":0.95,"v2":1.6,"vw":1.39,"bm":23.06,"sm":17.05,"wg_hi":false,"sav":7909,"h4":354.7,"h2":104.5,"sf4":0.0,"sf2":0.0,"gb":14224.5},{"s":"Utah","c":"UT","t4":8183,"t2":4509,"t4h":[7221,7387,7720,7747,8007,8183],"t2h":[3942,4058,4229,4228,4396,4509],"wm":66290,"wmed":50110,"wmh":[51430,53400,57360,61070,63960,66290],"wmedh":[39480,38860,44470,47020,48600,50110],"hr":31.87,"tg":13.32,"wg":28.89,"gap":-15.57,"v4":1.38,"v2":1.51,"vw":1.49,"bm":16.33,"sm":12.34,"wg_hi":false,"sav":3674,"h4":256.8,"h2":141.5,"sf4":0.0,"sf2":0.0,"gb":14341.5},{"s":"Vermont","c":"VT","t4":18100,"t2":8900,"t4h":[17722,17747,17772,17236,17648,18100],"t2h":[8600,8600,8660,8660,8660,8900],"wm":69050,"wmed":56390,"wmh":[53420,55450,59190,62780,66330,69050],"wmedh":[43270,46910,47320,49630,52410,56390],"hr":33.2,"tg":2.13,"wg":29.26,"gap":-27.13,"v4":2.02,"v2":1.07,"vw":1.14,"bm":32.1,"sm":26.21,"wg_hi":true,"sav":9200,"h4":545.2,"h2":268.1,"sf4":3160.0,"sf2":0.0,"gb":14940.0},{"s":"Virginia","c":"VA","t4":16080,"t2":5697,"t4h":[13868,14121,14620,15217,15654,16080],"t2h":[5216,5229,5254,5365,5529,5697],"wm":74040,"wmed":55690,"wmh":[60160,62330,65590,70050,72060,74040],"wmedh":[45210,47200,48290,49920,53020,55690],"hr":35.6,"tg":15.95,"wg":23.07,"gap":-7.12,"v4":0.77,"v2":1.21,"vw":1.55,"bm":28.87,"sm":21.72,"wg_hi":true,"sav":10383,"h4":451.7,"h2":160.0,"sf4":60.0,"sf2":0.0,"gb":16020.0},{"s":"Washington","c":"WA","t4":12275,"t2":5441,"t4h":[10663,10902,11187,11515,11868,12275],"t2h":[4717,4791,4932,5131,5273,5441],"wm":83330,"wmed":62990,"wmh":[66870,68740,72350,78130,81550,83330],"wmedh":[51600,50450,56320,59920,61590,62990],"hr":40.06,"tg":15.12,"wg":24.61,"gap":-9.5,"v4":0.4,"v2":0.8,"vw":2.05,"bm":19.49,"sm":14.73,"wg_hi":true,"sav":6834,"h4":306.4,"h2":135.8,"sf4":0.0,"sf2":0.0,"gb":18027.0},{"s":"West Virginia","c":"WV","t4":9988,"t2":5399,"t4h":[8555,8733,8954,9225,9582,9988],"t2h":[4377,4413,4525,4988,5144,5399],"wm":56470,"wmed":45300,"wmh":[45380,46490,49170,52200,54940,56470],"wmedh":[35500,36860,37770,39770,43320,45300],"hr":27.15,"tg":16.75,"wg":24.44,"gap":-7.69,"v4":0.81,"v2":3.23,"vw":1.55,"bm":22.05,"sm":17.69,"wg_hi":false,"sav":4589,"h4":367.9,"h2":198.9,"sf4":0.0,"sf2":0.0,"gb":12217.5},{"s":"Wisconsin","c":"WI","t4":10625,"t2":5117,"t4h":[9096,9162,9284,9693,10133,10625],"t2h":[4562,4661,4731,4858,4993,5117],"wm":64270,"wmed":50270,"wmh":[51250,53120,56120,59500,61690,64270],"wmedh":[41150,45000,45650,47590,48930,50270],"hr":30.9,"tg":16.81,"wg":25.4,"gap":-8.6,"v4":1.77,"v2":0.46,"vw":1.0,"bm":21.14,"sm":16.53,"wg_hi":false,"sav":5508,"h4":343.9,"h2":165.6,"sf4":0.0,"sf2":0.0,"gb":13905.0},{"s":"Wyoming","c":"WY","t4":7435,"t2":4694,"t4h":[5792,6097,6441,6698,6957,7435],"t2h":[4317,4557,4614,4619,4639,4694],"wm":61560,"wmed":50270,"wmh":[51180,52110,54440,57930,60200,61560],"wmedh":[43030,45890,45450,47250,49160,50270],"hr":29.6,"tg":28.37,"wg":20.28,"gap":8.09,"v4":1.11,"v2":1.97,"vw":1.65,"bm":14.79,"sm":12.08,"wg_hi":false,"sav":2741,"h4":251.2,"h2":158.6,"sf4":0.0,"sf2":0.0,"gb":13320.0}];</script>
+<script>
+(function () {
+  "use strict";
+
+  const DATA = window.__STATES_51__ || [];
+  const BY_NAME = Object.fromEntries(DATA.map(d => [d.s, d]));
+  const BY_CODE = Object.fromEntries(DATA.map(d => [d.c, d]));
+  const YEARS = ["2020–21", "2021–22", "2022–23", "2023–24", "2024–25", "2025–26"];
+  const Q1_AVG = [
+    { y: "2020–21", t4: 10639, t2: 4563, gap: 6076 },
+    { y: "2021–22", t4: 10826, t2: 4630, gap: 6196 },
+    { y: "2022–23", t4: 11096, t2: 4717, gap: 6379 },
+    { y: "2023–24", t4: 11409, t2: 4837, gap: 6572 },
+    { y: "2024–25", t4: 11723, t2: 4963, gap: 6760 },
+    { y: "2025–26", t4: 12100, t2: 5140, gap: 6960 }
+  ];
+
+  const fmt$ = n => (n == null ? "—" : (n < 0 ? "−$" : "$") + Math.round(Math.abs(n)).toLocaleString("en-US"));
+  const fmtPct = (n, d = 2) => (n == null ? "—" : n.toFixed(d) + "%");
+  const fmtPP = (n, d = 2) => (n == null ? "—" : (n > 0 ? "+" : "") + n.toFixed(d) + " pp");
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Shared helpers exposed for app-atlas-qlab.js
+  window.__A03__ = { DATA, BY_NAME, BY_CODE, YEARS, Q1_AVG, fmt$, fmtPct, fmtPP, clamp, reduceMotion };
+
+  /* ================= Floating Hover HUD ================= */
+  const hud = document.getElementById("hudTip");
+  let hudVisible = false;
+  function showHUD(html, e) {
+    hud.innerHTML = html;
+    hud.classList.add("show");
+    hudVisible = true;
+    moveHUD(e);
+  }
+  function moveHUD(e) {
+    if (!hudVisible || !e) return;
+    const pad = 16;
+    const w = hud.offsetWidth || 250;
+    const h = hud.offsetHeight || 130;
+    let x = e.clientX + 18;
+    let y = e.clientY - 12;
+    if (x + w + pad > window.innerWidth) x = e.clientX - w - 18;
+    if (y + h + pad > window.innerHeight) y = window.innerHeight - h - pad;
+    if (y < pad) y = pad;
+    hud.style.transform = `translate3d(${Math.round(x)}px, ${Math.round(y)}px, 0)`;
+  }
+  function hideHUD() {
+    hud.classList.remove("show");
+    hudVisible = false;
+  }
+  window.__A03__.showHUD = showHUD;
+  window.__A03__.moveHUD = moveHUD;
+  window.__A03__.hideHUD = hideHUD;
+
+  /* ================= Theme Switch (Archival Paper ↔ Pressroom Ink) ================= */
+  const themeBtn = document.getElementById("themeToggle");
+  const themeLabel = document.getElementById("themeLabel");
+  const themeIcon = document.getElementById("themeIcon");
+  function applyTheme(mode) {
+    document.documentElement.setAttribute("data-theme", mode);
+    themeLabel.textContent = mode === "dark" ? "Paper" : "Ink";
+    themeIcon.textContent = mode === "dark" ? "☀" : "◐";
+    try { localStorage.setItem("a03-theme", mode); } catch (_) {}
+    if (window.__A03__.onThemeChange) window.__A03__.onThemeChange(mode);
+  }
+  const savedTheme = (() => { try { return localStorage.getItem("a03-theme"); } catch (_) { return null; } })();
+  applyTheme(savedTheme || "light");
+  themeBtn.addEventListener("click", () => {
+    const cur = document.documentElement.getAttribute("data-theme");
+    applyTheme(cur === "dark" ? "light" : "dark");
+  });
+
+  /* ================= Editorial Telemetry Cursor + Tactile Specular + Magnetic ================= */
+  const ring = document.getElementById("cursorRing");
+  const tag = document.getElementById("cursorTag");
+  const hasFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (hasFinePointer && !reduceMotion) {
+    let mx = -100, my = -100, rx = -100, ry = -100;
+    let active = false;
+    window.addEventListener("pointermove", e => {
+      mx = e.clientX;
+      my = e.clientY;
+      if (!active) {
+        rx = mx; ry = my; active = true;
+        ring.classList.add("active");
+      }
+      // Check hover target for contextual cursor mode
+      const el = e.target.closest("[data-cursor], a, button, .svg-dot, .svg-bar, .st-tile");
+      if (el) {
+        const label = el.getAttribute("data-cursor");
+        if (label) {
+          tag.textContent = label;
+          tag.classList.add("show");
+        } else {
+          tag.classList.remove("show");
+        }
+        if (el.matches(".svg-dot, .svg-bar, canvas")) {
+          ring.classList.add("hover-data");
+          ring.classList.remove("hover-link");
+        } else {
+          ring.classList.add("hover-link");
+          ring.classList.remove("hover-data");
+        }
+      } else {
+        ring.classList.remove("hover-link", "hover-data");
+        tag.classList.remove("show");
+      }
+    }, { passive: true });
+    window.addEventListener("pointerdown", () => ring.classList.add("pressed"));
+    window.addEventListener("pointerup", () => ring.classList.remove("pressed"));
+    document.addEventListener("mouseleave", () => {
+      ring.classList.remove("active");
+      tag.classList.remove("show");
+      active = false;
+    });
+    (function loopCursor() {
+      rx += (mx - rx) * 0.22;
+      ry += (my - ry) * 0.22;
+      ring.style.transform = `translate3d(${rx.toFixed(1)}px, ${ry.toFixed(1)}px, 0)`;
+      tag.style.transform = `translate3d(${(rx + 22).toFixed(1)}px, ${(ry + 18).toFixed(1)}px, 0)`;
+      requestAnimationFrame(loopCursor);
+    })();
+  }
+
+  // Tactile specular spotlight on all .tactile surfaces + magnetic pull on .magnetic buttons
+  document.addEventListener("pointermove", e => {
+    const card = e.target.closest(".tactile");
+    if (card) {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", (e.clientX - r.left) + "px");
+      card.style.setProperty("--my", (e.clientY - r.top) + "px");
+    }
+  }, { passive: true });
+
+  if (hasFinePointer && !reduceMotion) {
+    document.querySelectorAll(".magnetic").forEach(btn => {
+      btn.addEventListener("pointermove", e => {
+        const r = btn.getBoundingClientRect();
+        const dx = (e.clientX - (r.left + r.width / 2)) * 0.16;
+        const dy = (e.clientY - (r.top + r.height / 2)) * 0.22;
+        btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+      });
+      btn.addEventListener("pointerleave", () => { btn.style.transform = ""; });
+    });
+
+    // Gentle 3D micro-tilt on editorial cards
+    document.querySelectorAll(".tilt-card").forEach(card => {
+      card.addEventListener("pointermove", e => {
+        const r = card.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width - 0.5;
+        const py = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = `perspective(700px) rotateX(${(-py * 4.5).toFixed(2)}deg) rotateY(${(px * 4.5).toFixed(2)}deg) translateY(-2px)`;
+      });
+      card.addEventListener("pointerleave", () => { card.style.transform = ""; });
+    });
+
+    // Crisp letterpress ink-ripple on interactive clicks
+    document.addEventListener("pointerdown", e => {
+      if (!e.target.closest("button, .st-tile, .kpi-card, .erd-node, .q-tab")) return;
+      const wave = document.createElement("span");
+      wave.className = "ink-ripple";
+      wave.style.left = e.clientX + "px";
+      wave.style.top = e.clientY + "px";
+      document.body.appendChild(wave);
+      setTimeout(() => wave.remove(), 580);
+    }, { passive: true });
+  }
+
+  /* ================= Reading Wire + Scrollspy + Reveal + Count-Up ================= */
+  const wire = document.getElementById("readWire");
+  window.addEventListener("scroll", () => {
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = h > 0 ? clamp(window.scrollY / h * 100, 0, 100) : 0;
+    wire.style.width = pct.toFixed(2) + "%";
+  }, { passive: true });
+
+  const navLinks = [...document.querySelectorAll(".nav a")];
+  const navMap = Object.fromEntries(navLinks.map(a => [a.getAttribute("href").slice(1), a]));
+  if ("IntersectionObserver" in window) {
+    const spy = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) {
+          navLinks.forEach(a => a.classList.remove("active"));
+          if (navMap[en.target.id]) navMap[en.target.id].classList.add("active");
+        }
+      });
+    }, { rootMargin: "-30% 0px -60% 0px" });
+    ["overview", "atlas", "findings", "explorer", "spotlight", "calculator", "method", "files"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) spy.observe(el);
+    });
+
+    const revIO = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) {
+          en.target.classList.add("in");
+          revIO.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll(".reveal").forEach(el => revIO.observe(el));
+
+    const cntIO = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (!en.isIntersecting) return;
+        const el = en.target;
+        const to = parseFloat(el.dataset.to);
+        const dec = parseInt(el.dataset.dec || "0", 10);
+        const pre = el.dataset.pre || "";
+        const render = v => pre + v.toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+        if (reduceMotion) { el.textContent = render(to); }
+        else {
+          const t0 = performance.now(), dur = 1150;
+          (function step(now) {
+            const p = clamp((now - t0) / dur, 0, 1);
+            const ease = 1 - Math.pow(1 - p, 3);
+            el.textContent = render(to * ease);
+            if (p < 1) requestAnimationFrame(step);
+          })(t0);
+        }
+        cntIO.unobserve(el);
+      });
+    }, { threshold: 0.35 });
+    document.querySelectorAll(".count").forEach(el => cntIO.observe(el));
+  } else {
+    document.querySelectorAll(".reveal").forEach(el => el.classList.add("in"));
+  }
+
+  /* ================= Hero Live 51-State Physics Canvas ================= */
+  const canvas = document.getElementById("heroCanvas");
+  const ctx = canvas.getContext("2d");
+  let heroMode = "burden";
+  let hoverNode = null;
+  const pointer = { x: -999, y: -999, inside: false };
+
+  // Precompute normalized positions for 3 real data views
+  function computeTargets(mode, W, H) {
+    const padL = 44, padR = 26, padT = 26, padB = 34;
+    const pw = W - padL - padR, ph = H - padT - padB;
+    return DATA.map(d => {
+      let nx = 0.5, ny = 0.5, col = "navy", rad = 6;
+      if (mode === "burden") {
+        // X: Median wage (40k..95k), Y: 4-yr tuition (6k..18.5k)
+        nx = (d.wmed - 38000) / (95000 - 38000);
+        ny = 1 - (d.t4 - 5500) / (19000 - 5500);
+        col = d.bm >= 28 ? "vermilion" : d.bm <= 16 ? "viridian" : "navy";
+        rad = d.bm >= 31 || d.bm <= 13.5 ? 7.5 : 5.4;
+      } else if (mode === "race") {
+        // X: Wage growth (15..35%), Y: Tuition growth (-6..44%)
+        nx = (d.wg - 14) / (35 - 14);
+        ny = 1 - (d.tg - (-6)) / (44 - (-6));
+        col = d.gap > 0 ? "vermilion" : "viridian";
+        rad = d.gap > 0 ? 8 : 5.2;
+      } else {
+        // X: 2-yr tuition (1k..9.5k), Y: 4-yr tuition (6k..18.5k)
+        const t2v = d.t2 != null ? d.t2 : 5117;
+        nx = (t2v - 1000) / (9500 - 1000);
+        ny = 1 - (d.t4 - 5500) / (19000 - 5500);
+        col = d.sav == null ? "faint" : d.sav >= 9500 ? "viridian" : d.sav <= 4000 ? "ochre" : "navy";
+        rad = d.sav >= 11000 ? 7.8 : 5.4;
+      }
+      return {
+        tx: padL + clamp(nx, 0.02, 0.98) * pw,
+        ty: padT + clamp(ny, 0.04, 0.96) * ph,
+        col,
+        rad
+      };
+    });
+  }
+
+  let W = 540, H = 318, DPR = Math.min(window.devicePixelRatio || 1, 2);
+  function resizeCanvas() {
+    const rect = canvas.getBoundingClientRect();
+    W = Math.max(300, Math.round(rect.width));
+    H = 318;
+    canvas.width = W * DPR;
+    canvas.height = H * DPR;
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    updateTargets();
+  }
+  const nodes = DATA.map((d, i) => ({ d, x: 260 + Math.cos(i) * 80, y: 160 + Math.sin(i) * 60, vx: 0, vy: 0, tx: 260, ty: 160, r: 5.5, col: "navy" }));
+  function updateTargets() {
+    const t = computeTargets(heroMode, W, H);
+    nodes.forEach((n, i) => { n.tx = t[i].tx; n.ty = t[i].ty; n.col = t[i].col; n.r = t[i].rad; });
+  }
+
+  function cssVar(name) {
+    return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  }
+  function drawHeroCanvas() {
+    const cPaper = cssVar("--paper");
+    const cRule = cssVar("--rule");
+    const cInk = cssVar("--ink");
+    const cMuted = cssVar("--muted");
+    const palette = {
+      vermilion: cssVar("--vermilion"),
+      viridian: cssVar("--viridian"),
+      ochre: cssVar("--ochre"),
+      navy: cssVar("--navy"),
+      faint: cssVar("--faint")
+    };
+
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = cPaper;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle coordinate grid + axis labels
+    const padL = 44, padR = 26, padT = 26, padB = 34;
+    ctx.strokeStyle = cRule;
+    ctx.lineWidth = 1;
+    ctx.setLineDash([2, 4]);
+    for (let i = 0; i <= 4; i++) {
+      const y = padT + (H - padT - padB) * (i / 4);
+      ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
+    }
+    ctx.setLineDash([]);
+
+    // Parity line for Growth Race
+    if (heroMode === "race") {
+      ctx.save();
+      ctx.strokeStyle = palette.vermilion;
+      ctx.globalAlpha = 0.45;
+      ctx.setLineDash([5, 4]);
+      const p1x = padL + ((15 - 14) / 21) * (W - padL - padR);
+      const p1y = padT + (1 - (15 + 6) / 50) * (H - padT - padB);
+      const p2x = padL + ((34 - 14) / 21) * (W - padL - padR);
+      const p2y = padT + (1 - (34 + 6) / 50) * (H - padT - padB);
+      ctx.beginPath(); ctx.moveTo(p1x, p1y); ctx.lineTo(p2x, p2y); ctx.stroke();
+      ctx.fillStyle = palette.vermilion;
+      ctx.font = '600 10px "JetBrains Mono", monospace';
+      ctx.fillText("TUITION = WAGES", p2x - 94, p2y - 6);
+      ctx.restore();
+    }
+
+    // Axis titles
+    ctx.fillStyle = cMuted;
+    ctx.font = '600 10px "JetBrains Mono", monospace';
+    const axMap = {
+      burden: ["← LOWER MEDIAN PAY · HIGHER MEDIAN PAY →", "4-YR TUITION ↑"],
+      race: ["← WAGE GROWTH 2020–25 (%) →", "TUITION GROWTH ↑"],
+      saving: ["← 2-YEAR TUITION ($) →", "4-YR TUITION ↑"]
+    };
+    ctx.fillText(axMap[heroMode][0], padL, H - 10);
+    ctx.fillText(axMap[heroMode][1], padL, 15);
+
+    // Update physics + find closest hovered node
+    let best = null, bestDist = 26;
+    nodes.forEach(n => {
+      // Spring toward target
+      let fx = (n.tx - n.x) * 0.12;
+      let fy = (n.ty - n.y) * 0.12;
+      if (pointer.inside) {
+        const dx = n.x - pointer.x, dy = n.y - pointer.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < bestDist) { bestDist = dist; best = n; }
+        // Gentle magnetic breathing near mouse (subtle push so dots never overlap cursor)
+        if (dist > 14 && dist < 82) {
+          const push = (1 - dist / 82) * 1.1;
+          fx += (dx / dist) * push;
+          fy += (dy / dist) * push;
+        }
+      }
+      n.vx = (n.vx + fx) * 0.72;
+      n.vy = (n.vy + fy) * 0.72;
+      n.x += n.vx;
+      n.y += n.vy;
+    });
+    hoverNode = best;
+
+    // Draw delicate filaments from cursor to nearby 6 states
+    if (pointer.inside) {
+      const near = nodes
+        .map(n => ({ n, dist: Math.hypot(n.x - pointer.x, n.y - pointer.y) }))
+        .filter(o => o.dist < 118)
+        .sort((a, b) => a.dist - b.dist)
+        .slice(0, 6);
+      near.forEach(o => {
+        ctx.save();
+        ctx.strokeStyle = palette[o.n.col] || cInk;
+        ctx.globalAlpha = (1 - o.dist / 118) * 0.38;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(pointer.x, pointer.y);
+        ctx.lineTo(o.n.x, o.n.y);
+        ctx.stroke();
+        ctx.restore();
+      });
+    }
+
+    // Optical crosshair inside canvas when hovering
+    if (pointer.inside) {
+      ctx.save();
+      ctx.strokeStyle = palette.vermilion;
+      ctx.globalAlpha = 0.28;
+      ctx.lineWidth = 1;
+      ctx.setLineDash([3, 3]);
+      ctx.beginPath();
+      ctx.moveTo(padL, pointer.y); ctx.lineTo(W - padR, pointer.y);
+      ctx.moveTo(pointer.x, padT); ctx.lineTo(pointer.x, H - padB);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Draw state dots + clean non-overlapping key callout labels
+    const LABEL_OFF = {
+      PA: [-24, -9], VT: [9, -7], MA: [10, 3], FL: [10, 4], DC: [-24, 4],
+      MO: [10, 4], WY: [10, 4], CT: [-24, 4], NJ: [10, -4], MN: [-24, 12], GA: [10, 4],
+      MI: [-24, 4], CA: [10, 4], SD: [10, 4]
+    };
+    const KEY_LABELS = heroMode === "burden" ? ["PA", "DC", "VT", "MA", "FL"]
+      : heroMode === "race" ? ["MO", "WY", "CT", "NJ", "MN", "GA"]
+      : ["CT", "MI", "CA", "VT", "SD"];
+
+    nodes.forEach(n => {
+      const isHov = n === hoverNode;
+      const fill = palette[n.col] || palette.navy;
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, isHov ? n.r + 3.5 : n.r, 0, Math.PI * 2);
+      ctx.fillStyle = fill;
+      ctx.globalAlpha = isHov ? 1 : 0.86;
+      ctx.fill();
+      if (isHov) {
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = cInk;
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      if (isHov || KEY_LABELS.includes(n.d.c)) {
+        const off = isHov ? [n.r + 6, 4] : (LABEL_OFF[n.d.c] || [n.r + 4, 3.5]);
+        ctx.save();
+        ctx.font = (isHov ? '700 11px ' : '600 9.5px ') + '"JetBrains Mono", monospace';
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = cPaper;
+        ctx.strokeText(n.d.c, n.x + off[0], n.y + off[1]);
+        ctx.fillStyle = isHov ? cInk : cMuted;
+        ctx.fillText(n.d.c, n.x + off[0], n.y + off[1]);
+        ctx.restore();
+      }
+    });
+
+    if (!reduceMotion) requestAnimationFrame(drawHeroCanvas);
+  }
+
+  resizeCanvas();
+  window.addEventListener("resize", resizeCanvas);
+  requestAnimationFrame(drawHeroCanvas);
+
+  canvas.addEventListener("pointermove", e => {
+    const r = canvas.getBoundingClientRect();
+    pointer.x = e.clientX - r.left;
+    pointer.y = e.clientY - r.top;
+    pointer.inside = true;
+    if (reduceMotion) drawHeroCanvas();
+    if (hoverNode) {
+      const d = hoverNode.d;
+      showHUD(`
+        <div class="ht-head"><span class="ht-title">${d.s}</span><span class="ht-badge">${d.c}</span></div>
+        <div class="ht-row"><span>4-Yr Tuition (2025–26)</span><b>${fmt$(d.t4)}</b></div>
+        <div class="ht-row"><span>Local Median Pay</span><b>${fmt$(d.wmed)}</b></div>
+        <div class="ht-row"><span>Median-Pay Burden (Q5)</span><b>${fmtPct(d.bm)}</b></div>
+        <div class="ht-row"><span>Growth Gap (Q2)</span><b>${fmtPP(d.gap)}</b></div>
+        <div class="ht-foot">Click dot to open ${d.s} in the Atlas</div>
+      `, e);
+    } else {
+      hideHUD();
+    }
+  });
+  canvas.addEventListener("pointerleave", () => { pointer.inside = false; hoverNode = null; hideHUD(); });
+  canvas.addEventListener("click", () => {
+    if (hoverNode && window.__A03__.focusStateInAtlas) {
+      window.__A03__.focusStateInAtlas(hoverNode.d.s, true);
+    }
+  });
+
+  document.querySelectorAll(".stage-pill").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".stage-pill").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      heroMode = btn.dataset.mode;
+      updateTargets();
+      if (reduceMotion) drawHeroCanvas();
+    });
+  });
+
+  // KPI cards jump straight to corresponding Q tab
+  document.querySelectorAll(".kpi-card[data-jump-q]").forEach(card => {
+    card.addEventListener("click", () => {
+      const idx = parseInt(card.dataset.jumpQ, 10);
+      if (window.__A03__.selectQ) window.__A03__.selectQ(idx);
+      document.getElementById("explorer").scrollIntoView({ behavior: "smooth" });
+    });
+  });
+
+  /* ================= Live State Ticker ================= */
+  const TICK_ITEMS = [
+    { s: "Pennsylvania", txt: '<b>PA</b> Q5 Peak Burden <span class="up">34.19%</span> ($16,991 / $49,690)' },
+    { s: "Washington, DC", txt: '<b>DC</b> Q5 Lowest Burden <span class="ok">9.43%</span> ($8,636 / $91,540)' },
+    { s: "Missouri", txt: '<b>MO</b> Q2 Largest Gap <span class="up">+16.90 pp</span> (Tuition +40.9% vs Pay +24.0%)' },
+    { s: "Connecticut", txt: '<b>CT</b> Q7 Top 2-Yr Saving <span class="ok">$12,135/yr</span> ($17,353 vs $5,218)' },
+    { s: "Vermont", txt: '<b>VT</b> Q8 Largest Shortfall <span class="up">−$3,160</span> (545.2 hrs needed)' },
+    { s: "Louisiana", txt: '<b>LA</b> Q3 Peak 2-Yr Volatility <span class="gold">6.28 pp</span>' },
+    { s: "New Mexico", txt: '<b>NM</b> Q3 Peak 4-Yr Volatility <span class="gold">4.87 pp</span>' },
+    { s: "Florida", txt: '<b>FL</b> Lowest State Burden <span class="ok">13.28%</span> · Lowest 4-Yr Tuition $6,359' },
+    { s: "Massachusetts", txt: '<b>MA</b> BU Home State · Burden <span class="gold">24.98%</span> · 2-Yr Saving $8,262' },
+    { s: "Michigan", txt: '<b>MI</b> #2 Burden <span class="up">33.85%</span> · #2 Saving <span class="ok">$12,026</span>' }
+  ];
+  const tickerTrack = document.getElementById("tickerTrack");
+  const tickMarkup = TICK_ITEMS.map(it => `<button class="tick-item" type="button" data-state="${it.s}">${it.txt}</button>`).join("");
+  tickerTrack.innerHTML = tickMarkup + tickMarkup; // seamless loop
+  tickerTrack.addEventListener("click", e => {
+    const btn = e.target.closest(".tick-item");
+    if (btn && window.__A03__.focusStateInAtlas) {
+      window.__A03__.focusStateInAtlas(btn.dataset.state, true);
+    }
+  });
+
+  /* ================= Findings Micro-Labs ================= */
+  // 1) Interactive Year Scrubber + Time-Lapse Play (Q1)
+  const scrubber = document.getElementById("yearScrubber");
+  const playYearsBtn = document.getElementById("playYearsBtn");
+  let yrPlayTimer = null;
+  function renderScrubber() {
+    const row = Q1_AVG[parseInt(scrubber.value, 10)];
+    document.getElementById("scrubYearLbl").textContent = row.y;
+    document.getElementById("scrubGapVal").textContent = fmt$(row.gap);
+    document.getElementById("scrubVal4").textContent = fmt$(row.t4);
+    document.getElementById("scrubVal2").textContent = fmt$(row.t2);
+    document.getElementById("scrubBar4").style.width = (row.t4 / 12500 * 100).toFixed(1) + "%";
+    document.getElementById("scrubBar2").style.width = (row.t2 / 12500 * 100).toFixed(1) + "%";
+  }
+  scrubber.addEventListener("input", () => {
+    if (yrPlayTimer) { clearInterval(yrPlayTimer); yrPlayTimer = null; playYearsBtn.textContent = "▶ Play"; }
+    renderScrubber();
+  });
+  playYearsBtn.addEventListener("click", () => {
+    if (yrPlayTimer) {
+      clearInterval(yrPlayTimer); yrPlayTimer = null;
+      playYearsBtn.textContent = "▶ Play";
+      return;
+    }
+    scrubber.value = 0;
+    renderScrubber();
+    playYearsBtn.textContent = "❚❚ Pause";
+    yrPlayTimer = setInterval(() => {
+      const next = parseInt(scrubber.value, 10) + 1;
+      if (next > 5) {
+        clearInterval(yrPlayTimer); yrPlayTimer = null;
+        playYearsBtn.textContent = "▶ Play";
+        return;
+      }
+      scrubber.value = next;
+      renderScrubber();
+    }, 650);
+  });
+  renderScrubber();
+
+  // 2) Five Exceptions Pills (Q2)
+  const excStates = DATA.filter(d => d.gap > 0).sort((a, b) => b.gap - a.gap);
+  const excPills = document.getElementById("excPills");
+  const excDetail = document.getElementById("excDetail");
+  excPills.innerHTML = excStates.map(d => `<button class="exc-pill" type="button" data-state="${d.s}">${d.c} ${fmtPP(d.gap)}</button>`).join("");
+  excPills.addEventListener("pointerover", e => {
+    const b = e.target.closest(".exc-pill");
+    if (!b) return;
+    const d = BY_NAME[b.dataset.state];
+    excDetail.innerHTML = `${d.s}: Tuition <b>+${d.tg.toFixed(2)}%</b> vs Wages <b>+${d.wg.toFixed(2)}%</b> → <b style="color:var(--vermilion)">${fmtPP(d.gap)} gap</b>`;
+  });
+  excPills.addEventListener("click", e => {
+    const b = e.target.closest(".exc-pill");
+    if (b && window.__A03__.focusStateInAtlas) window.__A03__.focusStateInAtlas(b.dataset.state, true);
+  });
+
+  // 3) 450-Hr Coverage Tier Toggle (Q8)
+  document.getElementById("findingWorkSeg").addEventListener("click", e => {
+    const b = e.target.closest(".seg-btn");
+    if (!b) return;
+    document.querySelectorAll("#findingWorkSeg .seg-btn").forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    const is2 = b.dataset.tier === "2yr";
+    const bar = document.getElementById("findingWorkBar");
+    const pct = document.getElementById("findingWorkPct");
+    const note = document.getElementById("findingWorkNote");
+    if (is2) {
+      pct.textContent = "100%";
+      pct.style.color = "var(--viridian)";
+      bar.style.width = "100%";
+      bar.style.background = "var(--viridian)";
+      note.innerHTML = "All <b>49 of 49</b> states with two-year data are fully covered (max needed: South Dakota at 276.5 hrs).";
+    } else {
+      pct.textContent = "76.5%";
+      pct.style.color = "var(--ochre)";
+      bar.style.width = "76.5%";
+      bar.style.background = "var(--ochre)";
+      note.innerHTML = "<b>12 places fall short</b> — Vermont worst at <b>−$3,160</b> (545.2 hrs), followed by PA (−$2,771), MI (−$2,634), NH (−$2,516).";
+    }
+  });
+
+  /* ================= Spotlight Case-File Carousel ================= */
+  const SPOTS = [
+    {
+      s: "Pennsylvania", num: "34.19%", cap: "Q5 · Peak Median-Pay Burden",
+      title: "Pennsylvania — The heaviest tuition burden in America",
+      desc: "One year of published public four-year tuition ($16,991) consumes 34.19% of local median annual pay ($49,690) — over 3.6× higher than DC’s share. Even though wages outgrew tuition here, the starting cost level remains steep.",
+      facts: ["4-Yr: $16,991", "Median Pay: $49,690", "2-Yr Saving: $10,692", "450-Hr Gap: −$2,771"],
+      color: "vermilion"
+    },
+    {
+      s: "Washington, DC", num: "9.43%", cap: "Q5 · Lowest Median-Pay Burden",
+      title: "Washington, DC — Where high local pay wins outright",
+      desc: "DC pairs the nation’s highest median wage ($91,540) with moderate public four-year tuition ($8,636) for the lightest burden in the country at 9.43%. Among the 50 states, Florida is lowest at 13.28%.",
+      facts: ["4-Yr: $8,636", "Median Pay: $91,540", "Mean Hourly: $53.37", "450-Hr Hours Needed: 161.8"],
+      color: "viridian"
+    },
+    {
+      s: "Missouri", num: "+16.90 pp", cap: "Q2 · Largest Tuition vs Wage Gap",
+      title: "Missouri — The clearest exception to the national headline",
+      desc: "Across 46 of 51 places, local wages outpaced tuition. Missouri shattered the trend: four-year tuition surged +40.87% while annual mean wages rose +23.97% — a +16.90 percentage point gap, more than double #2 Wyoming (+8.09 pp).",
+      facts: ["Tuition Growth: +40.87%", "Wage Growth: +23.97%", "4-Yr (2025–26): $13,146", "Rank: #1 of 5 Exceptions"],
+      color: "vermilion"
+    },
+    {
+      s: "Connecticut", num: "$12,135", cap: "Q7 · Largest In-State 2-Yr Saving",
+      title: "Connecticut — Where the two-year starting path pays off most",
+      desc: "Choosing a public two-year college ($5,218) instead of a four-year campus ($17,353) within Connecticut saves $12,135 in year one — nearly double the national median saving of $6,828, while tuition also beat local wage growth (+3.73 pp).",
+      facts: ["4-Yr: $17,353", "2-Yr: $5,218", "Gap vs Median: +$5,307", "Q2 Growth Gap: +3.73 pp"],
+      color: "viridian"
+    },
+    {
+      s: "Vermont", num: "−$3,160", cap: "Q8 · Deepest 450-Hr Work Shortfall",
+      title: "Vermont — Where a 450-hour campus job still isn’t enough",
+      desc: "At $18,100, Vermont has the highest public four-year tuition in the U.S. Even working 15 hours/week for 30 weeks at the state’s $33.20 average hourly pay ($14,940 gross), a student remains $3,160 short — needing 545.2 hours.",
+      facts: ["4-Yr: $18,100 (#1 US)", "450-Hr Budget: $14,940", "Hours Needed: 545.2", "2-Yr Tuition: $8,900 (Covered)"],
+      color: "ochre"
+    }
+  ];
+
+  const spotPills = document.getElementById("spotPills");
+  const spotCard = document.getElementById("spotCard");
+  let curSpot = 0, spotTimer = null;
+
+  spotPills.innerHTML = SPOTS.map((sp, i) => `<button class="pill-btn${i === 0 ? " active" : ""}" data-spot="${i}" type="button">${sp.s}</button>`).join("");
+  function renderSpot(idx) {
+    curSpot = (idx + SPOTS.length) % SPOTS.length;
+    spotPills.querySelectorAll(".pill-btn").forEach((b, j) => b.classList.toggle("active", j === curSpot));
+    const sp = SPOTS[curSpot];
+    const d = BY_NAME[sp.s];
+    // Mini 6-year sparkline SVG for this state
+    const maxV = Math.max(...d.t4h) * 1.05;
+    const minV = Math.min(...d.t4h) * 0.9;
+    const pts = d.t4h.map((v, k) => `${(12 + k * 42).toFixed(1)},${(56 - ((v - minV) / (maxV - minV || 1)) * 42).toFixed(1)}`).join(" ");
+    spotCard.innerHTML = `
+      <div class="spot-vis">
+        <div class="spot-big" style="color:var(--${sp.color})">${sp.num}</div>
+        <div class="spot-cap">${sp.cap}</div>
+        <svg viewBox="0 0 236 68" style="width:100%;margin-top:14px" aria-label="${sp.s} 6-year 4-year tuition trend">
+          <polyline fill="none" stroke="var(--${sp.color})" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${pts}" />
+          ${d.t4h.map((v, k) => `<circle cx="${(12 + k * 42).toFixed(1)}" cy="${(56 - ((v - minV) / (maxV - minV || 1)) * 42).toFixed(1)}" r="${k === 5 ? 4.5 : 2.5}" fill="var(--${sp.color})" />`).join("")}
+          <text x="12" y="66" class="svg-axis">2020 (${fmt$(d.t4h[0])})</text>
+          <text x="224" y="66" class="svg-axis" text-anchor="end">2025 (${fmt$(d.t4h[5])})</text>
+        </svg>
+      </div>
+      <div class="spot-txt">
+        <h3>${sp.title}</h3>
+        <p>${sp.desc}</p>
+        <div class="spot-facts">${sp.facts.map(f => `<span class="spot-fact">${f}</span>`).join("")}</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn-primary" type="button" id="spotOpenAtlas">Inspect ${sp.s} in Atlas →</button>
+          <button class="btn-ghost" type="button" id="spotLoadSim">Load in Simulator</button>
+        </div>
+      </div>
+      <div class="spot-prog" id="spotProg"></div>
+    `;
+    document.getElementById("spotOpenAtlas").addEventListener("click", () => window.__A03__.focusStateInAtlas(sp.s, true));
+    document.getElementById("spotLoadSim").addEventListener("click", () => {
+      loadSimState(sp.s, "4yr");
+      document.getElementById("calculator").scrollIntoView({ behavior: "smooth" });
+    });
+    if (!reduceMotion) {
+      const prog = document.getElementById("spotProg");
+      prog.style.transition = "none"; prog.style.width = "0%";
+      requestAnimationFrame(() => { prog.style.transition = "width 7s linear"; prog.style.width = "100%"; });
+    }
+  }
+  function startSpot() {
+    clearInterval(spotTimer);
+    if (!reduceMotion) spotTimer = setInterval(() => renderSpot(curSpot + 1), 7000);
+  }
+  spotPills.addEventListener("click", e => {
+    const b = e.target.closest(".pill-btn");
+    if (b) { renderSpot(parseInt(b.dataset.spot, 10)); startSpot(); }
+  });
+  document.getElementById("spotPrev").addEventListener("click", () => { renderSpot(curSpot - 1); startSpot(); });
+  document.getElementById("spotNext").addEventListener("click", () => { renderSpot(curSpot + 1); startSpot(); });
+  const spotSec = document.getElementById("spotlight");
+  spotSec.addEventListener("pointerenter", () => clearInterval(spotTimer));
+  spotSec.addEventListener("pointerleave", startSpot);
+  renderSpot(0);
+  startSpot();
+
+  /* ================= Interactive Simulator (Q5 51-State Rank + Q8 Work Planner) ================= */
+  const simSelect = document.getElementById("simStateSelect");
+  simSelect.innerHTML = DATA.map(d => `<option value="${d.s}">${d.s} (${d.c})</option>`).join("");
+  simSelect.value = "Massachusetts";
+  let simTier = "4yr";
+
+  const rTuition = document.getElementById("rTuition");
+  const rPay = document.getElementById("rPay");
+  const rHrs = document.getElementById("rHrs");
+  const rWks = document.getElementById("rWks");
+  const nWage = document.getElementById("nWage");
+  const nGoal = document.getElementById("nGoal");
+  const sortedBurden = [...DATA].sort((a, b) => a.bm - b.bm);
+
+  function loadSimState(stateName, tier) {
+    const d = BY_NAME[stateName];
+    if (!d) return;
+    simSelect.value = d.s;
+    simTier = tier || simTier;
+    document.querySelectorAll("#simTierSeg .seg-btn").forEach(b => b.classList.toggle("active", b.dataset.tier === simTier));
+    document.querySelectorAll(".preset-bar .pill-btn").forEach(b => b.classList.toggle("active", b.dataset.preset === d.s));
+    const tVal = (simTier === "2yr" && d.t2 != null) ? d.t2 : d.t4;
+    rTuition.value = tVal;
+    rPay.value = d.wmed;
+    nWage.value = d.hr.toFixed(2);
+    nGoal.value = tVal;
+    updateSimulator();
+  }
+  window.__A03__.loadSimState = loadSimState;
+
+  function updateSimulator() {
+    const t = +rTuition.value;
+    const p = +rPay.value;
+    document.getElementById("oTuition").textContent = fmt$(t);
+    document.getElementById("oPay").textContent = fmt$(p);
+    const burden = (t / p) * 100;
+    const burden2 = Math.round(burden * 100) / 100;
+    document.getElementById("burdenNum").textContent = burden.toFixed(2) + "%";
+
+    // Rank against all 51 places (1 = heaviest burden, 51 = lightest)
+    const heavier = DATA.filter(d => d.bm > burden2).length;
+    const rank = heavier + 1;
+    const rankEl = document.getElementById("burdenRank");
+    rankEl.textContent = `Heaviest Rank #${rank} of 51`;
+    rankEl.style.color = burden >= 28 ? "var(--vermilion)" : burden <= 16 ? "var(--viridian)" : "var(--ink)";
+
+    // Draw live 51-state rank dot strip
+    const minB = 5, maxB = 38;
+    const xOf = v => clamp(((v - minB) / (maxB - minB)) * 100, 1, 99);
+    const ux = xOf(burden);
+    document.getElementById("burdenStrip").innerHTML = `
+      <svg viewBox="0 0 360 34">
+        <line x1="6" y1="16" x2="354" y2="16" stroke="var(--rule-strong)" stroke-width="1.5" />
+        ${sortedBurden.map(d => `<circle cx="${(6 + xOf(d.bm) * 3.48).toFixed(1)}" cy="16" r="3" fill="${d.bm >= 31 ? "var(--vermilion)" : d.bm <= 14 ? "var(--viridian)" : "var(--faint)"}" opacity="0.65"><title>${d.s}: ${d.bm}%</title></circle>`).join("")}
+        <line x1="${(6 + ux * 3.48).toFixed(1)}" y1="4" x2="${(6 + ux * 3.48).toFixed(1)}" y2="28" stroke="var(--ink)" stroke-width="2.5" />
+        <circle cx="${(6 + ux * 3.48).toFixed(1)}" cy="16" r="6" fill="var(--vermilion)" stroke="var(--surface)" stroke-width="2" />
+        <text x="${(6 + xOf(9.43) * 3.48).toFixed(1)}" y="33" class="svg-axis" text-anchor="middle">DC 9.4%</text>
+        <text x="${(6 + xOf(34.19) * 3.48).toFixed(1)}" y="33" class="svg-axis" text-anchor="middle">PA 34.2%</text>
+      </svg>
+    `;
+    const nearest = [...DATA].sort((a, b) => Math.abs(a.bm - burden) - Math.abs(b.bm - burden))[0];
+    document.getElementById("burdenText").innerHTML =
+      `Closest real 2025–26 match: <b>${nearest.s}</b> (${nearest.bm.toFixed(2)}%). ` +
+      (burden > 34.19 ? "Exceeds Pennsylvania — heavier than every place in the study." :
+        burden < 9.43 ? "Lighter than Washington, DC — the lowest burden in the study." :
+          `Sits ${(34.19 - burden).toFixed(1)} pp below Pennsylvania and ${(burden - 9.43).toFixed(1)} pp above DC.`);
+
+    // Q8 Work Planner
+    const h = +rHrs.value, w = +rWks.value;
+    const wage = Math.max(1, parseFloat(nWage.value) || 0);
+    const goal = Math.max(1, parseFloat(nGoal.value) || 0);
+    document.getElementById("oHrs").textContent = h + " hrs";
+    document.getElementById("oWks").textContent = w + " wks";
+    const earned = h * w * wage;
+    const pct = (earned / goal) * 100;
+    const diff = earned - goal;
+    document.getElementById("earnNum").textContent = fmt$(earned);
+    const badge = document.getElementById("earnBadge");
+    badge.textContent = `${Math.round(pct)}% of Tuition`;
+    badge.style.color = diff >= 0 ? "var(--viridian)" : "var(--vermilion)";
+    const bar = document.getElementById("earnBar");
+    bar.style.width = clamp(pct, 0, 100).toFixed(1) + "%";
+    bar.style.background = diff >= 0 ? "var(--viridian)" : "var(--vermilion)";
+    const hrsNeeded = goal / wage;
+    const hrsPerWkNeeded = hrsNeeded / w;
+    document.getElementById("earnText").innerHTML = diff >= 0
+      ? `<b>Covered with ${fmt$(diff)} to spare</b> across ${h * w} gross hours (${hrsNeeded.toFixed(0)} hrs required at $${wage.toFixed(2)}/hr).`
+      : `<b>Short by ${fmt$(Math.abs(diff))}</b>. You would need <b>${hrsPerWkNeeded.toFixed(1)} hrs/wk</b> over ${w} weeks (or ${Math.ceil(hrsNeeded - h * w)} extra hours) before tax.`;
+  }
+
+  [rTuition, rPay, rHrs, rWks, nWage, nGoal].forEach(el => el.addEventListener("input", updateSimulator));
+  document.querySelectorAll(".preset-bar .pill-btn").forEach(b => b.addEventListener("click", () => loadSimState(b.dataset.preset, simTier)));
+  simSelect.addEventListener("change", () => loadSimState(simSelect.value, simTier));
+  document.getElementById("simTierSeg").addEventListener("click", e => {
+    const b = e.target.closest(".seg-btn");
+    if (b) loadSimState(simSelect.value, b.dataset.tier);
+  });
+  loadSimState("Massachusetts", "4yr");
+
+  /* ================= Interactive ERD Inspector ================= */
+  const ERD_STAGES = {
+    raw: {
+      title: "Raw Input Layer — 10 BigQuery Tables",
+      pk: "Source-native rows (uncleaned)",
+      note: "4 College Board CP-5 tables (51 rows × 26 cols each) + 6 BLS OEWS Excel imports (223,927 occupation-area rows).",
+      cols: ["table_name", "source", "rows", "grain"],
+      rows: [
+        ["raw_four_c / raw_four_2026", "College Board CP-5", "51 each", "1 row = state, years in columns"],
+        ["raw_two_c / raw_two_2026", "College Board CP-5", "51 each", "1 row = state, years in columns"],
+        ["raw_oews_2020 … 2025", "BLS OEWS (May)", "223,927 total", "1 row = state × occupation code"]
+      ]
+    },
+    clean: {
+      title: "Cleaned Layer — 7 Standardized Tables",
+      pk: "tuition_clean: (state, academic_year) · wage_YYYY_clean: (state)",
+      note: "Unpivoted tuition across 2020–2025 and filtered BLS OEWS strictly to OCC_CODE = '00-0000' (All Occupations, 51 places/year).",
+      cols: ["state", "start_year", "tuition_2yr_current", "tuition_4yr_current", "A_MEAN (2025)", "A_MEDIAN (2025)"],
+      rows: [
+        ["Massachusetts", "2025", "$7,621", "$15,883", "$85,610", "$63,590"],
+        ["Pennsylvania", "2025", "$6,299", "$16,991", "$65,730", "$49,690"],
+        ["Missouri", "2025", "$4,822", "$13,146", "$62,160", "$47,800"],
+        ["District of Columbia", "2025", "NULL", "$8,636", "$111,010", "$91,540"]
+      ]
+    },
+    joined: {
+      title: "Joined Analysis View — ba-777-g3.a03_tuition_wages.tuition_and_wages",
+      pk: "(state, academic_year) · 306 rows = 51 places × 6 years",
+      note: "1:1 join on LOWER(TRIM(state)) = LOWER(TRIM(AREA_TITLE)) AND start_year = wage_year. Feeds Q1–Q8 directly.",
+      cols: ["state", "academic_year", "t4", "t2", "A_MEDIAN", "H_MEAN", "burden_pct"],
+      rows: [
+        ["Pennsylvania", "2025–26", "$16,991", "$6,299", "$49,690", "$31.60", "34.19%"],
+        ["Connecticut", "2025–26", "$17,353", "$5,218", "$59,690", "$37.22", "29.07%"],
+        ["Vermont", "2025–26", "$18,100", "$8,900", "$56,390", "$33.20", "32.10%"],
+        ["Florida", "2025–26", "$6,359", "$3,237", "$47,880", "$31.09", "13.28%"]
+      ]
+    },
+    tableau: {
+      title: "Tableau Hyper Extract — Extract.CollegePanel",
+      pk: "(state, start_year, sector) · 600 rows",
+      note: "Reshaped into long sector format: 51×6 (306) Four-year + 49×6 (294) Two-year = 600 rows (AK & DC have no public 2-yr price).",
+      cols: ["state", "year", "sector", "tuition", "hours", "shortfall", "savings"],
+      rows: [
+        ["Vermont", "2025–26", "Four-year", "$18,100", "545.2", "$3,160.00", "$9,200"],
+        ["Vermont", "2025–26", "Two-year", "$8,900", "268.1", "$0.00", "—"],
+        ["Connecticut", "2025–26", "Four-year", "$17,353", "466.2", "$604.00", "$12,135"],
+        ["South Dakota", "2025–26", "Four-year", "$9,438", "340.7", "$0.00", "$1,780"]
+      ]
+    }
+  };
+  const erdInspector = document.getElementById("erdInspector");
+  function renderERD(stageKey) {
+    document.querySelectorAll(".erd-node").forEach(n => n.classList.toggle("active", n.dataset.stage === stageKey));
+    const st = ERD_STAGES[stageKey];
+    erdInspector.innerHTML = `
+      <div class="erd-insp-head">
+        <div><b style="font-size:14.5px;color:#fff">${st.title}</b><div style="font-size:12px;color:#9ab0c4;margin-top:2px">${st.note}</div></div>
+        <span class="mono" style="font-size:11px;padding:4px 8px;border-radius:5px;background:rgba(255,255,255,0.1);color:#f2c464">PK: ${st.pk}</span>
+      </div>
+      <div style="overflow-x:auto">
+        <table class="erd-insp-table">
+          <thead><tr>${st.cols.map(c => `<th>${c}</th>`).join("")}</tr></thead>
+          <tbody>${st.rows.map(r => `<tr>${r.map(v => `<td>${v}</td>`).join("")}</tr>`).join("")}</tbody>
+        </table>
+      </div>
+    `;
+  }
+  document.getElementById("erdFlow").addEventListener("click", e => {
+    const n = e.target.closest(".erd-node");
+    if (n) renderERD(n.dataset.stage);
+  });
+  renderERD("raw");
+
+  /* ================= ⌘K State Search Command Palette ================= */
+  const cmdBackdrop = document.getElementById("cmdBackdrop");
+  const cmdInput = document.getElementById("cmdInput");
+  const cmdResults = document.getElementById("cmdResults");
+  let cmdSel = 0, cmdList = [];
+
+  function openCmd() {
+    cmdBackdrop.classList.add("open");
+    cmdInput.value = "";
+    renderCmdResults("");
+    setTimeout(() => cmdInput.focus(), 20);
+  }
+  function closeCmd() { cmdBackdrop.classList.remove("open"); }
+  function renderCmdResults(q) {
+    const term = q.trim().toLowerCase();
+    cmdList = DATA.filter(d => !term || d.s.toLowerCase().includes(term) || d.c.toLowerCase().includes(term)).slice(0, 12);
+    cmdSel = 0;
+    cmdResults.innerHTML = cmdList.map((d, i) => `
+      <button class="cmd-item${i === 0 ? " sel" : ""}" data-state="${d.s}" type="button">
+        <div><b>${d.s}</b> <span style="margin-left:6px">${d.c}</span></div>
+        <span>Burden ${d.bm.toFixed(1)}% · 4-Yr ${fmt$(d.t4)} · Gap ${fmtPP(d.gap, 1)}</span>
+      </button>
+    `).join("") || `<div style="padding:18px;text-align:center;color:var(--muted);font-size:13px">No matching state found.</div>`;
+  }
+  document.getElementById("openCmd").addEventListener("click", openCmd);
+  document.getElementById("atlasSearchBtn").addEventListener("click", openCmd);
+  cmdBackdrop.addEventListener("click", e => { if (e.target === cmdBackdrop) closeCmd(); });
+  cmdInput.addEventListener("input", () => renderCmdResults(cmdInput.value));
+  cmdResults.addEventListener("click", e => {
+    const b = e.target.closest(".cmd-item");
+    if (b) {
+      closeCmd();
+      if (window.__A03__.focusStateInAtlas) window.__A03__.focusStateInAtlas(b.dataset.state, true);
+    }
+  });
+  window.addEventListener("keydown", e => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      cmdBackdrop.classList.contains("open") ? closeCmd() : openCmd();
+    } else if (e.key === "Escape" && cmdBackdrop.classList.contains("open")) {
+      closeCmd();
+    } else if (cmdBackdrop.classList.contains("open")) {
+      if (e.key === "ArrowDown") { e.preventDefault(); cmdSel = Math.min(cmdList.length - 1, cmdSel + 1); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); cmdSel = Math.max(0, cmdSel - 1); }
+      else if (e.key === "Enter" && cmdList[cmdSel]) {
+        e.preventDefault();
+        const st = cmdList[cmdSel].s;
+        closeCmd();
+        if (window.__A03__.focusStateInAtlas) window.__A03__.focusStateInAtlas(st, true);
+        return;
+      }
+      cmdResults.querySelectorAll(".cmd-item").forEach((el, i) => el.classList.toggle("sel", i === cmdSel));
+    }
+  });
+})();
+
+</script>
+<script>
+(function () {
+  "use strict";
+
+  const A = window.__A03__;
+  const { DATA, BY_NAME, BY_CODE, YEARS, Q1_AVG, fmt$, fmtPct, fmtPP, clamp, showHUD, moveHUD, hideHUD } = A;
+
+  /* =====================================================================
+     SECTION 01 · 51-STATE US GEOGRAPHIC TILE ATLAS + HEAD-TO-HEAD DUEL
+     ===================================================================== */
+  const US_POS = {
+    AK:[1,1], ME:[12,1],
+    VT:[11,2], NH:[12,2],
+    WA:[2,3], ID:[3,3], MT:[4,3], ND:[5,3], MN:[6,3], WI:[7,3], MI:[9,3], NY:[10,3], MA:[11,3], RI:[12,3],
+    OR:[2,4], NV:[3,4], WY:[4,4], SD:[5,4], IA:[6,4], IL:[7,4], IN:[8,4], OH:[9,4], PA:[10,4], NJ:[11,4], CT:[12,4],
+    CA:[2,5], UT:[3,5], CO:[4,5], NE:[5,5], MO:[6,5], KY:[7,5], WV:[8,5], VA:[9,5], MD:[10,5], DE:[11,5], DC:[12,5],
+    AZ:[3,6], NM:[4,6], KS:[5,6], AR:[6,6], TN:[7,6], NC:[8,6], SC:[9,6],
+    OK:[5,7], LA:[6,7], MS:[7,7], AL:[8,7], GA:[9,7],
+    HI:[1,8], TX:[5,8], FL:[10,8]
+  };
+
+  function lerpColor(c1, c2, t) {
+    t = clamp(t, 0, 1);
+    const r = Math.round(c1[0] + (c2[0] - c1[0]) * t);
+    const g = Math.round(c1[1] + (c2[1] - c1[1]) * t);
+    const b = Math.round(c1[2] + (c2[2] - c1[2]) * t);
+    return `rgb(${r},${g},${b})`;
+  }
+  function textOn(rgbStr) {
+    const m = rgbStr.match(/\d+/g).map(Number);
+    const lum = (0.299 * m[0] + 0.587 * m[1] + 0.114 * m[2]) / 255;
+    return lum > 0.57 ? "#111820" : "#fcfaf5";
+  }
+
+  const ATLAS_METRICS = {
+    bm: {
+      desc: "<b>Q5 · Median-Pay Burden (2025–26):</b> Published 4-year tuition ÷ local annual median pay.",
+      minLbl: "9.4% (DC)", maxLbl: "34.2% (PA)",
+      grad: "linear-gradient(90deg, #1b7a6e, #e8d9b5, #c03329)",
+      val: d => d.bm,
+      fmt: v => v.toFixed(1) + "%",
+      color: v => {
+        const t = clamp((v - 9.4) / (34.2 - 9.4), 0, 1);
+        return t < 0.5 ? lerpColor([27, 122, 110], [234, 217, 179], t * 2) : lerpColor([234, 217, 179], [192, 51, 41], (t - 0.5) * 2);
+      }
+    },
+    gap: {
+      desc: "<b>Q2 · Tuition vs. Wage Growth Gap (2020–25):</b> Positive (vermilion) = tuition beat wages (only 5 places).",
+      minLbl: "−31.3 pp (GA)", maxLbl: "+16.9 pp (MO)",
+      grad: "linear-gradient(90deg, #156a61, #d8e5df, #c03329)",
+      val: d => d.gap,
+      fmt: v => (v > 0 ? "+" : "") + v.toFixed(1),
+      color: v => v > 0
+        ? lerpColor([232, 134, 112], [186, 36, 30], clamp(v / 17, 0, 1))
+        : lerpColor([215, 228, 222], [21, 106, 97], clamp(Math.abs(v) / 31.3, 0, 1))
+    },
+    sav: {
+      desc: "<b>Q7 · In-State 2-Year Saving (2025–26):</b> 4-year minus 2-year tuition in the same state (49 states; AK/DC n/a).",
+      minLbl: "$1.8k (SD)", maxLbl: "$12.1k (CT)",
+      grad: "linear-gradient(90deg, #e7dfd0, #559f92, #12564e)",
+      val: d => d.sav,
+      fmt: v => v == null ? "n/a" : "$" + (v / 1000).toFixed(1) + "k",
+      color: v => v == null ? "rgb(142,148,156)" : lerpColor([231, 223, 208], [18, 92, 83], clamp((v - 1780) / (12135 - 1780), 0, 1))
+    },
+    sf4: {
+      desc: "<b>Q8 · 450-Hour Campus Job Shortfall (4-Year):</b> Vermilion = 12 states still owed after 450 hrs × mean hourly pay.",
+      minLbl: "$0 (39 covered)", maxLbl: "−$3,160 (VT)",
+      grad: "linear-gradient(90deg, #1a7368, #df9c4e, #c03329)",
+      val: d => d.sf4,
+      fmt: v => v > 0 ? "−$" + (v >= 1000 ? (v / 1000).toFixed(1) + "k" : Math.round(v)) : "OK",
+      color: v => v > 0 ? lerpColor([228, 139, 98], [186, 34, 28], clamp(v / 3160, 0, 1)) : "rgb(35,122,110)"
+    },
+    t4: {
+      desc: "<b>Q4 · 2025–26 Public 4-Year Tuition:</b> Published in-state tuition and required fees (Min FL $6,359 → Max VT $18,100).",
+      minLbl: "$6.4k (FL)", maxLbl: "$18.1k (VT)",
+      grad: "linear-gradient(90deg, #dde6ee, #4b749e, #152f4d)",
+      val: d => d.t4,
+      fmt: v => "$" + (v / 1000).toFixed(1) + "k",
+      color: v => lerpColor([221, 230, 238], [21, 47, 77], clamp((v - 6359) / (18100 - 6359), 0, 1))
+    },
+    v4: {
+      desc: "<b>Q3 · 4-Year Tuition Volatility (2020–25):</b> Standard deviation of 5 year-over-year growth rates (pp). Peak: NM 4.87 pp.",
+      minLbl: "0.0 pp (DC)", maxLbl: "4.87 pp (NM)",
+      grad: "linear-gradient(90deg, #e7e1d3, #d39b3d, #a33224)",
+      val: d => d.v4,
+      fmt: v => v.toFixed(1) + "pp",
+      color: v => lerpColor([232, 226, 212], [176, 56, 36], clamp(v / 4.87, 0, 1))
+    }
+  };
+
+  let curMetric = "bm";
+  let stateA = "Massachusetts";
+  let stateB = "Pennsylvania";
+
+  const usGrid = document.getElementById("usGrid");
+  const dossierEl = document.getElementById("stateDossier");
+
+  function renderAtlasMap() {
+    const m = ATLAS_METRICS[curMetric];
+    document.getElementById("atlasMetricDesc").innerHTML = m.desc;
+    document.getElementById("legMin").textContent = m.minLbl;
+    document.getElementById("legMax").textContent = m.maxLbl;
+    document.getElementById("legGrad").style.background = m.grad;
+
+    usGrid.innerHTML = DATA.map(d => {
+      const pos = US_POS[d.c];
+      if (!pos) return "";
+      const v = m.val(d);
+      const bg = m.color(v);
+      const fg = textOn(bg);
+      const clsA = d.s === stateA ? " pinned-a" : "";
+      const clsB = d.s === stateB ? " pinned-b" : "";
+      return `
+        <button class="st-tile${clsA}${clsB}" type="button" data-state="${d.s}"
+          style="grid-column:${pos[0]};grid-row:${pos[1]};background:${bg};color:${fg}"
+          aria-label="${d.s}: ${m.fmt(v)}">
+          ${d.s === stateA || d.s === stateB ? '<span class="pin-dot"></span>' : ""}
+          <span class="code">${d.c}</span>
+          <span class="val">${m.fmt(v)}</span>
+        </button>
+      `;
+    }).join("");
+  }
+
+  function renderDossier(previewName) {
+    const a = BY_NAME[previewName || stateA];
+    const b = BY_NAME[stateB];
+    const isPreview = Boolean(previewName && previewName !== stateA);
+    const burdenRank = DATA.filter(x => x.bm > a.bm).length + 1;
+
+    // Dual-line 6-year tuition comparison SVG (State A vs State B)
+    const allVals = [...a.t4h, ...b.t4h].filter(v => v != null);
+    const maxY = Math.max(...allVals) * 1.08;
+    const minY = Math.min(...allVals) * 0.88;
+    const yOf = v => 86 - ((v - minY) / (maxY - minY || 1)) * 70;
+    const ptsA = a.t4h.map((v, i) => `${(18 + i * 54).toFixed(1)},${yOf(v).toFixed(1)}`).join(" ");
+    const ptsB = b.t4h.map((v, i) => `${(18 + i * 54).toFixed(1)},${yOf(v).toFixed(1)}`).join(" ");
+
+    dossierEl.innerHTML = `
+      <div class="dos-top">
+        <div>
+          <div class="dos-name">${a.s}</div>
+          <div class="dos-sub">${isPreview ? "LIVE HOVER PREVIEW" : "PINNED STATE A"} · Burden Rank #${burdenRank}/51</div>
+        </div>
+        <span class="dos-badge">${a.c}</span>
+      </div>
+
+      <div class="dos-kpis">
+        <div class="dos-k">
+          <label>4-Yr Tuition (25–26)</label>
+          <strong>${fmt$(a.t4)}</strong>
+          <span>2-Yr: ${a.t2 != null ? fmt$(a.t2) : "n/a"}</span>
+        </div>
+        <div class="dos-k">
+          <label>Median-Pay Burden</label>
+          <strong style="color:${a.bm >= 28 ? "var(--vermilion)" : a.bm <= 16 ? "var(--viridian)" : "var(--ink)"}">${fmtPct(a.bm)}</strong>
+          <span>Med Pay: ${fmt$(a.wmed)}</span>
+        </div>
+        <div class="dos-k">
+          <label>Growth Gap (Q2)</label>
+          <strong style="color:${a.gap > 0 ? "var(--vermilion)" : "var(--viridian)"}">${fmtPP(a.gap)}</strong>
+          <span>T ${a.tg >= 0 ? "+" : ""}${a.tg.toFixed(1)}% · W +${a.wg.toFixed(1)}%</span>
+        </div>
+        <div class="dos-k">
+          <label>2-Yr Saving (Q7)</label>
+          <strong style="color:var(--viridian)">${a.sav != null ? fmt$(a.sav) : "n/a"}</strong>
+          <span>450h: ${a.sf4 > 0 ? "−" + fmt$(a.sf4) : "Covered"}</span>
+        </div>
+      </div>
+
+      <div class="dos-spark-box">
+        <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:10.5px;color:var(--muted);margin-bottom:6px">
+          <span>6-YR 4-YEAR TUITION TRAJECTORY</span>
+          <span><b style="color:var(--ink)">— ${a.c}</b> &nbsp; <b style="color:var(--vermilion)">┄ ${b.c}</b></span>
+        </div>
+        <svg viewBox="0 0 306 102">
+          <polyline fill="none" stroke="var(--vermilion)" stroke-width="2" stroke-dasharray="4 3" points="${ptsB}" />
+          <polyline fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round" points="${ptsA}" />
+          ${a.t4h.map((v, i) => `<circle cx="${18 + i * 54}" cy="${yOf(v).toFixed(1)}" r="${i === 5 ? 4 : 2.5}" fill="var(--ink)" />`).join("")}
+          <text x="18" y="99" class="svg-axis">2020</text>
+          <text x="153" y="99" class="svg-axis" text-anchor="middle">2022–23</text>
+          <text x="288" y="99" class="svg-axis" text-anchor="end">2025</text>
+        </svg>
+      </div>
+
+      <div class="duel-bar">
+        <span class="mono" style="font-size:11px;color:var(--muted);white-space:nowrap">DUEL VS:</span>
+        <select id="duelSelect" aria-label="Compare against State B">
+          ${DATA.map(d => `<option value="${d.s}"${d.s === stateB ? " selected" : ""}>${d.s} (${d.c})</option>`).join("")}
+        </select>
+      </div>
+
+      <table class="duel-table">
+        <thead><tr><th>Metric</th><th>${a.c}</th><th>${b.c}</th></tr></thead>
+        <tbody>
+          <tr><td>4-Yr Tuition</td><td class="${a.t4 <= b.t4 ? "duel-win" : "duel-lose"}">${fmt$(a.t4)}</td><td class="${b.t4 < a.t4 ? "duel-win" : "duel-lose"}">${fmt$(b.t4)}</td></tr>
+          <tr><td>Median Burden</td><td class="${a.bm <= b.bm ? "duel-win" : "duel-lose"}">${a.bm.toFixed(1)}%</td><td class="${b.bm < a.bm ? "duel-win" : "duel-lose"}">${b.bm.toFixed(1)}%</td></tr>
+          <tr><td>2-Yr Saving</td><td>${a.sav != null ? fmt$(a.sav) : "—"}</td><td>${b.sav != null ? fmt$(b.sav) : "—"}</td></tr>
+          <tr><td>Hrs for 4-Yr</td><td class="${a.h4 <= b.h4 ? "duel-win" : "duel-lose"}">${a.h4.toFixed(0)}h</td><td class="${b.h4 < a.h4 ? "duel-win" : "duel-lose"}">${b.h4.toFixed(0)}h</td></tr>
+        </tbody>
+      </table>
+
+      <div style="margin-top:12px;display:flex;gap:8px">
+        <button class="btn-primary" id="dosLoadSim" type="button" style="flex:1;justify-content:center;padding:9px 12px;font-size:12.5px">Load ${a.c} in Simulator →</button>
+      </div>
+    `;
+
+    document.getElementById("duelSelect").addEventListener("change", e => {
+      stateB = e.target.value;
+      renderAtlasMap();
+      renderDossier();
+    });
+    document.getElementById("dosLoadSim").addEventListener("click", () => {
+      A.loadSimState(a.s, "4yr");
+      document.getElementById("calculator").scrollIntoView({ behavior: "smooth" });
+    });
+  }
+
+  usGrid.addEventListener("pointerover", e => {
+    const tile = e.target.closest(".st-tile");
+    if (!tile) return;
+    const d = BY_NAME[tile.dataset.state];
+    renderDossier(d.s);
+    showHUD(`
+      <div class="ht-head"><span class="ht-title">${d.s}</span><span class="ht-badge">${d.c}</span></div>
+      <div class="ht-row"><span>4-Yr Tuition (25–26)</span><b>${fmt$(d.t4)}</b></div>
+      <div class="ht-row"><span>2-Yr Tuition (25–26)</span><b>${d.t2 != null ? fmt$(d.t2) : "n/a"}</b></div>
+      <div class="ht-row"><span>Median-Pay Burden</span><b>${fmtPct(d.bm)}</b></div>
+      <div class="ht-row"><span>Growth Gap (Q2)</span><b>${fmtPP(d.gap)}</b></div>
+      <div class="ht-foot">Click to pin A · Shift+Click to set Duel B</div>
+    `, e);
+  });
+  usGrid.addEventListener("pointermove", e => moveHUD(e));
+  usGrid.addEventListener("pointerleave", () => { hideHUD(); renderDossier(); });
+  usGrid.addEventListener("click", e => {
+    const tile = e.target.closest(".st-tile");
+    if (!tile) return;
+    if (e.shiftKey) stateB = tile.dataset.state;
+    else stateA = tile.dataset.state;
+    renderAtlasMap();
+    renderDossier();
+  });
+
+  document.getElementById("atlasMetrics").addEventListener("click", e => {
+    const b = e.target.closest(".pill-btn");
+    if (!b) return;
+    document.querySelectorAll("#atlasMetrics .pill-btn").forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    curMetric = b.dataset.metric;
+    renderAtlasMap();
+  });
+
+  A.focusStateInAtlas = function (name, scroll) {
+    if (!BY_NAME[name]) return;
+    stateA = name;
+    renderAtlasMap();
+    renderDossier();
+    if (scroll) document.getElementById("atlas").scrollIntoView({ behavior: "smooth" });
+  };
+
+  document.getElementById("atlasRandomBtn").addEventListener("click", () => {
+    const a = DATA[Math.floor(Math.random() * DATA.length)];
+    let b = DATA[Math.floor(Math.random() * DATA.length)];
+    while (b.s === a.s) b = DATA[Math.floor(Math.random() * DATA.length)];
+    stateA = a.s;
+    stateB = b.s;
+    renderAtlasMap();
+    renderDossier();
+  });
+
+  renderAtlasMap();
+  renderDossier();
+
+  /* =====================================================================
+     SECTION 03 · Q1–Q8 COMPLETE 51-STATE INTERACTIVE RESEARCH LAB
+     ===================================================================== */
+  const QUESTIONS = [
+    {
+      id: "Q1", short: "Tuition Trends", lead: "Sonic",
+      title: "Did four-year and two-year tuition move apart over time?",
+      body: "Both public tiers grew every single academic year from 2020–21 to 2025–26 — but four-year tuition rose +$1,461 (+13.7%) while two-year rose +$577 (+12.6%), stretching the average gap from $6,076 to $6,960 (+$884). Overlay any of the 51 states below to compare its trajectory against the U.S. average.",
+      insights: [
+        "Four-year average: <b>$10,639 → $12,100</b> (+$1,461 / +13.7%)",
+        "Two-year average: <b>$4,563 → $5,140</b> (+$577 / +12.6%)",
+        "Tier gap stretched <b>$6,076 → $6,960</b> (+$884 wider in five years)"
+      ],
+      sql: `SELECT start_year, COUNT(DISTINCT state) AS states,\n  ROUND(AVG(tuition_4yr_current), 0) AS avg_4yr,\n  ROUND(AVG(tuition_2yr_current), 0) AS avg_2yr\nFROM ba-777-g3.a03_tuition_wages.tuition_clean\nWHERE start_year BETWEEN 2020 AND 2025\nGROUP BY start_year ORDER BY start_year;`
+    },
+    {
+      id: "Q2", short: "Growth vs Pay", lead: "Ateh",
+      title: "Where did four-year tuition grow faster than local wages?",
+      body: "Across 46 of 51 places, local annual mean wage growth beat four-year tuition growth between 2020 and 2025. Only five states sit above the parity line — Missouri is the sharpest outlier (+16.90 pp). Toggle between the 51-state Parity Scatter and the Ranked Divergence chart.",
+      insights: [
+        "Only <b>5 of 51</b> places had tuition outpace wages: <b>MO, WY, CT, NJ, MN</b>",
+        "<b>Missouri</b> extreme: tuition +40.87% vs wages +23.97% (<b>+16.90 pp</b>)",
+        "Biggest improvement: <b>Georgia</b> (−31.28 pp; tuition fell −4.37%)"
+      ],
+      sql: `SELECT state,\n  ROUND(100*(b.tuition_4yr - a.tuition_4yr)/a.tuition_4yr, 2) AS tuition_growth,\n  ROUND(100*(w25.A_MEAN - w20.A_MEAN)/w20.A_MEAN, 2) AS wage_growth,\n  ROUND(tuition_growth - wage_growth, 2) AS gap_pp\nFROM growth ORDER BY gap_pp DESC;`
+    },
+    {
+      id: "Q3", short: "Volatility", lead: "Ateh",
+      title: "Where was year-to-year tuition growth more volatile than wages?",
+      body: "Measuring standard deviation across the five year-over-year percentage jumps (in percentage points): two-year tuition was more volatile than wages in 27 of 49 states, compared with 17 of 51 for four-year tuition. Switch sectors below to inspect every state against the parity diagonal.",
+      insights: [
+        "<b>27 of 49</b> two-year places were more volatile than wages (peak: <b>Louisiana 6.28 pp</b>)",
+        "<b>17 of 51</b> four-year places were more volatile than wages (peak: <b>New Mexico 4.87 pp</b>)",
+        "In high-swing states, families should budget with a range rather than a single figure"
+      ],
+      sql: `SELECT state,\n  ROUND(STDDEV_POP(growth_2yr), 2) AS volatility_2yr,\n  ROUND(STDDEV_POP(growth_4yr), 2) AS volatility_4yr,\n  ROUND(STDDEV_POP(growth_wage), 2) AS volatility_wage\nFROM yoy_changes GROUP BY state;`
+    },
+    {
+      id: "Q4", short: "Price Spread", lead: "Peter",
+      title: "Which college sector needs a wider range of tuition examples?",
+      body: "Every dot below is one real state in 2025–26 (N = 51 four-year, N = 49 two-year), overlaid on the exact Min / Q1 / Median / Q3 / Max box-and-whisker distribution. Four-year prices spread far wider across states — IQR $4,339 vs $1,583.",
+      insights: [
+        "Four-year spread: <b>$6,359 (FL) – $18,100 (VT)</b> · Median $11,445 · <b>IQR $4,339</b>",
+        "Two-year spread: <b>$1,438 (CA) – $8,900 (VT)</b> · Median $5,117 · <b>IQR $1,583</b>",
+        "One national average misleads families — show low, middle, and high state examples"
+      ],
+      sql: `SELECT sector, COUNT(*) AS places,\n  MIN(tuition) AS min_t, PERCENTILE_CONT(tuition, 0.25) AS q1,\n  PERCENTILE_CONT(tuition, 0.50) AS median,\n  PERCENTILE_CONT(tuition, 0.75) AS q3, MAX(tuition) AS max_t\nFROM tuition_2025 GROUP BY sector;`
+    },
+    {
+      id: "Q5", short: "Median Burden", lead: "Sally",
+      title: "Which places carry the heaviest four-year burden on median pay?",
+      body: "Dividing 2025–26 four-year tuition by local median pay reveals a 24.76 percentage-point chasm between Pennsylvania (34.19%) and DC (9.43%). Toggle between Median-Pay Burden and Sticker Price to watch rankings shuffle — notice how New York ($8,748; 14.66%) outperforms Wyoming ($7,435; 14.79%) once pay enters.",
+      insights: [
+        "Heaviest: <b>PA 34.19%</b>, MI 33.85%, NH 32.13%, VT 32.10%, DE 31.67%",
+        "Lightest: <b>DC 9.43%</b> · Lowest state: <b>Florida 13.28%</b>",
+        "<b>Rank reversal:</b> NY charges $1,313 more than WY yet takes a smaller share of median pay"
+      ],
+      sql: `SELECT state, tuition_4yr, A_MEDIAN AS median_wage,\n  ROUND(100 * SAFE_DIVIDE(tuition_4yr, A_MEDIAN), 2) AS burden_pct\nFROM tuition_2025 JOIN wage_2025 USING(state)\nORDER BY burden_pct DESC;`
+    },
+    {
+      id: "Q6", short: "Wage Groups", lead: "Sally",
+      title: "Do higher local wages offset higher four-year prices?",
+      body: "Splitting all 51 places at the simple national mean-wage benchmark ($67,387): the 20 higher-wage places average $14,110 tuition vs $10,804 in the 31 lower-wage places (+$3,306). Higher pay offsets most of the gap, but average burden is still slightly heavier where pay is higher (18.77% vs 17.68%).",
+      insights: [
+        "<b>Above-average wage (20 places):</b> mean pay $76,846 · 4-yr $14,110 · <b>18.77%</b> share",
+        "<b>Below-average wage (31 places):</b> mean pay $61,285 · 4-yr $10,804 · <b>17.68%</b> share",
+        "Difference: <b>+1.09 pp</b> — higher wages alone do not guarantee lighter burden"
+      ],
+      sql: `SELECT IF(mean_wage >= AVG(mean_wage) OVER(), 'Above', 'Below') AS grp,\n  COUNT(*) AS n, ROUND(AVG(mean_wage)) AS avg_w,\n  ROUND(AVG(tuition_4yr)) AS avg_t4,\n  ROUND(AVG(tuition_4yr / mean_wage) * 100, 2) AS avg_share\nFROM state_2025 GROUP BY grp;`
+    },
+    {
+      id: "Q7", short: "2-Yr Savings", lead: "Sonic",
+      title: "How much can a family save starting at a two-year college in-state?",
+      body: "Connected dumbbell view across all 49 states with both public sectors: each horizontal span shows the exact first-year sticker-price saving from choosing two-year over four-year within the same state. Median saving is $6,828; Connecticut tops out at $12,135.",
+      insights: [
+        "Median first-year in-state saving: <b>$6,828</b> (across 49 states)",
+        "Largest savings: <b>CT $12,135</b>, MI $12,026, DE $11,582, NJ $11,534, IL $10,815",
+        "Smallest saving: <b>South Dakota $1,780</b> · Always verify aid & credit transfer"
+      ],
+      sql: `SELECT state, tuition_2yr_current, tuition_4yr_current,\n  tuition_4yr_current - tuition_2yr_current AS one_year_savings\nFROM tuition_clean WHERE start_year = 2025\n  AND tuition_2yr_current > 0 ORDER BY one_year_savings DESC;`
+    },
+    {
+      id: "Q8", short: "450-Hr Job", lead: "Peter",
+      title: "Can a 450-hour part-time campus job cover one year of tuition?",
+      body: "Testing 15 hrs/wk × 30 wks = 450 gross hours at local average hourly pay: two-year tuition is covered in 49 of 49 states, while four-year falls short in 12 of 51 (Vermont worst at −$3,160 / 545.2 hrs). Drag the live hours slider below to stress-test how many states flip!",
+      insights: [
+        "Two-year covered: <b>49 of 49 (100%)</b> · Max needed: SD at 276.5 hrs",
+        "Four-year covered: <b>39 of 51 (76.5%)</b> · <b>12 shortfall states</b>",
+        "Worst shortfall: <b>Vermont −$3,160</b> (545.2 hrs), PA −$2,771, MI −$2,634, NH −$2,516"
+      ],
+      sql: `SELECT college_type, state, tuition, H_MEAN,\n  ROUND(tuition / H_MEAN, 1) AS hours_needed,\n  GREATEST(ROUND(tuition - 450 * H_MEAN, 2), 0) AS shortfall\nFROM tuition_and_wages WHERE start_year = 2025;`
+    }
+  ];
+
+  // Persistent interactive sub-controls state per question
+  const qState = {
+    cur: 0,
+    q1Overlay: "Massachusetts",
+    q2Mode: "scatter",
+    q3Sector: "2yr",
+    q5Mode: "extremes",
+    q5Sort: "burden",
+    q7Filter: "top18",
+    q8Tier: "4yr",
+    q8Hours: 450
+  };
+
+  const qRail = document.getElementById("qRail");
+  const qStage = document.getElementById("qStage");
+
+  qRail.innerHTML = QUESTIONS.map((q, i) => `
+    <button class="q-tab${i === 0 ? " active" : ""}" role="tab" aria-selected="${i === 0}" data-q="${i}" type="button">
+      <span class="qt-id">${q.id}</span>
+      <span class="qt-sub">${q.short}</span>
+    </button>
+  `).join("");
+
+  qRail.addEventListener("click", e => {
+    const b = e.target.closest(".q-tab");
+    if (b) selectQ(parseInt(b.dataset.q, 10));
+  });
+
+  function selectQ(idx) {
+    qState.cur = idx;
+    qRail.querySelectorAll(".q-tab").forEach((b, i) => {
+      b.classList.toggle("active", i === idx);
+      b.setAttribute("aria-selected", i === idx ? "true" : "false");
+    });
+    renderQStage();
+  }
+  A.selectQ = selectQ;
+
+  function renderQStage() {
+    const q = QUESTIONS[qState.cur];
+    qStage.innerHTML = `
+      <div class="q-layout">
+        <div>
+          <div class="q-meta-bar">
+            <span class="q-chip">${q.id} · Full 51-Place Analysis</span>
+            <span class="q-lead">Lead Analyst: <b>${q.lead}</b> · Verified BigQuery + Tableau</span>
+          </div>
+          <h3>${q.title}</h3>
+          <p class="q-body">${q.body}</p>
+          <div class="chart-toolbar" id="qToolbar"></div>
+          <div class="chart-canvas" id="qCanvas"></div>
+          <div class="mono" style="font-size:11px;color:var(--faint);margin-top:10px">
+            Source: Team 3 — A03-Public-Tuition-and-Wages.ipynb (BigQuery, Dec 3, 2026) · Tableau Extract.CollegePanel (600 rows)
+          </div>
+        </div>
+        <aside class="q-aside">
+          <div class="insight-card">
+            <h4>Key Takeaways · ${q.id}</h4>
+            <ul>${q.insights.map(x => `<li>${x}</li>`).join("")}</ul>
+          </div>
+          <details class="sql-box">
+            <summary><span>BigQuery SQL Logic (${q.id})</span><span>▾</span></summary>
+            <pre>${q.sql}</pre>
+          </details>
+        </aside>
+      </div>
+    `;
+    const tb = document.getElementById("qToolbar");
+    const cv = document.getElementById("qCanvas");
+    const builders = [buildQ1, buildQ2, buildQ3, buildQ4, buildQ5, buildQ6, buildQ7, buildQ8];
+    builders[qState.cur](tb, cv);
+  }
+
+  // Helper to attach hover HUD + live crosshair on SVG charts
+  function bindStateHover(container, formatter) {
+    container.addEventListener("pointerover", e => {
+      const el = e.target.closest("[data-st]");
+      if (!el) return;
+      const d = BY_NAME[el.dataset.st];
+      if (!d) return;
+      showHUD(formatter(d, el), e);
+    });
+    container.addEventListener("pointermove", e => {
+      if (e.target.closest("[data-st]")) moveHUD(e);
+      const svg = container.querySelector("svg[data-xhair]");
+      if (svg) {
+        const vb = svg.viewBox.baseVal;
+        const r = svg.getBoundingClientRect();
+        const x = ((e.clientX - r.left) / r.width) * vb.width;
+        const y = ((e.clientY - r.top) / r.height) * vb.height;
+        const xv = svg.querySelector(".xh-v"), xh = svg.querySelector(".xh-h");
+        if (xv && xh) {
+          xv.setAttribute("x1", x.toFixed(1)); xv.setAttribute("x2", x.toFixed(1)); xv.style.opacity = "0.55";
+          xh.setAttribute("y1", y.toFixed(1)); xh.setAttribute("y2", y.toFixed(1)); xh.style.opacity = "0.55";
+        }
+      }
+    });
+    container.addEventListener("pointerleave", () => {
+      hideHUD();
+      const svg = container.querySelector("svg[data-xhair]");
+      if (svg) svg.querySelectorAll(".svg-xhair").forEach(l => l.style.opacity = "0");
+    });
+    container.addEventListener("click", e => {
+      const el = e.target.closest("[data-st]");
+      if (el && BY_NAME[el.dataset.st]) A.focusStateInAtlas(el.dataset.st, true);
+    });
+  }
+
+  /* ---------- Q1: 6-Year Connected Gap Ribbon + Any-State Overlay ---------- */
+  function buildQ1(tb, cv) {
+    tb.innerHTML = `
+      <span class="mono" style="font-size:11.5px;color:var(--muted)">Overlay any state’s 4-yr curve:</span>
+      <select id="q1Sel" class="chart-select">
+        <option value="">None (US averages only)</option>
+        ${DATA.map(d => `<option value="${d.s}"${d.s === qState.q1Overlay ? " selected" : ""}>${d.s} (${d.c})</option>`).join("")}
+      </select>
+    `;
+    const draw = () => {
+      const ov = qState.q1Overlay ? BY_NAME[qState.q1Overlay] : null;
+      const W = 680, H = 310, pL = 56, pR = 34, pT = 26, pB = 38;
+      const maxY = Math.max(14500, ov ? Math.max(...ov.t4h) * 1.08 : 0);
+      const xOf = i => pL + (i / 5) * (W - pL - pR);
+      const yOf = v => pT + (1 - v / maxY) * (H - pT - pB);
+
+      const pts4 = Q1_AVG.map((r, i) => `${xOf(i).toFixed(1)},${yOf(r.t4).toFixed(1)}`).join(" ");
+      const pts2 = Q1_AVG.map((r, i) => `${xOf(i).toFixed(1)},${yOf(r.t2).toFixed(1)}`).join(" ");
+      const polyGap = Q1_AVG.map((r, i) => `${xOf(i).toFixed(1)},${yOf(r.t4).toFixed(1)}`).join(" ") + " " +
+        [...Q1_AVG].reverse().map((r, i) => `${xOf(5 - i).toFixed(1)},${yOf(r.t2).toFixed(1)}`).join(" ");
+      const ptsOv = ov ? ov.t4h.map((v, i) => `${xOf(i).toFixed(1)},${yOf(v).toFixed(1)}`).join(" ") : "";
+
+      const ticks = [0, 4000, 8000, 12000, 16000, 20000].filter(v => v <= maxY);
+      cv.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}">
+          ${ticks.map(v => `
+            <line x1="${pL}" y1="${yOf(v).toFixed(1)}" x2="${W - pR}" y2="${yOf(v).toFixed(1)}" class="svg-grid" />
+            <text x="${pL - 8}" y="${(yOf(v) + 4).toFixed(1)}" class="svg-axis" text-anchor="end">$${v / 1000}k</text>
+          `).join("")}
+          <polygon points="${polyGap}" fill="var(--navy)" opacity="0.11" />
+          <polyline fill="none" stroke="var(--navy)" stroke-width="3" points="${pts4}" />
+          <polyline fill="none" stroke="var(--viridian)" stroke-width="3" points="${pts2}" />
+          ${ov ? `<polyline fill="none" stroke="var(--vermilion)" stroke-width="2.5" stroke-dasharray="6 4" points="${ptsOv}" />` : ""}
+          ${Q1_AVG.map((r, i) => `
+            <g class="q1-yr" data-yi="${i}" style="cursor:pointer">
+              <line x1="${xOf(i).toFixed(1)}" y1="${yOf(r.t4).toFixed(1)}" x2="${xOf(i).toFixed(1)}" y2="${yOf(r.t2).toFixed(1)}" stroke="var(--rule-strong)" stroke-dasharray="2 2" />
+              <circle cx="${xOf(i).toFixed(1)}" cy="${yOf(r.t4).toFixed(1)}" r="5" fill="var(--navy)" class="svg-dot" />
+              <circle cx="${xOf(i).toFixed(1)}" cy="${yOf(r.t2).toFixed(1)}" r="5" fill="var(--viridian)" class="svg-dot" />
+              ${ov ? `<circle cx="${xOf(i).toFixed(1)}" cy="${yOf(ov.t4h[i]).toFixed(1)}" r="4.5" fill="var(--vermilion)" class="svg-dot" />` : ""}
+              <rect x="${(xOf(i) - 34).toFixed(1)}" y="${pT}" width="68" height="${H - pT - pB}" fill="transparent" />
+              <text x="${xOf(i).toFixed(1)}" y="${H - 12}" class="svg-axis" text-anchor="middle">${r.y}</text>
+            </g>
+          `).join("")}
+          <text x="${xOf(5) - 6}" y="${(yOf(12100) - 10).toFixed(1)}" class="svg-label" text-anchor="end" fill="var(--navy)">US 4-Yr: $12,100</text>
+          <text x="${xOf(5) - 6}" y="${(yOf(5140) + 18).toFixed(1)}" class="svg-label" text-anchor="end" fill="var(--viridian)">US 2-Yr: $5,140</text>
+          ${ov ? `<text x="${xOf(5) - 6}" y="${(yOf(ov.t4h[5]) - 10).toFixed(1)}" class="svg-label" text-anchor="end" fill="var(--vermilion)">${ov.c} 4-Yr: ${fmt$(ov.t4h[5])}</text>` : ""}
+        </svg>
+      `;
+      cv.querySelectorAll(".q1-yr").forEach(g => {
+        g.addEventListener("pointermove", e => {
+          const i = parseInt(g.dataset.yi, 10);
+          const r = Q1_AVG[i];
+          const extra = ov ? `<div class="ht-row"><span>${ov.s} 4-Yr</span><b style="color:#ff867c">${fmt$(ov.t4h[i])}</b></div>` : "";
+          showHUD(`
+            <div class="ht-head"><span class="ht-title">${r.y}</span><span class="ht-badge">US AVG</span></div>
+            <div class="ht-row"><span>4-Year Average (n=51)</span><b>${fmt$(r.t4)}</b></div>
+            <div class="ht-row"><span>2-Year Average (n=49)</span><b>${fmt$(r.t2)}</b></div>
+            <div class="ht-row"><span>Tier Gap</span><b style="color:#f2c464">${fmt$(r.gap)}</b></div>
+            ${extra}
+          `, e);
+        });
+        g.addEventListener("pointerleave", hideHUD);
+      });
+    };
+    document.getElementById("q1Sel").addEventListener("change", e => { qState.q1Overlay = e.target.value; draw(); });
+    draw();
+  }
+
+  /* ---------- Q2: All-51 Parity Scatter OR Ranked Diverging Bars ---------- */
+  function buildQ2(tb, cv) {
+    tb.innerHTML = `
+      <div class="seg-group" id="q2Seg">
+        <button class="seg-btn${qState.q2Mode === "scatter" ? " active" : ""}" data-m="scatter" type="button">51-State Parity Scatter</button>
+        <button class="seg-btn${qState.q2Mode === "bars" ? " active" : ""}" data-m="bars" type="button">Top &amp; Bottom Divergence</button>
+      </div>
+      <span class="mono" style="font-size:11px;color:var(--vermilion)">● 5 Tuition Won &nbsp; <span style="color:var(--viridian)">● 46 Wages Won</span></span>
+    `;
+    const draw = () => {
+      if (qState.q2Mode === "scatter") {
+        const W = 680, H = 330, pL = 54, pR = 26, pT = 20, pB = 42;
+        const xOf = v => pL + ((v - 14) / (36 - 14)) * (W - pL - pR);
+        const yOf = v => pT + (1 - (v - (-8)) / (44 - (-8))) * (H - pT - pB);
+        const q2Off = { MO: [10, 4], WY: [10, 4], CT: [-24, 4], NJ: [10, -2], MN: [-24, -6], GA: [10, 4], FL: [10, 4], MA: [8, 12] };
+        cv.innerHTML = `
+          <svg viewBox="0 0 ${W} ${H}" data-xhair="1">
+            ${[0, 10, 20, 30, 40].map(v => `<line x1="${pL}" y1="${yOf(v).toFixed(1)}" x2="${W - pR}" y2="${yOf(v).toFixed(1)}" class="svg-grid" /><text x="${pL - 8}" y="${(yOf(v) + 4).toFixed(1)}" class="svg-axis" text-anchor="end">${v}%</text>`).join("")}
+            ${[15, 20, 25, 30, 35].map(v => `<line x1="${xOf(v).toFixed(1)}" y1="${pT}" x2="${xOf(v).toFixed(1)}" y2="${H - pB}" class="svg-grid" /><text x="${xOf(v).toFixed(1)}" y="${H - 22}" class="svg-axis" text-anchor="middle">${v}%</text>`).join("")}
+            <line class="svg-xhair xh-v" x1="0" y1="${pT}" x2="0" y2="${H - pB}" />
+            <line class="svg-xhair xh-h" x1="${pL}" y1="0" x2="${W - pR}" y2="0" />
+            <line x1="${xOf(14).toFixed(1)}" y1="${yOf(14).toFixed(1)}" x2="${xOf(36).toFixed(1)}" y2="${yOf(36).toFixed(1)}" stroke="var(--vermilion)" stroke-width="1.8" stroke-dasharray="5 4" />
+            <text x="${xOf(34.5).toFixed(1)}" y="${(yOf(35.8)).toFixed(1)}" class="svg-axis" text-anchor="end" fill="var(--vermilion)">Tuition growth = Wage growth</text>
+            ${DATA.map(d => {
+              const hot = d.gap > 0;
+              const cx = xOf(d.wg).toFixed(1), cy = yOf(d.tg).toFixed(1);
+              const off = q2Off[d.c] || [9, 4];
+              return `
+                <circle class="svg-dot" data-st="${d.s}" cx="${cx}" cy="${cy}" r="${hot ? 7 : 5}"
+                  fill="${hot ? "var(--vermilion)" : "var(--viridian)"}" fill-opacity="${hot ? 0.95 : 0.72}" stroke="var(--surface)" stroke-width="1.4" />
+                ${q2Off[d.c] ? `<text x="${(+cx + off[0]).toFixed(1)}" y="${(+cy + off[1]).toFixed(1)}" class="svg-axis" style="font-weight:700;fill:${hot ? "var(--vermilion)" : "var(--ink)"}">${d.c}</text>` : ""}
+              `;
+            }).join("")}
+            <text x="${W / 2}" y="${H - 4}" class="svg-axis" text-anchor="middle">Annual Mean Wage Growth 2020→2025 (%)</text>
+          </svg>
+        `;
+      } else {
+        const sorted = [...DATA].sort((a, b) => b.gap - a.gap);
+        const pick = [...sorted.slice(0, 8), ...sorted.slice(-8)];
+        const W = 680, rowH = 24, H = pick.length * rowH + 34, mid = 390;
+        const sc = 8.2;
+        cv.innerHTML = `
+          <svg viewBox="0 0 ${W} ${H}">
+            <line x1="${mid}" y1="8" x2="${mid}" y2="${H - 18}" stroke="var(--ink)" stroke-width="1.4" />
+            ${pick.map((d, i) => {
+              const y = 14 + i * rowH;
+              const bw = Math.abs(d.gap) * sc;
+              const x = d.gap >= 0 ? mid : mid - bw;
+              const col = d.gap > 0 ? "var(--vermilion)" : "var(--viridian)";
+              return `
+                <g class="svg-bar" data-st="${d.s}">
+                  <text x="8" y="${y + 13}" class="svg-label" style="font-size:11px">${d.s}</text>
+                  <rect x="${x.toFixed(1)}" y="${y + 2}" width="${Math.max(3, bw).toFixed(1)}" height="14" rx="3" fill="${col}" />
+                  <text x="${(d.gap >= 0 ? mid + bw + 6 : mid - bw - 6).toFixed(1)}" y="${y + 13}" class="svg-axis" text-anchor="${d.gap >= 0 ? "start" : "end"}" style="font-weight:700;fill:${col}">${fmtPP(d.gap)}</text>
+                </g>
+              `;
+            }).join("")}
+          </svg>
+        `;
+      }
+    };
+    tb.querySelector("#q2Seg").addEventListener("click", e => {
+      const b = e.target.closest(".seg-btn");
+      if (!b) return;
+      qState.q2Mode = b.dataset.m;
+      tb.querySelectorAll(".seg-btn").forEach(x => x.classList.toggle("active", x === b));
+      draw();
+    });
+    draw();
+    bindStateHover(cv, d => `
+      <div class="ht-head"><span class="ht-title">${d.s}</span><span class="ht-badge">${d.gap > 0 ? "TUITION WON" : "PAY WON"}</span></div>
+      <div class="ht-row"><span>4-Yr Tuition Growth</span><b>${d.tg >= 0 ? "+" : ""}${d.tg.toFixed(2)}%</b></div>
+      <div class="ht-row"><span>Mean Wage Growth</span><b>+${d.wg.toFixed(2)}%</b></div>
+      <div class="ht-row"><span>Growth Gap</span><b style="color:${d.gap > 0 ? "#ff867c" : "#6ae0c2"}">${fmtPP(d.gap)}</b></div>
+      <div class="ht-foot">Click to inspect ${d.s} in Atlas</div>
+    `);
+  }
+
+  /* ---------- Q3: 51-State Volatility Scatter (Tuition SD vs Wage SD) ---------- */
+  function buildQ3(tb, cv) {
+    tb.innerHTML = `
+      <div class="seg-group" id="q3Seg">
+        <button class="seg-btn${qState.q3Sector === "2yr" ? " active" : ""}" data-s="2yr" type="button">Two-Year (27/49 more volatile)</button>
+        <button class="seg-btn${qState.q3Sector === "4yr" ? " active" : ""}" data-s="4yr" type="button">Four-Year (17/51 more volatile)</button>
+      </div>
+    `;
+    const draw = () => {
+      const is2 = qState.q3Sector === "2yr";
+      const rows = DATA.filter(d => (is2 ? d.v2 != null : d.v4 != null));
+      const W = 680, H = 330, pL = 52, pR = 26, pT = 20, pB = 42;
+      const maxX = 3.0, maxY = is2 ? 6.8 : 5.4;
+      const xOf = v => pL + (v / maxX) * (W - pL - pR);
+      const yOf = v => pT + (1 - v / maxY) * (H - pT - pB);
+      const diagEnd = Math.min(maxX, maxY);
+      cv.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" data-xhair="1">
+          ${[0, 1, 2, 3, 4, 5, 6].filter(v => v <= maxY).map(v => `<line x1="${pL}" y1="${yOf(v).toFixed(1)}" x2="${W - pR}" y2="${yOf(v).toFixed(1)}" class="svg-grid" /><text x="${pL - 8}" y="${(yOf(v) + 4).toFixed(1)}" class="svg-axis" text-anchor="end">${v} pp</text>`).join("")}
+          ${[0, 0.5, 1, 1.5, 2, 2.5, 3].map(v => `<line x1="${xOf(v).toFixed(1)}" y1="${pT}" x2="${xOf(v).toFixed(1)}" y2="${H - pB}" class="svg-grid" /><text x="${xOf(v).toFixed(1)}" y="${H - 22}" class="svg-axis" text-anchor="middle">${v}</text>`).join("")}
+          <line class="svg-xhair xh-v" x1="0" y1="${pT}" x2="0" y2="${H - pB}" />
+          <line class="svg-xhair xh-h" x1="${pL}" y1="0" x2="${W - pR}" y2="0" />
+          <line x1="${xOf(0)}" y1="${yOf(0)}" x2="${xOf(diagEnd)}" y2="${yOf(diagEnd)}" stroke="var(--ochre)" stroke-width="1.8" stroke-dasharray="5 4" />
+          <text x="${xOf(diagEnd) - 4}" y="${yOf(diagEnd) - 8}" class="svg-axis" text-anchor="end" fill="var(--ochre)">Above line = Tuition more volatile than wages</text>
+          ${rows.map(d => {
+            const tv = is2 ? d.v2 : d.v4;
+            const more = tv > d.vw;
+            const cx = xOf(d.vw).toFixed(1), cy = yOf(tv).toFixed(1);
+            const showLbl = (is2 && (d.c === "LA" || d.c === "AZ" || d.c === "ND")) || (!is2 && (d.c === "NM" || d.c === "MO" || d.c === "GA" || d.c === "NV"));
+            return `
+              <circle class="svg-dot" data-st="${d.s}" cx="${cx}" cy="${cy}" r="${more ? 6.2 : 4.8}"
+                fill="${more ? "var(--vermilion)" : "var(--navy)"}" fill-opacity="${more ? 0.9 : 0.65}" stroke="var(--surface)" stroke-width="1.2" />
+              ${showLbl ? `<text x="${(+cx + 8).toFixed(1)}" y="${(+cy + 4).toFixed(1)}" class="svg-axis" style="font-weight:700;fill:var(--ink)">${d.c} (${tv.toFixed(2)})</text>` : ""}
+            `;
+          }).join("")}
+          <text x="${W / 2}" y="${H - 4}" class="svg-axis" text-anchor="middle">Local Mean Wage Volatility (SD of YoY %, pp)</text>
+        </svg>
+      `;
+    };
+    tb.querySelector("#q3Seg").addEventListener("click", e => {
+      const b = e.target.closest(".seg-btn");
+      if (!b) return;
+      qState.q3Sector = b.dataset.s;
+      tb.querySelectorAll(".seg-btn").forEach(x => x.classList.toggle("active", x === b));
+      draw();
+    });
+    draw();
+    bindStateHover(cv, d => `
+      <div class="ht-head"><span class="ht-title">${d.s}</span><span class="ht-badge">VOLATILITY</span></div>
+      <div class="ht-row"><span>2-Yr Tuition SD</span><b>${d.v2 != null ? d.v2.toFixed(2) + " pp" : "n/a"}</b></div>
+      <div class="ht-row"><span>4-Yr Tuition SD</span><b>${d.v4.toFixed(2)} pp</b></div>
+      <div class="ht-row"><span>Local Wage SD</span><b>${d.vw.toFixed(2)} pp</b></div>
+      <div class="ht-foot">SD across 5 year-over-year rates (2020–25)</div>
+    `);
+  }
+
+  /* ---------- Q4: Full 51 + 49 Beeswarm + Boxplot Distribution ---------- */
+  function buildQ4(tb, cv) {
+    tb.innerHTML = `<span class="mono" style="font-size:11.5px;color:var(--muted)">Hover any of the <b>100 state-sector dots</b> to see exact 2025–26 tuition &amp; quartiles</span>`;
+    const W = 680, H = 315, pL = 86, pR = 26;
+    const xOf = v => pL + (v / 20000) * (W - pL - pR);
+    function jitterRows(arr, key, cy, color) {
+      const sorted = [...arr].filter(d => d[key] != null).sort((a, b) => a[key] - b[key]);
+      const placed = [];
+      return sorted.map(d => {
+        const x = xOf(d[key]);
+        let dy = 0;
+        for (let step = 0; step < 18; step++) {
+          const cand = step === 0 ? 0 : (step % 2 === 1 ? Math.ceil(step / 2) * 7.2 : -Math.ceil(step / 2) * 7.2);
+          if (Math.abs(cand) > 26) continue;
+          if (!placed.some(p => Math.hypot(p.x - x, p.y - (cy + cand)) < 8.4)) { dy = cand; break; }
+        }
+        placed.push({ x, y: cy + dy });
+        return `<circle class="svg-dot" data-st="${d.s}" cx="${x.toFixed(1)}" cy="${(cy + dy).toFixed(1)}" r="4.2" fill="${color}" fill-opacity="0.82" stroke="var(--surface)" stroke-width="1" />`;
+      }).join("");
+    }
+    function boxRow(cy, label, min, q1, med, q3, max, color) {
+      return `
+        <text x="10" y="${cy + 4}" class="svg-label">${label}</text>
+        <line x1="${xOf(min).toFixed(1)}" y1="${cy}" x2="${xOf(max).toFixed(1)}" y2="${cy}" stroke="${color}" stroke-width="2" opacity="0.55" />
+        <rect x="${xOf(q1).toFixed(1)}" y="${cy - 22}" width="${(xOf(q3) - xOf(q1)).toFixed(1)}" height="44" rx="5" fill="${color}" fill-opacity="0.14" stroke="${color}" stroke-width="1.6" />
+        <line x1="${xOf(med).toFixed(1)}" y1="${cy - 27}" x2="${xOf(med).toFixed(1)}" y2="${cy + 27}" stroke="var(--ink)" stroke-width="2.5" />
+        <text x="${xOf(med).toFixed(1)}" y="${cy - 36}" class="svg-axis" text-anchor="middle" style="font-weight:700;fill:var(--ink)">Med ${fmt$(med)}</text>
+        <text x="${xOf(min).toFixed(1)}" y="${cy + 42}" class="svg-axis" text-anchor="middle">${fmt$(min)}</text>
+        <text x="${xOf(max).toFixed(1)}" y="${cy + 42}" class="svg-axis" text-anchor="middle">${fmt$(max)}</text>
+      `;
+    }
+    cv.innerHTML = `
+      <svg viewBox="0 0 ${W} ${H}">
+        ${[0, 5000, 10000, 15000, 20000].map(v => `<line x1="${xOf(v).toFixed(1)}" y1="14" x2="${xOf(v).toFixed(1)}" y2="${H - 28}" class="svg-grid" /><text x="${xOf(v).toFixed(1)}" y="${H - 8}" class="svg-axis" text-anchor="middle">$${v / 1000}k</text>`).join("")}
+        ${boxRow(84, "Four-Year (51)", 6359, 9920.5, 11445, 14259.5, 18100, "var(--navy)")}
+        ${jitterRows(DATA, "t4", 84, "var(--navy)")}
+        ${boxRow(216, "Two-Year (49)", 1438, 4507, 5117, 6090, 8900, "var(--viridian)")}
+        ${jitterRows(DATA, "t2", 216, "var(--viridian)")}
+      </svg>
+    `;
+    bindStateHover(cv, d => `
+      <div class="ht-head"><span class="ht-title">${d.s}</span><span class="ht-badge">2025–26</span></div>
+      <div class="ht-row"><span>4-Year Tuition</span><b>${fmt$(d.t4)}</b></div>
+      <div class="ht-row"><span>2-Year Tuition</span><b>${d.t2 != null ? fmt$(d.t2) : "n/a"}</b></div>
+      <div class="ht-row"><span>In-State Gap</span><b>${d.sav != null ? fmt$(d.sav) : "—"}</b></div>
+    `);
+  }
+
+  /* ---------- Q5: Median Burden vs Sticker Price Rank-Swap Explorer ---------- */
+  function buildQ5(tb, cv) {
+    tb.innerHTML = `
+      <div class="seg-group" id="q5SortSeg">
+        <button class="seg-btn${qState.q5Sort === "burden" ? " active" : ""}" data-s="burden" type="button">Rank by Median Burden (%)</button>
+        <button class="seg-btn${qState.q5Sort === "price" ? " active" : ""}" data-s="price" type="button">Rank by Sticker Price ($)</button>
+      </div>
+      <div class="seg-group" id="q5ModeSeg">
+        <button class="seg-btn${qState.q5Mode === "extremes" ? " active" : ""}" data-m="extremes" type="button">Top 10 vs Bottom 10</button>
+        <button class="seg-btn${qState.q5Mode === "all" ? " active" : ""}" data-m="all" type="button">All 51 Places</button>
+      </div>
+    `;
+    const draw = () => {
+      const byBurden = qState.q5Sort === "burden";
+      const sorted = [...DATA].sort((a, b) => byBurden ? b.bm - a.bm : b.t4 - a.t4);
+      const list = qState.q5Mode === "extremes" ? [...sorted.slice(0, 10), ...sorted.slice(-10)] : sorted;
+      const W = 680, rowH = qState.q5Mode === "all" ? 18 : 23, H = list.length * rowH + 26;
+      const pL = 148, maxBar = 435;
+      const maxVal = byBurden ? 36 : 19000;
+      cv.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}">
+          ${list.map((d, i) => {
+            const y = 12 + i * rowH;
+            const v = byBurden ? d.bm : d.t4;
+            const bw = (v / maxVal) * maxBar;
+            const col = d.bm >= 29 ? "var(--vermilion)" : d.bm <= 16.5 ? "var(--viridian)" : "var(--navy)";
+            const hi = d.c === "NY" || d.c === "WY";
+            return `
+              <g class="svg-bar" data-st="${d.s}">
+                <text x="6" y="${y + 12}" class="svg-label" style="font-size:${qState.q5Mode === "all" ? 10 : 11.2}px;fill:${hi ? "var(--ochre)" : "var(--ink)"}">${d.s}${hi ? " ★" : ""}</text>
+                <rect x="${pL}" y="${y + 2}" width="${bw.toFixed(1)}" height="${rowH - 7}" rx="3" fill="${col}" fill-opacity="${hi ? 1 : 0.85}" />
+                <text x="${(pL + bw + 7).toFixed(1)}" y="${y + 12}" class="svg-axis" style="font-weight:700;fill:var(--ink)">${byBurden ? d.bm.toFixed(2) + "%" : fmt$(d.t4) + " (" + d.bm.toFixed(1) + "%)"}</text>
+              </g>
+            `;
+          }).join("")}
+        </svg>
+      `;
+    };
+    tb.querySelector("#q5SortSeg").addEventListener("click", e => {
+      const b = e.target.closest(".seg-btn");
+      if (!b) return;
+      qState.q5Sort = b.dataset.s;
+      tb.querySelectorAll("#q5SortSeg .seg-btn").forEach(x => x.classList.toggle("active", x === b));
+      draw();
+    });
+    tb.querySelector("#q5ModeSeg").addEventListener("click", e => {
+      const b = e.target.closest(".seg-btn");
+      if (!b) return;
+      qState.q5Mode = b.dataset.m;
+      tb.querySelectorAll("#q5ModeSeg .seg-btn").forEach(x => x.classList.toggle("active", x === b));
+      draw();
+    });
+    draw();
+    bindStateHover(cv, d => `
+      <div class="ht-head"><span class="ht-title">${d.s}</span><span class="ht-badge">${d.bm.toFixed(2)}%</span></div>
+      <div class="ht-row"><span>4-Year Tuition</span><b>${fmt$(d.t4)}</b></div>
+      <div class="ht-row"><span>Local Median Pay</span><b>${fmt$(d.wmed)}</b></div>
+      <div class="ht-row"><span>Share of Median Pay</span><b>${d.bm.toFixed(2)}%</b></div>
+      <div class="ht-foot">★ Notice NY ($8,748; 14.66%) vs WY ($7,435; 14.79%)</div>
+    `);
+  }
+
+  /* ---------- Q6: Mean Wage vs 4-Year Tuition Scatter with Benchmark Line ---------- */
+  function buildQ6(tb, cv) {
+    tb.innerHTML = `
+      <span class="mono" style="font-size:11.5px;color:var(--navy)">● Above Benchmark (20 · avg 18.77%)</span>
+      <span class="mono" style="font-size:11.5px;color:var(--viridian)">● Below Benchmark (31 · avg 17.68%)</span>
+    `;
+    const W = 680, H = 335, pL = 56, pR = 26, pT = 22, pB = 42;
+    const xOf = v => pL + ((v - 48000) / (115000 - 48000)) * (W - pL - pR);
+    const yOf = v => pT + (1 - (v - 5000) / (19500 - 5000)) * (H - pT - pB);
+    const benchX = xOf(67387.06);
+    cv.innerHTML = `
+      <svg viewBox="0 0 ${W} ${H}" data-xhair="1">
+        ${[6000, 9000, 12000, 15000, 18000].map(v => `<line x1="${pL}" y1="${yOf(v).toFixed(1)}" x2="${W - pR}" y2="${yOf(v).toFixed(1)}" class="svg-grid" /><text x="${pL - 8}" y="${(yOf(v) + 4).toFixed(1)}" class="svg-axis" text-anchor="end">$${v / 1000}k</text>`).join("")}
+        ${[50000, 65000, 80000, 95000, 110000].map(v => `<line x1="${xOf(v).toFixed(1)}" y1="${pT}" x2="${xOf(v).toFixed(1)}" y2="${H - pB}" class="svg-grid" /><text x="${xOf(v).toFixed(1)}" y="${H - 22}" class="svg-axis" text-anchor="middle">$${v / 1000}k</text>`).join("")}
+        <line class="svg-xhair xh-v" x1="0" y1="${pT}" x2="0" y2="${H - pB}" />
+        <line class="svg-xhair xh-h" x1="${pL}" y1="0" x2="${W - pR}" y2="0" />
+        <rect x="${benchX.toFixed(1)}" y="${pT}" width="${(W - pR - benchX).toFixed(1)}" height="${H - pT - pB}" fill="var(--navy)" opacity="0.06" />
+        <line x1="${benchX.toFixed(1)}" y1="${pT}" x2="${benchX.toFixed(1)}" y2="${H - pB}" stroke="var(--ochre)" stroke-width="2" stroke-dasharray="5 4" />
+        <text x="${(benchX + 6).toFixed(1)}" y="${pT + 14}" class="svg-axis" fill="var(--ochre)" style="font-weight:700">Benchmark $67,387</text>
+        ${DATA.map(d => {
+          const cx = xOf(d.wm).toFixed(1), cy = yOf(d.t4).toFixed(1);
+          const col = d.wg_hi ? "var(--navy)" : "var(--viridian)";
+          const showLbl = ["DC", "MA", "NY", "CA", "VT", "PA", "FL", "MS", "NJ"].includes(d.c);
+          return `
+            <circle class="svg-dot" data-st="${d.s}" cx="${cx}" cy="${cy}" r="5.6" fill="${col}" fill-opacity="0.86" stroke="var(--surface)" stroke-width="1.3" />
+            ${showLbl ? `<text x="${(+cx + 8).toFixed(1)}" y="${(+cy + 4).toFixed(1)}" class="svg-axis" style="font-weight:700;fill:var(--ink)">${d.c}</text>` : ""}
+          `;
+        }).join("")}
+        <text x="${W / 2}" y="${H - 4}" class="svg-axis" text-anchor="middle">Local Annual Mean Wage, May 2025 ($)</text>
+      </svg>
+    `;
+    bindStateHover(cv, d => `
+      <div class="ht-head"><span class="ht-title">${d.s}</span><span class="ht-badge">${d.wg_hi ? "ABOVE BENCHMARK" : "BELOW BENCHMARK"}</span></div>
+      <div class="ht-row"><span>Mean Annual Pay</span><b>${fmt$(d.wm)}</b></div>
+      <div class="ht-row"><span>4-Year Tuition</span><b>${fmt$(d.t4)}</b></div>
+      <div class="ht-row"><span>Share of Mean Pay</span><b>${d.sm.toFixed(2)}%</b></div>
+    `);
+  }
+
+  /* ---------- Q7: 49-State Connected Dumbbell Savings Chart ---------- */
+  function buildQ7(tb, cv) {
+    tb.innerHTML = `
+      <div class="seg-group" id="q7Seg">
+        <button class="seg-btn${qState.q7Filter === "top18" ? " active" : ""}" data-f="top18" type="button">Top 12 &amp; Bottom 6</button>
+        <button class="seg-btn${qState.q7Filter === "all" ? " active" : ""}" data-f="all" type="button">All 49 States</button>
+      </div>
+      <span class="mono" style="font-size:11px;color:var(--muted)"><b style="color:var(--viridian)">● 2-Yr</b> ——— Saving ——— <b style="color:var(--navy)">● 4-Yr</b></span>
+    `;
+    const draw = () => {
+      const sorted = DATA.filter(d => d.sav != null).sort((a, b) => b.sav - a.sav);
+      const list = qState.q7Filter === "top18" ? [...sorted.slice(0, 12), ...sorted.slice(-6)] : sorted;
+      const W = 680, rowH = qState.q7Filter === "all" ? 19 : 24, H = list.length * rowH + 34;
+      const pL = 134, pR = 86;
+      const xOf = v => pL + (v / 19000) * (W - pL - pR);
+      cv.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}">
+          ${[0, 5000, 10000, 15000].map(v => `<line x1="${xOf(v).toFixed(1)}" y1="10" x2="${xOf(v).toFixed(1)}" y2="${H - 22}" class="svg-grid" /><text x="${xOf(v).toFixed(1)}" y="${H - 6}" class="svg-axis" text-anchor="middle">$${v / 1000}k</text>`).join("")}
+          ${list.map((d, i) => {
+            const y = 16 + i * rowH;
+            const x2 = xOf(d.t2), x4 = xOf(d.t4);
+            return `
+              <g class="svg-bar" data-st="${d.s}">
+                <text x="6" y="${y + 4}" class="svg-label" style="font-size:${qState.q7Filter === "all" ? 10 : 11.2}px">${d.s}</text>
+                <line x1="${x2.toFixed(1)}" y1="${y}" x2="${x4.toFixed(1)}" y2="${y}" stroke="var(--viridian)" stroke-width="3.5" stroke-linecap="round" opacity="0.65" />
+                <circle cx="${x2.toFixed(1)}" cy="${y}" r="4.5" fill="var(--viridian)" />
+                <circle cx="${x4.toFixed(1)}" cy="${y}" r="4.5" fill="var(--navy)" />
+                <text x="${W - 8}" y="${y + 4}" class="svg-axis" text-anchor="end" style="font-weight:700;fill:var(--viridian)">−${fmt$(d.sav)}</text>
+              </g>
+            `;
+          }).join("")}
+        </svg>
+      `;
+    };
+    tb.querySelector("#q7Seg").addEventListener("click", e => {
+      const b = e.target.closest(".seg-btn");
+      if (!b) return;
+      qState.q7Filter = b.dataset.f;
+      tb.querySelectorAll(".seg-btn").forEach(x => x.classList.toggle("active", x === b));
+      draw();
+    });
+    draw();
+    bindStateHover(cv, d => `
+      <div class="ht-head"><span class="ht-title">${d.s}</span><span class="ht-badge">SAVES ${fmt$(d.sav)}</span></div>
+      <div class="ht-row"><span>4-Year Tuition</span><b>${fmt$(d.t4)}</b></div>
+      <div class="ht-row"><span>2-Year Tuition</span><b>${fmt$(d.t2)}</b></div>
+      <div class="ht-row"><span>1-Year In-State Saving</span><b style="color:#6ae0c2">${fmt$(d.sav)}</b></div>
+    `);
+  }
+
+  /* ---------- Q8: Interactive Work-Hours Stress Test (Default 450 hrs) ---------- */
+  function buildQ8(tb, cv) {
+    tb.innerHTML = `
+      <div class="seg-group" id="q8Seg">
+        <button class="seg-btn${qState.q8Tier === "4yr" ? " active" : ""}" data-t="4yr" type="button">Four-Year (51)</button>
+        <button class="seg-btn${qState.q8Tier === "2yr" ? " active" : ""}" data-t="2yr" type="button">Two-Year (49)</button>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;flex:1;min-width:210px;max-width:340px">
+        <span class="mono" style="font-size:11px;white-space:nowrap">Budget: <b id="q8HrsLbl">${qState.q8Hours} hrs</b></span>
+        <input type="range" id="q8HrsRange" min="200" max="600" step="15" value="${qState.q8Hours}" aria-label="Adjust annual campus work hours">
+        <button class="seg-btn" id="q8Reset" type="button" style="border:1px solid var(--rule-strong);font-size:11px;padding:4px 8px">450h</button>
+      </div>
+    `;
+    const draw = () => {
+      const is4 = qState.q8Tier === "4yr";
+      const limit = qState.q8Hours;
+      document.getElementById("q8HrsLbl").textContent = limit + " hrs";
+      const rows = DATA.filter(d => (is4 ? d.h4 != null : d.h2 != null))
+        .sort((a, b) => (is4 ? b.h4 - a.h4 : b.h2 - a.h2));
+      const shortCount = rows.filter(d => (is4 ? d.h4 : d.h2) > limit).length;
+      const covCount = rows.length - shortCount;
+      const top = rows.slice(0, 20);
+      const W = 680, rowH = 21, H = top.length * rowH + 48;
+      const pL = 136, pR = 68;
+      const xOf = v => pL + (v / 620) * (W - pL - pR);
+      cv.innerHTML = `
+        <div class="mono" style="font-size:12px;margin-bottom:8px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px">
+          <span>At <b>${limit} hrs/yr</b>: <b style="color:var(--viridian)">${covCount} covered</b> · <b style="color:var(--vermilion)">${shortCount} fall short</b></span>
+          <span style="color:var(--muted)">Showing 20 highest-hours places</span>
+        </div>
+        <svg viewBox="0 0 ${W} ${H}">
+          ${[0, 150, 300, 450, 600].map(v => `<line x1="${xOf(v).toFixed(1)}" y1="12" x2="${xOf(v).toFixed(1)}" y2="${H - 22}" class="svg-grid" /><text x="${xOf(v).toFixed(1)}" y="${H - 6}" class="svg-axis" text-anchor="middle">${v}h</text>`).join("")}
+          <line x1="${xOf(limit).toFixed(1)}" y1="8" x2="${xOf(limit).toFixed(1)}" y2="${H - 20}" stroke="var(--vermilion)" stroke-width="2.2" stroke-dasharray="5 3" />
+          <text x="${(xOf(limit) + 5).toFixed(1)}" y="18" class="svg-axis" fill="var(--vermilion)" style="font-weight:700">${limit}h line</text>
+          ${top.map((d, i) => {
+            const y = 26 + i * rowH;
+            const hrs = is4 ? d.h4 : d.h2;
+            const bad = hrs > limit;
+            const col = bad ? "var(--vermilion)" : "var(--viridian)";
+            return `
+              <g class="svg-bar" data-st="${d.s}">
+                <text x="6" y="${y + 4}" class="svg-label" style="font-size:11px">${d.s}</text>
+                <line x1="${pL}" y1="${y}" x2="${xOf(hrs).toFixed(1)}" y2="${y}" stroke="${col}" stroke-width="3" opacity="0.6" />
+                <circle cx="${xOf(hrs).toFixed(1)}" cy="${y}" r="4.8" fill="${col}" />
+                <text x="${(xOf(hrs) + 8).toFixed(1)}" y="${y + 4}" class="svg-axis" style="font-weight:700;fill:${col}">${hrs.toFixed(1)}h</text>
+              </g>
+            `;
+          }).join("")}
+        </svg>
+      `;
+    };
+    tb.querySelector("#q8Seg").addEventListener("click", e => {
+      const b = e.target.closest(".seg-btn");
+      if (!b) return;
+      qState.q8Tier = b.dataset.t;
+      tb.querySelectorAll("#q8Seg .seg-btn").forEach(x => x.classList.toggle("active", x === b));
+      draw();
+    });
+    tb.querySelector("#q8HrsRange").addEventListener("input", e => { qState.q8Hours = +e.target.value; draw(); });
+    tb.querySelector("#q8Reset").addEventListener("click", () => { qState.q8Hours = 450; tb.querySelector("#q8HrsRange").value = 450; draw(); });
+    draw();
+    bindStateHover(cv, d => {
+      const is4 = qState.q8Tier === "4yr";
+      const t = is4 ? d.t4 : d.t2;
+      const hrs = is4 ? d.h4 : d.h2;
+      const bud = qState.q8Hours * d.hr;
+      const gap = t - bud;
+      return `
+        <div class="ht-head"><span class="ht-title">${d.s}</span><span class="ht-badge">${hrs.toFixed(1)} HRS</span></div>
+        <div class="ht-row"><span>${is4 ? "4-Yr" : "2-Yr"} Tuition</span><b>${fmt$(t)}</b></div>
+        <div class="ht-row"><span>Mean Hourly Wage</span><b>$${d.hr.toFixed(2)}/hr</b></div>
+        <div class="ht-row"><span>${qState.q8Hours}h Gross Budget</span><b>${fmt$(bud)}</b></div>
+        <div class="ht-row"><span>Balance</span><b style="color:${gap > 0 ? "#ff867c" : "#6ae0c2"}">${gap > 0 ? "Short " + fmt$(gap) : "Surplus " + fmt$(-gap)}</b></div>
+      `;
+    });
+  }
+
+  renderQStage();
+})();
+
+</script>
+</body>
+</html>

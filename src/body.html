@@ -1,0 +1,561 @@
+<div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+<div class="cursor-tag" id="cursorTag" aria-hidden="true"></div>
+<div class="hud-tip" id="hudTip" role="status" aria-live="polite"></div>
+
+<!-- ⌘K State Quick-Finder Modal -->
+<div class="cmd-backdrop" id="cmdBackdrop" role="dialog" aria-modal="true" aria-label="Search any U.S. state or DC">
+  <div class="cmd-modal">
+    <div class="cmd-input-wrap">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--vermilion)" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+      <input type="text" id="cmdInput" placeholder="Jump to any of the 51 places (e.g. Massachusetts, Missouri, PA)…" autocomplete="off">
+      <kbd class="mono" style="font-size:11px;color:var(--muted)">ESC</kbd>
+    </div>
+    <div class="cmd-results" id="cmdResults"></div>
+  </div>
+</div>
+
+<!-- Sticky Editorial Masthead -->
+<header class="masthead">
+  <div class="read-wire" id="readWire"></div>
+  <div class="wrap mast-in">
+    <a class="brand" href="#overview" data-cursor="TOP">
+      <span class="brand-mark">A03</span>
+      <span class="brand-txt">
+        <b>BA 777 · Team 3</b>
+        <span>BU Questrom · Tuition vs Wages</span>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="Primary sections">
+      <a href="#overview" class="active">Overview</a>
+      <a href="#atlas">51-State Atlas</a>
+      <a href="#findings">Findings</a>
+      <a href="#explorer">Q1–Q8 Lab</a>
+      <a href="#spotlight">Spotlight</a>
+      <a href="#calculator">Simulator</a>
+      <a href="#method">ERD &amp; Method</a>
+      <a href="#files">Files</a>
+    </nav>
+
+    <div class="mast-actions">
+      <button class="cmd-btn magnetic" id="openCmd" type="button" data-cursor="FIND STATE">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+        <span class="lbl">Find State</span><kbd>⌘K</kbd>
+      </button>
+      <button class="theme-btn magnetic" id="themeToggle" type="button" aria-label="Switch paper or dark theme" data-cursor="THEME">
+        <span id="themeIcon">◐</span><span id="themeLabel">Ink</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="overview">
+    <div class="hero-grid-bg" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="hero-top">
+        <div>
+          <div class="issue-line">
+            <span class="issue-dot"></span>
+            <span>Boston University · Questrom BA 777 · Analytics Project A03</span>
+          </div>
+          <h1>Public tuition rose. <em>Local pay rose faster</em> — in most states.</h1>
+          <p class="hero-lede">
+            Between <b>2020–21 and 2025–26</b>, we lined up published in-state tuition for public two- and four-year colleges against local BLS wages across all <b>50 states and DC</b>. On average, affordability improved — yet where you live and which tier you choose matter far more than the national headline.
+          </p>
+          <div class="hero-cta">
+            <a href="#atlas" class="btn-primary magnetic" data-cursor="EXPLORE MAP">Explore the 51-State Atlas →</a>
+            <a href="#explorer" class="btn-ghost magnetic" data-cursor="Q1–Q8">Open Q1–Q8 Research Lab</a>
+            <a href="#calculator" class="btn-ghost magnetic" data-cursor="SIMULATE">Run Your Budget</a>
+          </div>
+          <div class="byline-strip">
+            <span><b>Team 3:</b> Ateh Nji-Tanji · Chao Tsun Hsu (Sonic) · Fang Han Chang (Peter) · Jingjia Hao (Sally)</span>
+            <span><b>Data:</b> College Board CP-5 × BLS OEWS (May 2020–2025) · BigQuery + Tableau</span>
+          </div>
+        </div>
+
+        <!-- Live Interactive 51-State Physics Canvas -->
+        <div class="hero-stage tactile" data-cursor="HOVER DOTS">
+          <div class="stage-head">
+            <span class="stage-title" id="heroStageCaption">Live 51-Place Field · Move cursor to inspect</span>
+            <div class="stage-pills" role="tablist" aria-label="Hero field view">
+              <button class="stage-pill active" data-mode="burden" type="button">Burden</button>
+              <button class="stage-pill" data-mode="race" type="button">Growth Race</button>
+              <button class="stage-pill" data-mode="saving" type="button">2-Yr Saving</button>
+            </div>
+          </div>
+          <canvas id="heroCanvas" width="540" height="318" aria-label="Interactive scatter field of all 51 US places"></canvas>
+          <div class="stage-foot">
+            <div class="legend" id="heroLegend">
+              <span><i class="dot-swatch" style="background:var(--vermilion)"></i>High burden / Exception</span>
+              <span><i class="dot-swatch" style="background:var(--viridian)"></i>Lower burden / Pay won</span>
+            </div>
+            <span class="mono" style="font-size:10.5px">Click any state dot → Atlas</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Interactive KPI Cards -->
+      <div class="kpi-strip" role="list">
+        <div class="kpi-card tactile tilt-card reveal" role="listitem" data-jump-q="0" data-cursor="OPEN Q1">
+          <div class="kpi-top"><span>Q1 · Four-Year Gap</span><span class="kpi-arrow">↗</span></div>
+          <div class="kpi-val"><span class="count" data-to="6960" data-pre="$">$6,960</span></div>
+          <p class="kpi-desc">2025–26 gap between 4-year and 2-year average tuition — stretched <b>+$884 wider</b> from $6,076.</p>
+          <div class="kpi-spark" aria-hidden="true">
+            <i style="height:68%"></i><i style="height:72%"></i><i style="height:77%"></i><i style="height:84%"></i><i style="height:91%"></i><i style="height:100%"></i>
+          </div>
+        </div>
+
+        <div class="kpi-card tactile tilt-card reveal" role="listitem" data-accent="vermilion" data-jump-q="1" data-cursor="OPEN Q2">
+          <div class="kpi-top"><span>Q2 · Pay Lost Race</span><span class="kpi-arrow">↗</span></div>
+          <div class="kpi-val"><span class="count" data-to="5">5</span><small> / 51</small></div>
+          <p class="kpi-desc">Places where 4-year tuition beat wages. <b>Missouri</b> leads the pack by <b>+16.90 pp</b>.</p>
+          <div class="kpi-spark" aria-hidden="true">
+            <i style="height:12%"></i><i style="height:22%"></i><i style="height:34%"></i><i style="height:56%"></i><i style="height:100%;background:var(--vermilion)"></i>
+          </div>
+        </div>
+
+        <div class="kpi-card tactile tilt-card reveal" role="listitem" data-accent="ochre" data-jump-q="4" data-cursor="OPEN Q5">
+          <div class="kpi-top"><span>Q5 · Peak Burden</span><span class="kpi-arrow">↗</span></div>
+          <div class="kpi-val"><span class="count" data-to="34.19" data-dec="2">34.19</span><small>%</small></div>
+          <p class="kpi-desc">Share of median pay consumed by one year of tuition in <b>Pennsylvania</b> — vs <b>9.43%</b> in DC.</p>
+          <div class="kpi-spark" aria-hidden="true">
+            <i style="height:28%;background:var(--viridian)"></i><i style="height:44%"></i><i style="height:62%"></i><i style="height:82%"></i><i style="height:100%"></i>
+          </div>
+        </div>
+
+        <div class="kpi-card tactile tilt-card reveal" role="listitem" data-accent="viridian" data-jump-q="6" data-cursor="OPEN Q7">
+          <div class="kpi-top"><span>Q7 · 2-Year Saving</span><span class="kpi-arrow">↗</span></div>
+          <div class="kpi-val"><span class="count" data-to="6828" data-pre="$">$6,828</span></div>
+          <p class="kpi-desc">Median first-year savings starting at a 2-year college in-state. Up to <b>$12,135</b> in Connecticut.</p>
+          <div class="kpi-spark" aria-hidden="true">
+            <i style="height:25%"></i><i style="height:48%"></i><i style="height:62%"></i><i style="height:78%"></i><i style="height:100%;background:var(--viridian)"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIVE FINANCIAL-STYLE TICKER -->
+  <div class="ticker-wrap" aria-label="Verified state highlights ticker">
+    <div class="ticker-track" id="tickerTrack"></div>
+  </div>
+
+  <!-- SECTION 01: 51-STATE INTERACTIVE US ATLAS + STATE DUEL -->
+  <section class="band" id="atlas">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-head-left">
+          <span class="sec-kicker">01 · Interactive Geographic Explorer</span>
+          <h2>The 51-State Affordability Atlas</h2>
+          <p>Every tile is real verified data from our BigQuery table and Tableau extract. Hover to live-scan, click to pin a state dossier, or duel any two states side-by-side.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn-ghost magnetic" id="atlasRandomBtn" type="button" data-cursor="RANDOM DUEL">↻ Random State Duel</button>
+          <button class="btn-ghost magnetic" id="atlasSearchBtn" type="button" data-cursor="SEARCH">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+            Search State (⌘K)
+          </button>
+        </div>
+      </div>
+
+      <div class="atlas-controls reveal">
+        <div class="metric-pills" id="atlasMetrics" role="tablist" aria-label="Atlas color metric">
+          <button class="pill-btn active" data-metric="bm" type="button">Q5 · Median Burden (%)</button>
+          <button class="pill-btn" data-metric="gap" type="button">Q2 · Tuition − Wage Growth (pp)</button>
+          <button class="pill-btn" data-metric="sav" type="button">Q7 · 2-Year Saving ($)</button>
+          <button class="pill-btn" data-metric="sf4" type="button">Q8 · 450-Hr Shortfall ($)</button>
+          <button class="pill-btn" data-metric="t4" type="button">Q4 · 4-Year Tuition ($)</button>
+          <button class="pill-btn" data-metric="v4" type="button">Q3 · 4-Year Volatility (pp)</button>
+        </div>
+      </div>
+
+      <div class="atlas-grid reveal">
+        <div class="map-card tactile">
+          <div class="map-legend">
+            <span id="atlasMetricDesc"><b>Median-Pay Burden (2025–26):</b> Published 4-year tuition ÷ local annual median wage.</span>
+            <div class="legend-bar">
+              <span id="legMin">9.4%</span>
+              <span class="legend-grad" id="legGrad"></span>
+              <span id="legMax">34.2%</span>
+            </div>
+          </div>
+          <div class="us-grid" id="usGrid" data-cursor="INSPECT STATE"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:14px;font-size:11.5px;color:var(--muted)">
+            <span>Click any tile to pin as <b>State A</b> · Shift-click (or pick on right) to compare with <b>State B</b></span>
+            <span class="mono">N = 51 (4-yr) · N = 49 (2-yr; no AK/DC)</span>
+          </div>
+        </div>
+
+        <aside class="dossier tactile" id="stateDossier" aria-live="polite">
+          <!-- Populated dynamically by JS -->
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 02: FINDINGS BENTO WITH INTERACTIVE MICRO-LABS -->
+  <section class="band" id="findings">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-head-left">
+          <span class="sec-kicker">02 · Executive Findings</span>
+          <h2>Three realities behind the national average</h2>
+          <p>Drag the year scrubber, hover the five exceptions, or flip the work-test tier right inside each card.</p>
+        </div>
+      </div>
+
+      <div class="bento">
+        <!-- Finding 1 + Interactive 2020-2025 Year Scrubber -->
+        <article class="bento-card tactile reveal">
+          <span class="bento-num">Finding 01 · Q1 + Q7 — The Tier Gap</span>
+          <h3>The four-year premium stretched $884 wider in five years</h3>
+          <p>Between 2020–21 and 2025–26, average four-year tuition rose <b>+$1,461</b> (+13.7%) while two-year tuition rose <b>+$577</b> (+12.6%) — roughly <b>2.5× faster</b> in dollars. Starting in-state at a two-year college now saves a median <b>$6,828/year</b> (up to <b>$12,135</b> in Connecticut).</p>
+
+          <div class="mini-lab" data-cursor="SCRUB YEAR">
+            <div class="mini-lab-head">
+              <div style="display:flex;align-items:center;gap:8px">
+                <button class="seg-btn active" id="playYearsBtn" type="button" style="padding:3px 9px;font-size:11px">▶ Play</button>
+                <span>Year · <b id="scrubYearLbl">2025–26</b></span>
+              </div>
+              <span>Gap: <b id="scrubGapVal" style="color:var(--vermilion)">$6,960</b></span>
+            </div>
+            <div class="gap-bars">
+              <div class="gbar-row">
+                <span>4-Year</span>
+                <div class="gbar-track"><div class="gbar-fill" id="scrubBar4" style="width:100%;background:var(--navy)"></div></div>
+                <b id="scrubVal4">$12,100</b>
+              </div>
+              <div class="gbar-row">
+                <span>2-Year</span>
+                <div class="gbar-track"><div class="gbar-fill" id="scrubBar2" style="width:42%;background:var(--viridian)"></div></div>
+                <b id="scrubVal2">$5,140</b>
+              </div>
+            </div>
+            <div style="margin-top:12px">
+              <input type="range" id="yearScrubber" min="0" max="5" step="1" value="5" aria-label="Scrub academic year from 2020-21 to 2025-26">
+              <div class="mono" style="display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);margin-top:4px">
+                <span>2020–21</span><span>2021–22</span><span>2022–23</span><span>2023–24</span><span>2024–25</span><span>2025–26</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <div class="bento-side">
+          <!-- Finding 2 + Interactive 5 Exceptions Inspector -->
+          <article class="bento-card tactile reveal">
+            <span class="bento-num">Finding 02 · Q2 — The Five Exceptions</span>
+            <h3>Missouri breaks the national “pay won” story</h3>
+            <p>Local mean pay outgrew four-year tuition in <b>46 of 51</b> places. Only five places went the other way — click any exception below to inspect it in the Atlas:</p>
+            <div class="exc-pills" id="excPills"></div>
+            <div id="excDetail" class="mono" style="font-size:12px;color:var(--muted);margin-top:4px">
+              Missouri: Tuition +40.87% vs Wages +23.97% → <b style="color:var(--vermilion)">+16.90 pp gap</b>
+            </div>
+          </article>
+
+          <!-- Finding 3 + Interactive 450-Hr Tier Switcher -->
+          <article class="bento-card tactile reveal">
+            <span class="bento-num">Finding 03 · Q8 — The 450-Hour Campus Job</span>
+            <h3>A campus job covers two-year everywhere — four-year falls short in 12 states</h3>
+            <p>At <b>15 hrs/wk × 30 wks (450 hrs)</b> on the local average hourly wage (gross), coverage splits sharply by tier.</p>
+            <div class="mini-lab">
+              <div class="mini-lab-head">
+                <div class="seg-group" id="findingWorkSeg">
+                  <button class="seg-btn active" data-tier="4yr" type="button">4-Year (39/51)</button>
+                  <button class="seg-btn" data-tier="2yr" type="button">2-Year (49/49)</button>
+                </div>
+                <b id="findingWorkPct" style="color:var(--ochre)">76.5%</b>
+              </div>
+              <div class="gbar-track" style="height:10px;margin-bottom:8px">
+                <div class="gbar-fill" id="findingWorkBar" style="width:76.5%;background:var(--ochre)"></div>
+              </div>
+              <div id="findingWorkNote" style="font-size:12px;color:var(--muted)">
+                12 places fall short — <b>Vermont</b> worst at <b>−$3,160</b> (needs 545.2 hrs).
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 03: Q1-Q8 INTERACTIVE RESEARCH LAB -->
+  <section class="band" id="explorer">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-head-left">
+          <span class="sec-kicker">03 · Complete BigQuery &amp; Tableau Research Lab</span>
+          <h2>All 8 Research Questions — full 51-state interactive charts</h2>
+          <p>Not summary highlights: every chart below renders the complete, verified 51-place dataset from our BigQuery notebook and Tableau <span class="mono">.hyper</span> extract. Hover any point, switch views, or overlay your own state.</p>
+        </div>
+      </div>
+
+      <div class="q-rail reveal" id="qRail" role="tablist" aria-label="Research questions Q1 to Q8"></div>
+
+      <div class="q-stage tactile reveal" id="qStage" aria-live="polite">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 04: STATE SPOTLIGHT CAROUSEL -->
+  <section class="band" id="spotlight">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-head-left">
+          <span class="sec-kicker">04 · Case-File Extremes</span>
+          <h2>Five places that anchor the entire study</h2>
+          <p>Each headline outlier surfaced directly from our SQL queries — click any place or use arrows to step through.</p>
+        </div>
+      </div>
+
+      <div class="spot-controls reveal">
+        <div class="spot-pills" id="spotPills"></div>
+        <div style="display:flex;gap:8px">
+          <button class="pill-btn magnetic" id="spotPrev" type="button" aria-label="Previous spotlight" data-cursor="PREV">← Prev</button>
+          <button class="pill-btn magnetic" id="spotNext" type="button" aria-label="Next spotlight" data-cursor="NEXT">Next →</button>
+        </div>
+      </div>
+
+      <div class="spot-card tactile reveal" id="spotCard"></div>
+    </div>
+  </section>
+
+  <!-- SECTION 05: INTERACTIVE AFFORDABILITY & WORK SIMULATOR -->
+  <section class="band" id="calculator">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-head-left">
+          <span class="sec-kicker">05 · Live Decision Simulator</span>
+          <h2>Test your state, your hours, and your own budget</h2>
+          <p>Pre-load any of the 51 real states from 2025–26 or drag the sliders freely — watch where your custom scenario ranks across all 51 places in real time.</p>
+        </div>
+      </div>
+
+      <div class="preset-bar reveal">
+        <span class="preset-label">Load real 2025–26 state:</span>
+        <button class="pill-btn" data-preset="Massachusetts" type="button">Massachusetts (BU)</button>
+        <button class="pill-btn" data-preset="Pennsylvania" type="button">Pennsylvania</button>
+        <button class="pill-btn" data-preset="Vermont" type="button">Vermont</button>
+        <button class="pill-btn" data-preset="Connecticut" type="button">Connecticut</button>
+        <button class="pill-btn" data-preset="Missouri" type="button">Missouri</button>
+        <button class="pill-btn" data-preset="California" type="button">California</button>
+        <button class="pill-btn" data-preset="Washington, DC" type="button">DC</button>
+        <select id="simStateSelect" class="chart-select" aria-label="Pick any of the 51 states" style="margin-left:auto"></select>
+        <div class="seg-group" id="simTierSeg">
+          <button class="seg-btn active" data-tier="4yr" type="button">4-Yr</button>
+          <button class="seg-btn" data-tier="2yr" type="button">2-Yr</button>
+        </div>
+      </div>
+
+      <div class="sim-grid reveal">
+        <!-- Q5 Burden Simulator -->
+        <div class="sim-card tactile">
+          <h3>Tuition Burden — The Q5 Test</h3>
+          <p class="sub">Share of one year’s median local pay required for one year of published tuition.</p>
+
+          <div class="slider-field">
+            <label for="rTuition">Annual Tuition &amp; Fees <output id="oTuition">$15,883</output></label>
+            <input type="range" id="rTuition" min="1000" max="25000" step="1" value="15883">
+          </div>
+
+          <div class="slider-field">
+            <label for="rPay">Local Median Annual Pay <output id="oPay">$63,590</output></label>
+            <input type="range" id="rPay" min="30000" max="115000" step="1" value="63590">
+          </div>
+
+          <div class="sim-output">
+            <div class="sim-out-head">
+              <div class="sim-big" id="burdenNum">25.0%</div>
+              <span class="sim-rank" id="burdenRank">Rank #16 of 51</span>
+            </div>
+            <div class="rank-strip" id="burdenStrip"></div>
+            <p class="sim-note" id="burdenText"></p>
+          </div>
+        </div>
+
+        <!-- Q8 Campus Job Simulator -->
+        <div class="sim-card tactile">
+          <h3>Campus Job Coverage — The Q8 Test</h3>
+          <p class="sub">Notebook baseline uses 15 hrs/wk × 30 wks (450 hrs) at mean hourly wage, gross.</p>
+
+          <div class="slider-field">
+            <label for="rHrs">Paid Hours per Week <output id="oHrs">15 hrs</output></label>
+            <input type="range" id="rHrs" min="5" max="35" step="1" value="15">
+          </div>
+
+          <div class="slider-field">
+            <label for="rWks">Weeks Worked per Year <output id="oWks">30 wks</output></label>
+            <input type="range" id="rWks" min="10" max="48" step="1" value="30">
+          </div>
+
+          <div class="input-row">
+            <div class="num-input">
+              <label for="nWage">Hourly Wage ($)</label>
+              <input type="number" id="nWage" min="7.25" max="75" step="0.25" value="41.16">
+            </div>
+            <div class="num-input">
+              <label for="nGoal">Tuition Target ($)</label>
+              <input type="number" id="nGoal" min="500" max="40000" step="100" value="15883">
+            </div>
+          </div>
+
+          <div class="sim-output">
+            <div class="sim-out-head">
+              <div class="sim-big" id="earnNum">$18,522</div>
+              <span class="sim-rank" id="earnBadge">116% Covered</span>
+            </div>
+            <div class="gbar-track" style="height:10px;margin:12px 0 8px">
+              <div class="gbar-fill" id="earnBar" style="width:100%;background:var(--viridian)"></div>
+            </div>
+            <p class="sim-note" id="earnText"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 06: INTERACTIVE ERD & METHOD -->
+  <section class="band" id="method">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-head-left">
+          <span class="sec-kicker">06 · Data Engineering &amp; Method</span>
+          <h2>Interactive Data Pipeline (ERD) &amp; Verification</h2>
+          <p>Click any stage in our BigQuery → Tableau pipeline below to inspect its exact primary key, row counts, join rule, and sample rows from <span class="mono">ba-777-g3.a03_tuition_wages</span>.</p>
+        </div>
+      </div>
+
+      <div class="erd-card tactile reveal">
+        <div class="erd-flow" id="erdFlow">
+          <button class="erd-node active" data-stage="raw" type="button" data-cursor="INSPECT">
+            <span class="erd-step">Stage 01 · Source</span>
+            <h4>10 Raw Input Tables</h4>
+            <div class="erd-rows">224,131 total rows</div>
+            <p>4 College Board CP-5 tables (51×26) + 6 BLS OEWS state tables (2020–2025).</p>
+          </button>
+          <button class="erd-node" data-stage="clean" type="button" data-cursor="INSPECT">
+            <span class="erd-step">Stage 02 · Clean</span>
+            <h4>7 Cleaned Tables</h4>
+            <div class="erd-rows">306 + (6 × 51) rows</div>
+            <p><span class="mono">tuition_clean</span> unpivoted by year; OEWS filtered to All Occupations (<span class="mono">00-0000</span>).</p>
+          </button>
+          <button class="erd-node" data-stage="joined" type="button" data-cursor="INSPECT">
+            <span class="erd-step">Stage 03 · Join</span>
+            <h4>tuition_and_wages</h4>
+            <div class="erd-rows">306 place-year rows</div>
+            <p>1:1 BigQuery view joined on <span class="mono">LOWER(TRIM(state))</span> + <span class="mono">start_year</span>.</p>
+          </button>
+          <button class="erd-node" data-stage="tableau" type="button" data-cursor="INSPECT">
+            <span class="erd-step">Stage 04 · Publish</span>
+            <h4>Tableau CollegePanel</h4>
+            <div class="erd-rows">600 extract rows</div>
+            <p>Reshaped to 1 row per place-year-sector (49×6 two-yr + 51×6 four-yr) in <span class="mono">.hyper</span>.</p>
+          </button>
+        </div>
+        <div class="erd-inspector" id="erdInspector"></div>
+      </div>
+
+      <div class="method-cols reveal">
+        <div class="info-card tactile">
+          <h3>Methodology &amp; Key Caveats</h3>
+          <ol style="margin:0;padding-left:19px;color:var(--ink-2);font-size:14px;display:grid;gap:9px">
+            <li><b>Published Sticker Price Only:</b> Uses in-state public tuition and required fees (College Board Table CP-5, 2020–21 to 2025–26). Excludes grant aid, net price, housing, and out-of-state rates.</li>
+            <li><b>Matched Local Pay:</b> Pairs each starting academic year with May BLS OEWS state All-Occupations wages (<span class="mono">A_MEAN</span> for Q2/Q3/Q6, <span class="mono">A_MEDIAN</span> for Q5, <span class="mono">H_MEAN</span> for Q8).</li>
+            <li><b>Nominal Dollars &amp; Coverage:</b> All amounts are nominal USD (unadjusted for inflation). Equal weight per geography: 51 places for four-year, 49 for two-year (Alaska &amp; DC lack separate public two-year figures).</li>
+            <li><b>Work Budget Assumptions:</b> Q8 multiplies 450 paid hours by state mean hourly pay (gross, pre-tax); actual student part-time pay, taxes, and living expenses will alter net coverage.</li>
+            <li><b>Verification:</b> All 54 BigQuery code cells executed Dec 3, 2026; cross-checked locally and reconciled to the dollar against all 100 published 2025–26 College Board values.</li>
+          </ol>
+        </div>
+
+        <div class="info-card tactile">
+          <h3>Team 3 Contributions &amp; Deliverables</h3>
+          <p style="font-size:13.5px;color:var(--muted);margin:0 0 10px">Boston University Questrom · BA 777 · Due Wed Dec 9, 5:00 pm (Slides + BigQuery Notebook + Tableau <span class="mono">.twbx</span> + Interactive Web Layer).</p>
+          <div class="team-grid">
+            <div class="member-pill">
+              <b>Ateh Nji-Tanji</b>
+              <span>Tuition cleaning · Q2 Growth vs Wages · Q3 Volatility</span>
+            </div>
+            <div class="member-pill">
+              <b>Jingjia Hao (Sally)</b>
+              <span>Tuition cleaning · Q5 Median Burden · Q6 Mean-Wage Group</span>
+            </div>
+            <div class="member-pill">
+              <b>Chao Tsun Hsu (Sonic)</b>
+              <span>Wage cleaning · Q1 Tuition Trends · Q7 In-State Savings</span>
+            </div>
+            <div class="member-pill">
+              <b>Fang Han Chang (Peter)</b>
+              <span>Wage cleaning · Q4 Price Spread · Q8 450-Hr Work Budget</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 07: FILES & AI COMPLIANCE -->
+  <section class="band" id="files">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-head-left">
+          <span class="sec-kicker">07 · Archive &amp; Compliance</span>
+          <h2>Project Artifacts &amp; Generative AI Disclosure</h2>
+          <p>Direct links to Team 3’s notebook, Tableau workbook, source datasets, and transparent AI usage log.</p>
+        </div>
+      </div>
+
+      <div class="files-grid reveal">
+        <div class="info-card tactile">
+          <h3>Source Artifacts</h3>
+          <a class="file-row" href="https://drive.google.com/file/d/1YtdacYJk6djXsy8Vuw6IWdcHXFrtGFNY/view?usp=sharing" target="_blank" rel="noopener">
+            <div><b>Team 3 — A03-Public-Tuition-and-Wages.ipynb</b><small>BigQuery SQL notebook · 103 cells (Google Drive)</small></div>
+            <span class="mono">↗</span>
+          </a>
+          <a class="file-row" href="https://colab.research.google.com/drive/1u5jFYMMC-ou7nYFw8oz6OEyK-Nu_pPUK" target="_blank" rel="noopener">
+            <div><b>Open Notebook in Google Colab</b><small>Interactive cloud notebook view</small></div>
+            <span class="mono">↗</span>
+          </a>
+          <a class="file-row" href="https://drive.google.com/file/d/1nKetPdw1OR11SluZFcvhynlFWiyvH1ZB/view?usp=sharing" target="_blank" rel="noopener">
+            <div><b>A03-Public-Tuition-and-Wages.twbx</b><small>4 analytical dashboards + method dashboard + 4-point storyboard</small></div>
+            <span class="mono">↗</span>
+          </a>
+          <a class="file-row" href="https://drive.google.com/drive/folders/1fkLL_PPUw7YaA810o73tNXK2Tfz5BpyX" target="_blank" rel="noopener">
+            <div><b>Raw Data Folder</b><small>College Board Table CP-5 + BLS OEWS May 2020–2025 Excel files</small></div>
+            <span class="mono">↗</span>
+          </a>
+          <a class="file-row" href="https://drive.google.com/drive/folders/10HuRozkDpV-tFEhqDhxOeexrSgK-inB_" target="_blank" rel="noopener">
+            <div><b>BA 777 A03 Project Folder</b><small>Full Team 3 shared Drive directory</small></div>
+            <span class="mono">↗</span>
+          </a>
+        </div>
+
+        <div class="info-card tactile">
+          <h3>How Team 3 Used AI</h3>
+          <p style="font-size:14px;color:var(--ink-2);margin:0 0 12px">AI tools assisted our team with SQL debugging, logical consistency checks across notebook cells, grammar refinement (as non-native English speakers), Tableau workflow references, and building this interactive web presentation layer from our verified BigQuery and Tableau outputs.</p>
+          <p style="font-size:13.5px;color:var(--muted);margin:0 0 14px">Every numeric figure rendered on this website was programmatically audited against our BigQuery notebook outputs and embedded Tableau <span class="mono">Team-A03.hyper</span> extract with zero discrepancies.</p>
+
+          <details class="prompt-acc"><summary><span>1 · Logical review of notebook</span><span class="mono">+</span></summary><blockquote>Find the parts of this notebook that don't make logical sense.</blockquote></details>
+          <details class="prompt-acc"><summary><span>2 · SQL &amp; code error check</span><span class="mono">+</span></summary><blockquote>Find the errors in my code.</blockquote></details>
+          <details class="prompt-acc"><summary><span>3 · Query optimization</span><span class="mono">+</span></summary><blockquote>Improve and optimize my code according to my ideas.</blockquote></details>
+          <details class="prompt-acc"><summary><span>4 · Language &amp; grammar polish</span><span class="mono">+</span></summary><blockquote>Improve the grammar of this passage.</blockquote></details>
+          <details class="prompt-acc"><summary><span>5 · Web visualization build &amp; interactive upgrade</span><span class="mono">+</span></summary><blockquote>Combine the memo, notebook, and Tableau extract into an interactive, publication-grade web explorer and deploy on Vercel.</blockquote></details>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <div>
+      <b>BA 777 A03 · Team 3</b> — Public College Tuition &amp; Local Wages, 2020–21 to 2025–26<br>
+      <span>Ateh Nji-Tanji · Chao Tsun Hsu (Sonic) · Fang Han Chang (Peter) · Jingjia Hao (Sally) · Boston University Questrom</span>
+    </div>
+    <div class="mono" style="font-size:11.5px;text-align:right">
+      Verified against BigQuery (Dec 3, 2026) &amp; Tableau Team-A03.hyper<br>
+      Sources: College Board Table CP-5 · BLS OEWS May 2020–2025
+    </div>
+  </div>
+</footer>
