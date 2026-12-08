@@ -11,13 +11,31 @@
   const notebookUrl = document.getElementById("colabNotebook").href;
   const sections = [...document.querySelectorAll("main > section[id]")];
   const masthead = document.querySelector(".masthead");
-  let previousExchange;
+  const history = [];
+  let pendingQuestion;
 
   function currentPage() {
     const readingLine = masthead.getBoundingClientRect().bottom + innerHeight * 0.15;
     const section = (sections.findLast(part => part.getBoundingClientRect().top <= readingLine) ?? sections[0]).id;
     const tab = document.querySelector('#qRail [aria-selected="true"]');
-    return { section, activeQuestion: section === "explorer" && tab ? Number(tab.dataset.q) + 1 : null };
+    const view = { state: window.__A03__.activeState };
+    const activeQuestion = section === "explorer" && tab ? Number(tab.dataset.q) + 1 : null;
+    if (section === "explorer") {
+      view.q1Overlay = document.getElementById("q1Sel")?.value;
+      view.controls = [...document.querySelectorAll("#qToolbar button.active, #qToolbar label b, #qToolbar [id$='HrsLbl']")]
+        .filter(control => control.getClientRects().length)
+        .map(control => control.textContent.trim());
+      const summary = document.querySelector("#qCanvas > .mono > span");
+      if (summary) view.results = [summary.textContent.trim()];
+    } else if (section === "findings") {
+      view.yearIndex = Number(document.getElementById("yearScrubber").value);
+    } else if (section === "atlas") {
+      view.controls = [document.querySelector("#atlasMetrics button.active")?.textContent.trim()];
+    } else if (section === "calculator") {
+      view.results = [...document.querySelectorAll("#burdenNum, #burdenRank, #earnNum, #earnBadge")]
+        .map(output => `${output.closest(".sim-card").querySelector("h3").textContent}: ${output.textContent.trim()}`);
+    }
+    return { section, activeQuestion, view };
   }
 
   function setOpen(open) {
@@ -43,7 +61,13 @@
           if (!sections.some(part => part.id === source.section)) continue;
           link.href = `#${source.section}`;
           link.textContent = `Go to ${source.label} ↗`;
-          link.addEventListener("click", () => setOpen(false));
+          link.addEventListener("click", () => {
+            if (source.section === "explorer" && Number.isInteger(source.question)
+              && document.querySelector(`#qRail [data-q="${source.question - 1}"]`)) {
+              window.__A03__.selectQ(source.question - 1);
+            }
+            setOpen(false);
+          });
         } else {
           const url = new URL(notebookUrl);
           url.hash = source.id ? `scrollTo=${source.id}` : "";
@@ -88,7 +112,10 @@
       return;
     }
     send.disabled = true;
-    appendMessage("user", question);
+    if (pendingQuestion !== question) {
+      appendMessage("user", question);
+      pendingQuestion = question;
+    }
     input.value = "";
     status.textContent = "Looking up the website guide…";
 
@@ -96,7 +123,7 @@
       const response = await fetch("/api/ask", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ question, previousExchange, ...currentPage() }),
+        body: JSON.stringify({ question, history, ...currentPage() }),
         signal: AbortSignal.timeout(27000)
       });
       const result = await response.json();
@@ -112,7 +139,9 @@
         return;
       }
       appendMessage("assistant", result.answer, result.sources);
-      previousExchange = { question, answer: result.answer };
+      history.push({ question, answer: result.answer, concept: result.concept });
+      if (history.length > 3) history.shift();
+      pendingQuestion = undefined;
       status.textContent = "";
     } catch {
       status.textContent = "Couldn't get an answer. Try again.";

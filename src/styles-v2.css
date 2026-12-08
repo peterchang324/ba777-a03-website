@@ -171,7 +171,7 @@
 .act-card p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.45; }
 .act-next { margin-top: auto; padding-top: 6px; font-family: var(--font-mono); font-size: 10.5px; color: var(--navy); font-weight: 600; }
 
-/* Q1–Q8 4-Dashboard Grouping Strip */
+/* Q1–Q7 4-Dashboard Grouping Strip */
 .q-groups {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -463,4 +463,21 @@
   stroke-width: 2.2;
   pointer-events: none;
   animation: statePing 1.9s ease-out infinite;
+}
+
+/* Custom select chevron — the native arrow gets clipped when a select is flex-sized, so draw our own */
+select.chart-select,
+.verdict-bar select,
+.duel-bar select {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: 32px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' fill='none' stroke='%23111820' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+}
+[data-theme="dark"] select.chart-select,
+[data-theme="dark"] .verdict-bar select,
+[data-theme="dark"] .duel-bar select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' fill='none' stroke='%23f0ece3' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }

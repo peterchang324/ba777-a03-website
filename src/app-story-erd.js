@@ -65,13 +65,13 @@
           <div class="vc-val">${fmtPct(d.bm)}</div>
           <div class="vc-sub">4-Yr ${fmt$(d.t4)} ÷ Median Pay ${fmt$(d.wmed)}</div>
         </div>
-        <div class="vc-item" data-jump-q="6" data-cursor="SEE Q7">
-          <div class="vc-top"><span>Q7 · 2-Yr Lever</span><span class="vc-status ${d.sav >= 6828 ? "good" : "warn"}">${d.sav == null ? "NO 2-YR" : d.sav >= 6828 ? "ABOVE MEDIAN" : "MODEST"}</span></div>
+        <div class="vc-item" data-jump-q="5" data-cursor="SEE Q6">
+          <div class="vc-top"><span>Q6 · 2-Yr Lever</span><span class="vc-status ${d.sav >= 6828 ? "good" : "warn"}">${d.sav == null ? "NO 2-YR" : d.sav > 6828 ? "ABOVE MEDIAN" : d.sav === 6828 ? "AT MEDIAN" : "MODEST"}</span></div>
           <div class="vc-val" style="color:var(--viridian)">${d.sav != null ? fmt$(d.sav) + "/yr" : "n/a"}</div>
           <div class="vc-sub">${sav2yr != null ? `2+2 Transfer saves <b>${fmt$(sav2yr)}</b> over 2 yrs` : "No separate public 2-yr figure in CP-5"}</div>
         </div>
-        <div class="vc-item" data-jump-q="7" data-cursor="SEE Q8">
-          <div class="vc-top"><span>Q8 · 450-Hr Job</span><span class="vc-status ${workOk ? "good" : "bad"}">${workOk ? "COVERED" : "SHORTFALL"}</span></div>
+        <div class="vc-item" data-jump-q="6" data-cursor="SEE Q7">
+          <div class="vc-top"><span>Q7 · 450-Hr Job</span><span class="vc-status ${workOk ? "good" : "bad"}">${workOk ? "COVERED" : "SHORTFALL"}</span></div>
           <div class="vc-val" style="color:${workOk ? "var(--viridian)" : "var(--vermilion)"}">${workOk ? "Covered" : "−" + fmt$(d.sf4)}</div>
           <div class="vc-sub">Needs <b>${d.h4.toFixed(0)} hrs</b> at $${d.hr.toFixed(2)}/hr (450h budget: ${fmt$(d.gb)})</div>
         </div>
@@ -115,7 +115,7 @@
         <div>
           <span class="sec-kicker" style="margin-bottom:4px">Playbook Comparison · ${d.s} (${d.c})</span>
           <h3>4-Year Direct vs. 2+2 Transfer Path (Sticker Price)</h3>
-          <p style="margin:4px 0 0;font-size:13.5px;color:var(--muted)">Applies Q7’s within-state savings over a full 4-year bachelor’s pathway (2 years public 2-yr + 2 years public 4-yr, assuming full credit transfer).</p>
+          <p style="margin:4px 0 0;font-size:13.5px;color:var(--muted)">Applies Q6’s within-state savings over a full 4-year bachelor’s pathway (2 years public 2-yr + 2 years public 4-yr, assuming full credit transfer).</p>
         </div>
         <span class="dos-badge">${d.c} · 2025–26 Prices</span>
       </div>
@@ -298,12 +298,12 @@
         { k: "", n: "tuition_4yr / _2yr", t: "FLOAT64" },
         { k: "", n: "A_MEAN / A_MEDIAN", t: "FLOAT64" },
         { k: "", n: "H_MEAN", t: "FLOAT64" },
-        { k: "fx", n: "Q1–Q8 SQL Metrics", t: "DERIVED" }
+        { k: "fx", n: "Q1–Q7 SQL Metrics", t: "DERIVED" }
       ],
       sql: `-- Master 1:1 Analytical Join (306 place-year rows)\nSELECT t.state, t.start_year, t.tuition_2yr_current, t.tuition_4yr_current,\n       w.A_MEAN, w.A_MEDIAN, w.H_MEAN,\n       ROUND(100 * SAFE_DIVIDE(t.tuition_4yr_current, w.A_MEDIAN), 2) AS burden_pct\nFROM tuition_clean t\nJOIN wages_stacked w\n  ON LOWER(TRIM(t.state)) = LOWER(TRIM(w.AREA_TITLE))\n AND t.start_year = w.start_year;`,
-      note: "Single source of truth joining tuition_clean 1:1 with stacked wage tables on normalized state + start_year. Powers all BigQuery Q1–Q8 queries.",
-      sampleCols: ["state", "yr", "4-Yr", "Median Pay", "Burden", "Q2 Gap"],
-      sampleFn: d => [[d.s, "2025", fmt$(d.t4), fmt$(d.wmed), fmtPct(d.bm), fmtPP(d.gap)]]
+      note: "Single source of truth joining tuition_clean 1:1 with stacked wage tables on normalized state + start_year. Powers all BigQuery Q1–Q7 queries.",
+      sampleCols: ["state", "yr", "4-Yr", "Median Pay", "Burden"],
+      sampleFn: d => [2020, 2021, 2022, 2023, 2024, 2025].map((y, i) => [d.s, String(y), fmt$(d.t4h[i]), fmt$(d.wmedh[i]), fmtPct(100 * d.t4h[i] / d.wmedh[i])])
     },
     {
       id: "college_panel", layer: "tab", hdr: "erd-hdr-tab", x: 902, y: 128, w: 206, h: 240,
@@ -356,17 +356,17 @@
       cols: ["tuition_2yr_current", "tuition_4yr_current", "A_MEAN", "start_year", "sector"],
       summary: "Q3–Q4 Lineage: Computes STDDEV_POP across 5 YoY rates (Q3) and 2025–26 sector quartiles/IQR across 100 state-sector observations (Q4)."
     },
-    q56: {
+    q5: {
       nodes: ["raw_four", "raw_oews", "tuition_clean", "wage_clean", "tuition_and_wages", "college_panel"],
       edges: ["e1", "e3", "e4", "e5", "e6"],
       cols: ["tuition_4yr_current", "A_MEDIAN", "A_MEAN", "burden / share / gap"],
-      summary: "Q5–Q6 Lineage: Notice raw_two dims out — Q5 pairs 2025 4-yr tuition with A_MEDIAN (PA 34.19% vs DC 9.43%), Q6 pairs with A_MEAN wage groups."
+      summary: "Q5 Lineage (Parts A–B): Notice raw_two dims out — Part A pairs 2025 4-yr tuition with A_MEDIAN (PA 34.19% vs DC 9.43%), Part B pairs it with A_MEAN wage groups."
     },
-    q78: {
+    q67: {
       nodes: ["raw_four", "raw_two", "raw_oews", "tuition_clean", "wage_clean", "tuition_and_wages", "college_panel"],
       edges: ["e1", "e2", "e3", "e4", "e5", "e6"],
       cols: ["tuition_2yr_current", "tuition_4yr_current", "H_MEAN", "tuition / savings", "hours / shortfall"],
-      summary: "Q7–Q8 Lineage: Computes in-state 4-yr minus 2-yr savings (CT $12,135; med $6,828) and 450 hrs × H_MEAN work coverage (VT −$3,160 shortfall)."
+      summary: "Q6–Q7 Lineage: Computes in-state 4-yr minus 2-yr savings (CT $12,135; med $6,828) and 450 hrs × H_MEAN work coverage (VT −$3,160 shortfall)."
     }
   };
 
@@ -498,12 +498,12 @@
 
     erdInspector.innerHTML = `
       <div class="erd-insp-head">
-        <div>
+        <div style="flex:1 1 520px;min-width:0">
           <span class="mono" style="font-size:10.5px;color:#f2c464;letter-spacing:.08em;text-transform:uppercase">INSPECTING ENTITY · ${node.sub}</span>
           <div style="font-size:16px;font-weight:700;color:#fff;margin-top:2px">${node.title} <span style="font-family:var(--font-mono);font-size:12px;color:#79f2d0;margin-left:8px">(${node.rows})</span></div>
           <div style="font-size:12.5px;color:#9ab0c4;margin-top:3px">${node.note}</div>
         </div>
-        <div style="font-family:var(--font-mono);font-size:11px;padding:6px 10px;border-radius:6px;background:rgba(232,98,88,0.16);border:1px solid rgba(232,98,88,0.35);color:#ffb0a9;max-width:360px">
+        <div style="flex:0 1 440px;max-width:460px;font-family:var(--font-mono);font-size:11px;padding:6px 10px;border-radius:6px;background:rgba(121,242,208,0.08);border:1px solid rgba(121,242,208,0.35);color:#79f2d0">
           ${lin.summary}
         </div>
       </div>

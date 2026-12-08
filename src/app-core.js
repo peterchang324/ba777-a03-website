@@ -518,8 +518,8 @@
     { s: "Pennsylvania", txt: '<b>PA</b> Q5 Peak Burden <span class="up">34.19%</span> ($16,991 / $49,690)' },
     { s: "Washington, DC", txt: '<b>DC</b> Q5 Lowest Burden <span class="ok">9.43%</span> ($8,636 / $91,540)' },
     { s: "Missouri", txt: '<b>MO</b> Q2 Largest Gap <span class="up">+16.90 pp</span> (Tuition +40.9% vs Pay +24.0%)' },
-    { s: "Connecticut", txt: '<b>CT</b> Q7 Top 2-Yr Saving <span class="ok">$12,135/yr</span> ($17,353 vs $5,218)' },
-    { s: "Vermont", txt: '<b>VT</b> Q8 Largest Shortfall <span class="up">−$3,160</span> (545.2 hrs needed)' },
+    { s: "Connecticut", txt: '<b>CT</b> Q6 Top 2-Yr Saving <span class="ok">$12,135/yr</span> ($17,353 vs $5,218)' },
+    { s: "Vermont", txt: '<b>VT</b> Q7 Largest Shortfall <span class="up">−$3,160</span> (545.2 hrs needed)' },
     { s: "Louisiana", txt: '<b>LA</b> Q3 Peak 2-Yr Volatility <span class="gold">6.28 pp</span>' },
     { s: "New Mexico", txt: '<b>NM</b> Q3 Peak 4-Yr Volatility <span class="gold">4.87 pp</span>' },
     { s: "Florida", txt: '<b>FL</b> Lowest State Burden <span class="ok">13.28%</span> · Lowest 4-Yr Tuition $6,359' },
@@ -592,7 +592,7 @@
     if (b && window.__A03__.focusStateInAtlas) window.__A03__.focusStateInAtlas(b.dataset.state, true);
   });
 
-  // 3) 450-Hr Coverage Tier Toggle (Q8)
+  // 3) 450-Hr Coverage Tier Toggle (Q7)
   document.getElementById("findingWorkSeg").addEventListener("click", e => {
     const b = e.target.closest(".seg-btn");
     if (!b) return;
@@ -641,14 +641,14 @@
       color: "vermilion"
     },
     {
-      s: "Connecticut", num: "$12,135", cap: "Q7 · Largest In-State 2-Yr Saving",
+      s: "Connecticut", num: "$12,135", cap: "Q6 · Largest In-State 2-Yr Saving",
       title: "Connecticut — Where the two-year starting path pays off most",
       desc: "Choosing a public two-year college ($5,218) instead of a four-year campus ($17,353) within Connecticut saves $12,135 in year one — nearly double the national median saving of $6,828, while tuition also beat local wage growth (+3.73 pp).",
       facts: ["4-Yr: $17,353", "2-Yr: $5,218", "Gap vs Median: +$5,307", "Q2 Growth Gap: +3.73 pp"],
       color: "viridian"
     },
     {
-      s: "Vermont", num: "−$3,160", cap: "Q8 · Deepest 450-Hr Work Shortfall",
+      s: "Vermont", num: "−$3,160", cap: "Q7 · Deepest 450-Hr Work Shortfall",
       title: "Vermont — Where a 450-hour campus job still isn’t enough",
       desc: "At $18,100, Vermont has the highest public four-year tuition in the U.S. Even working 15 hours/week for 30 weeks at the state’s $33.20 average hourly pay ($14,940 gross), a student remains $3,160 short — needing 545.2 hours.",
       facts: ["4-Yr: $18,100 (#1 US)", "450-Hr Budget: $14,940", "Hours Needed: 545.2", "2-Yr Tuition: $8,900 (Covered)"],
@@ -719,7 +719,7 @@
   renderSpot(0);
   startSpot();
 
-  /* ================= Interactive Simulator (Q5 51-State Rank + Q8 Work Planner) ================= */
+  /* ================= Interactive Simulator (Q5 51-State Rank + Q7 Work Planner) ================= */
   const simSelect = document.getElementById("simStateSelect");
   simSelect.innerHTML = DATA.map(d => `<option value="${d.s}">${d.s} (${d.c})</option>`).join("");
   simSelect.value = "Massachusetts";
@@ -767,7 +767,7 @@
 
     // Rank against all 51 places (1 = heaviest burden, 51 = lightest)
     const heavier = DATA.filter(d => d.bm > burden2).length;
-    const rank = heavier + 1;
+    const rank = Math.min(heavier + 1, 51);
     const rankEl = document.getElementById("burdenRank");
     rankEl.textContent = `Heaviest Rank #${rank} of 51`;
     rankEl.style.color = burden >= 28 ? "var(--vermilion)" : burden <= 16 ? "var(--viridian)" : "var(--ink)";
@@ -794,7 +794,7 @@
         burden < 9.43 ? "Lighter than Washington, DC — the lowest burden in the study." :
           `Sits ${(34.19 - burden).toFixed(1)} pp below Pennsylvania and ${(burden - 9.43).toFixed(1)} pp above DC.`);
 
-    // Q8 Work Planner (supports optional tax withholding)
+    // Q7 Work Planner (supports optional tax withholding)
     const h = +rHrs.value, w = +rWks.value;
     const tax = rTax ? +rTax.value : 0;
     const wage = Math.max(1, parseFloat(nWage.value) || 0);
@@ -808,7 +808,7 @@
     const diff = earned - goal;
     document.getElementById("earnNum").textContent = fmt$(earned);
     const badge = document.getElementById("earnBadge");
-    badge.textContent = `${Math.round(pct)}% of ${aid > 0 ? "Net" : "Tuition"}`;
+    badge.textContent = goal <= 1 ? "Covered by aid" : `${Math.min(Math.round(pct), 999)}% of ${aid > 0 ? "Net" : "Tuition"}`;
     badge.style.color = diff >= 0 ? "var(--viridian)" : "var(--vermilion)";
     const bar = document.getElementById("earnBar");
     bar.style.width = clamp(pct, 0, 100).toFixed(1) + "%";
@@ -866,7 +866,7 @@
     joined: {
       title: "Joined Analysis View — ba-777-g3.a03_tuition_wages.tuition_and_wages",
       pk: "(state, academic_year) · 306 rows = 51 places × 6 years",
-      note: "1:1 join on LOWER(TRIM(state)) = LOWER(TRIM(AREA_TITLE)) AND start_year = wage_year. Feeds Q1–Q8 directly.",
+      note: "1:1 join on LOWER(TRIM(state)) = LOWER(TRIM(AREA_TITLE)) AND start_year = wage_year. Feeds Q1–Q7 directly.",
       cols: ["state", "academic_year", "t4", "t2", "A_MEDIAN", "H_MEAN", "burden_pct"],
       rows: [
         ["Pennsylvania", "2025–26", "$16,991", "$6,299", "$49,690", "$31.60", "34.19%"],

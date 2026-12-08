@@ -54,7 +54,7 @@
         : lerpColor([215, 228, 222], [21, 106, 97], clamp(Math.abs(v) / 31.3, 0, 1))
     },
     sav: {
-      desc: "<b>Q7 · In-State 2-Year Saving (2025–26):</b> 4-year minus 2-year tuition in the same state (49 states; AK/DC n/a).",
+      desc: "<b>Q6 · In-State 2-Year Saving (2025–26):</b> 4-year minus 2-year tuition in the same state (49 states; AK/DC n/a).",
       minLbl: "$1.8k (SD)", maxLbl: "$12.1k (CT)",
       grad: "linear-gradient(90deg, #e7dfd0, #559f92, #12564e)",
       val: d => d.sav,
@@ -62,7 +62,7 @@
       color: v => v == null ? "rgb(142,148,156)" : lerpColor([231, 223, 208], [18, 92, 83], clamp((v - 1780) / (12135 - 1780), 0, 1))
     },
     sf4: {
-      desc: "<b>Q8 · 450-Hour Campus Job Shortfall (4-Year):</b> Vermilion = 12 states still owed after 450 hrs × mean hourly pay.",
+      desc: "<b>Q7 · 450-Hour Campus Job Shortfall (4-Year):</b> Vermilion = 12 states still owed after 450 hrs × mean hourly pay.",
       minLbl: "$0 (39 covered)", maxLbl: "−$3,160 (VT)",
       grad: "linear-gradient(90deg, #1a7368, #df9c4e, #c03329)",
       val: d => d.sf4,
@@ -161,7 +161,7 @@
           <span>T ${a.tg >= 0 ? "+" : ""}${a.tg.toFixed(1)}% · W +${a.wg.toFixed(1)}%</span>
         </div>
         <div class="dos-k">
-          <label>2-Yr Saving (Q7)</label>
+          <label>2-Yr Saving (Q6)</label>
           <strong style="color:var(--viridian)">${a.sav != null ? fmt$(a.sav) : "n/a"}</strong>
           <span>450h: ${a.sf4 > 0 ? "−" + fmt$(a.sf4) : "Covered"}</span>
         </div>
@@ -275,7 +275,7 @@
   renderDossier();
 
   /* =====================================================================
-     SECTION 03 · Q1–Q8 COMPLETE 51-STATE INTERACTIVE RESEARCH LAB
+     SECTION 03 · Q1–Q7 COMPLETE 51-STATE INTERACTIVE RESEARCH LAB
      ===================================================================== */
   const QUESTIONS = [
     {
@@ -324,29 +324,18 @@
     },
     {
       id: "Q5", short: "Median Burden", lead: "Sally",
-      title: "Which places carry the heaviest four-year burden on median pay?",
-      body: "Dividing 2025–26 four-year tuition by local median pay reveals a 24.76 percentage-point chasm between Pennsylvania (34.19%) and DC (9.43%). Toggle between Median-Pay Burden and Sticker Price to watch rankings shuffle — notice how New York ($8,748; 14.66%) outperforms Wyoming ($7,435; 14.79%) once pay enters.",
+      title: "Local pay decides where four-year tuition takes the biggest share",
+      body: "Dividing 2025–26 four-year tuition by local median pay reveals a 24.76 percentage-point chasm between Pennsylvania (34.19%) and DC (9.43%). Toggle between Median-Pay Burden and Sticker Price to watch rankings shuffle — notice how New York ($8,748; 14.66%) outperforms Wyoming ($7,435; 14.79%) once pay enters. Switch to Part B in the chart to group the same 51 places by mean wage.",
       insights: [
         "Heaviest: <b>PA 34.19%</b>, MI 33.85%, NH 32.13%, VT 32.10%, DE 31.67%",
         "Lightest: <b>DC 9.43%</b> · Lowest state: <b>Florida 13.28%</b>",
         "<b>Rank reversal:</b> NY charges $1,313 more than WY yet takes a smaller share of median pay"
       ],
-      sql: `SELECT state, tuition_4yr, A_MEDIAN AS median_wage,\n  ROUND(100 * SAFE_DIVIDE(tuition_4yr, A_MEDIAN), 2) AS burden_pct\nFROM tuition_2025 JOIN wage_2025 USING(state)\nORDER BY burden_pct DESC;`
+      sql: `SELECT state, tuition_4yr, A_MEDIAN AS median_wage,\n  ROUND(100 * SAFE_DIVIDE(tuition_4yr, A_MEDIAN), 2) AS burden_pct\nFROM tuition_2025 JOIN wage_2025 USING(state)\nORDER BY burden_pct DESC\\n\\n-- Part B · wage groups (old Q6)\\nSELECT IF(mean_wage >= AVG(mean_wage) OVER(), 'Above', 'Below') AS grp,\n  COUNT(*) AS n, ROUND(AVG(mean_wage)) AS avg_w,\n  ROUND(AVG(tuition_4yr)) AS avg_t4,\n  ROUND(AVG(tuition_4yr / mean_wage) * 100, 2) AS avg_share\nFROM state_2025 GROUP BY grp;`
     },
     {
-      id: "Q6", short: "Wage Groups", lead: "Sally",
-      title: "Do higher local wages offset higher four-year prices?",
-      body: "Splitting all 51 places at the simple national mean-wage benchmark ($67,387): the 20 higher-wage places average $14,110 tuition vs $10,804 in the 31 lower-wage places (+$3,306). Higher pay offsets most of the gap, but average burden is still slightly heavier where pay is higher (18.77% vs 17.68%).",
-      insights: [
-        "<b>Above-average wage (20 places):</b> mean pay $76,846 · 4-yr $14,110 · <b>18.77%</b> share",
-        "<b>Below-average wage (31 places):</b> mean pay $61,285 · 4-yr $10,804 · <b>17.68%</b> share",
-        "Difference: <b>+1.09 pp</b> — higher wages alone do not guarantee lighter burden"
-      ],
-      sql: `SELECT IF(mean_wage >= AVG(mean_wage) OVER(), 'Above', 'Below') AS grp,\n  COUNT(*) AS n, ROUND(AVG(mean_wage)) AS avg_w,\n  ROUND(AVG(tuition_4yr)) AS avg_t4,\n  ROUND(AVG(tuition_4yr / mean_wage) * 100, 2) AS avg_share\nFROM state_2025 GROUP BY grp;`
-    },
-    {
-      id: "Q7", short: "2-Yr Savings", lead: "Sonic",
-      title: "How much can a family save starting at a two-year college in-state?",
+      id: "Q6", short: "2-Yr Savings", lead: "Sonic",
+      title: "The two-year saving varies a lot by state",
       body: "Connected dumbbell view across all 49 states with both public sectors: each horizontal span shows the exact first-year sticker-price saving from choosing two-year over four-year within the same state. Median saving is $6,828; Connecticut tops out at $12,135.",
       insights: [
         "Median first-year in-state saving: <b>$6,828</b> (across 49 states)",
@@ -356,8 +345,8 @@
       sql: `SELECT state, tuition_2yr_current, tuition_4yr_current,\n  tuition_4yr_current - tuition_2yr_current AS one_year_savings\nFROM tuition_clean WHERE start_year = 2025\n  AND tuition_2yr_current > 0 ORDER BY one_year_savings DESC;`
     },
     {
-      id: "Q8", short: "450-Hr Job", lead: "Peter",
-      title: "Can a 450-hour part-time campus job cover one year of tuition?",
+      id: "Q7", short: "450-Hr Job", lead: "Peter",
+      title: "A 450-hour part-time job covers two-year tuition almost everywhere",
       body: "Testing 15 hrs/wk × 30 wks = 450 gross hours at local average hourly pay: two-year tuition is covered in 49 of 49 states, while four-year falls short in 12 of 51 (Vermont worst at −$3,160 / 545.2 hrs). Drag the live hours slider below to stress-test how many states flip!",
       insights: [
         "Two-year covered: <b>49 of 49 (100%)</b> · Max needed: SD at 276.5 hrs",
@@ -376,9 +365,10 @@
     q3Sector: "2yr",
     q5Mode: "extremes",
     q5Sort: "burden",
-    q7Filter: "top18",
-    q8Tier: "4yr",
-    q8Hours: 450
+    q5Part: "A",
+    q6Filter: "top18",
+    q7Tier: "4yr",
+    q7Hours: 450
   };
 
   const qRail = document.getElementById("qRail");
@@ -428,7 +418,7 @@
             <h4>Key Takeaways · ${q.id}</h4>
             <ul>${q.insights.map(x => `<li>${x}</li>`).join("")}</ul>
           </div>
-          <details class="sql-box">
+          <details class="sql-box" open>
             <summary><span>BigQuery SQL Logic (${q.id})</span><span>▾</span></summary>
             <pre>${q.sql}</pre>
           </details>
@@ -437,7 +427,7 @@
     `;
     const tb = document.getElementById("qToolbar");
     const cv = document.getElementById("qCanvas");
-    const builders = [buildQ1, buildQ2, buildQ3, buildQ4, buildQ5, buildQ6, buildQ7, buildQ8];
+    const builders = [buildQ1, buildQ2, buildQ3, buildQ4, buildQ5, buildQ6, buildQ7];
     builders[qState.cur](tb, cv);
   }
 
@@ -728,9 +718,14 @@
     `);
   }
 
-  /* ---------- Q5: Median Burden vs Sticker Price Rank-Swap Explorer ---------- */
+  /* ---------- Q5: Median Burden (Part A) + Wage Groups (Part B) ---------- */
   function buildQ5(tb, cv) {
-    tb.innerHTML = `
+    tb.innerHTML = `      <div class="seg-group" id="q5PartSeg">
+        <button class="seg-btn${qState.q5Part === "A" ? " active" : ""}" data-p="A" type="button">Part A · Median Burden</button>
+        <button class="seg-btn${qState.q5Part === "B" ? " active" : ""}" data-p="B" type="button">Part B · Wage Groups</button>
+      </div>
+      <div id="q5PartA"${qState.q5Part === "B" ? ' style="display:none"' : ""}>
+
       <div class="seg-group" id="q5SortSeg">
         <button class="seg-btn${qState.q5Sort === "burden" ? " active" : ""}" data-s="burden" type="button">Rank by Median Burden (%)</button>
         <button class="seg-btn${qState.q5Sort === "price" ? " active" : ""}" data-s="price" type="button">Rank by Sticker Price ($)</button>
@@ -739,8 +734,15 @@
         <button class="seg-btn${qState.q5Mode === "extremes" ? " active" : ""}" data-m="extremes" type="button">Top 10 vs Bottom 10</button>
         <button class="seg-btn${qState.q5Mode === "all" ? " active" : ""}" data-m="all" type="button">All 51 Places</button>
       </div>
-    `;
-    const draw = () => {
+    
+      </div>
+      <div id="q5PartB"${qState.q5Part === "B" ? "" : ' style="display:none"' }>
+
+      <span class="mono" style="font-size:11.5px;color:var(--navy)">● Above Benchmark (20 · avg 18.77%)</span>
+      <span class="mono" style="font-size:11.5px;color:var(--viridian)">● Below Benchmark (31 · avg 17.68%)</span>
+    
+      </div>`;
+    const drawA = () => {
       const byBurden = qState.q5Sort === "burden";
       const sorted = [...DATA].sort((a, b) => byBurden ? b.bm - a.bm : b.t4 - a.t4);
       const list = qState.q5Mode === "extremes" ? [...sorted.slice(0, 10), ...sorted.slice(-10)] : sorted;
@@ -766,36 +768,7 @@
         </svg>
       `;
     };
-    tb.querySelector("#q5SortSeg").addEventListener("click", e => {
-      const b = e.target.closest(".seg-btn");
-      if (!b) return;
-      qState.q5Sort = b.dataset.s;
-      tb.querySelectorAll("#q5SortSeg .seg-btn").forEach(x => x.classList.toggle("active", x === b));
-      draw();
-    });
-    tb.querySelector("#q5ModeSeg").addEventListener("click", e => {
-      const b = e.target.closest(".seg-btn");
-      if (!b) return;
-      qState.q5Mode = b.dataset.m;
-      tb.querySelectorAll("#q5ModeSeg .seg-btn").forEach(x => x.classList.toggle("active", x === b));
-      draw();
-    });
-    draw();
-    bindStateHover(cv, d => `
-      <div class="ht-head"><span class="ht-title">${d.s}</span><span class="ht-badge">${d.bm.toFixed(2)}%</span></div>
-      <div class="ht-row"><span>4-Year Tuition</span><b>${fmt$(d.t4)}</b></div>
-      <div class="ht-row"><span>Local Median Pay</span><b>${fmt$(d.wmed)}</b></div>
-      <div class="ht-row"><span>Share of Median Pay</span><b>${d.bm.toFixed(2)}%</b></div>
-      <div class="ht-foot">★ Notice NY ($8,748; 14.66%) vs WY ($7,435; 14.79%)</div>
-    `);
-  }
-
-  /* ---------- Q6: Mean Wage vs 4-Year Tuition Scatter with Benchmark Line ---------- */
-  function buildQ6(tb, cv) {
-    tb.innerHTML = `
-      <span class="mono" style="font-size:11.5px;color:var(--navy)">● Above Benchmark (20 · avg 18.77%)</span>
-      <span class="mono" style="font-size:11.5px;color:var(--viridian)">● Below Benchmark (31 · avg 17.68%)</span>
-    `;
+    const drawB = () => {
     const W = 680, H = 335, pL = 56, pR = 26, pT = 22, pB = 42;
     const xOf = v => pL + ((v - 48000) / (115000 - 48000)) * (W - pL - pR);
     const yOf = v => pT + (1 - (v - 5000) / (19500 - 5000)) * (H - pT - pB);
@@ -823,27 +796,62 @@
         <text x="${W / 2}" y="${H - 4}" class="svg-axis" text-anchor="middle">Local Annual Mean Wage, May 2025 ($)</text>
       </svg>
     `;
-    bindStateHover(cv, d => `
+    };
+    const draw = () => (qState.q5Part === "A" ? drawA() : drawB());
+    tb.querySelector("#q5PartSeg").addEventListener("click", e => {
+      const b = e.target.closest(".seg-btn");
+      if (!b) return;
+      qState.q5Part = b.dataset.p;
+      tb.querySelectorAll("#q5PartSeg .seg-btn").forEach(x => x.classList.toggle("active", x === b));
+      tb.querySelector("#q5PartA").style.display = qState.q5Part === "A" ? "" : "none";
+      tb.querySelector("#q5PartB").style.display = qState.q5Part === "B" ? "" : "none";
+      draw();
+    });
+    tb.querySelector("#q5SortSeg").addEventListener("click", e => {
+      const b = e.target.closest(".seg-btn");
+      if (!b) return;
+      qState.q5Sort = b.dataset.s;
+      tb.querySelectorAll("#q5SortSeg .seg-btn").forEach(x => x.classList.toggle("active", x === b));
+      draw();
+    });
+    tb.querySelector("#q5ModeSeg").addEventListener("click", e => {
+      const b = e.target.closest(".seg-btn");
+      if (!b) return;
+      qState.q5Mode = b.dataset.m;
+      tb.querySelectorAll("#q5ModeSeg .seg-btn").forEach(x => x.classList.toggle("active", x === b));
+      draw();
+    });
+    draw();
+    const tipA = d => `
+      <div class="ht-head"><span class="ht-title">${d.s}</span><span class="ht-badge">${d.bm.toFixed(2)}%</span></div>
+      <div class="ht-row"><span>4-Year Tuition</span><b>${fmt$(d.t4)}</b></div>
+      <div class="ht-row"><span>Local Median Pay</span><b>${fmt$(d.wmed)}</b></div>
+      <div class="ht-row"><span>Share of Median Pay</span><b>${d.bm.toFixed(2)}%</b></div>
+      <div class="ht-foot">★ Notice NY ($8,748; 14.66%) vs WY ($7,435; 14.79%)</div>
+    `;
+    const tipB = d => `
       <div class="ht-head"><span class="ht-title">${d.s}</span><span class="ht-badge">${d.wg_hi ? "ABOVE BENCHMARK" : "BELOW BENCHMARK"}</span></div>
       <div class="ht-row"><span>Mean Annual Pay</span><b>${fmt$(d.wm)}</b></div>
       <div class="ht-row"><span>4-Year Tuition</span><b>${fmt$(d.t4)}</b></div>
       <div class="ht-row"><span>Share of Mean Pay</span><b>${d.sm.toFixed(2)}%</b></div>
-    `);
+    `;
+    bindStateHover(cv, d => (qState.q5Part === "A" ? tipA : tipB)(d));
   }
 
-  /* ---------- Q7: 49-State Connected Dumbbell Savings Chart ---------- */
-  function buildQ7(tb, cv) {
+
+  /* ---------- Q6: 49-State Connected Dumbbell Savings Chart ---------- */
+  function buildQ6(tb, cv) {
     tb.innerHTML = `
-      <div class="seg-group" id="q7Seg">
-        <button class="seg-btn${qState.q7Filter === "top18" ? " active" : ""}" data-f="top18" type="button">Top 12 &amp; Bottom 6</button>
-        <button class="seg-btn${qState.q7Filter === "all" ? " active" : ""}" data-f="all" type="button">All 49 States</button>
+      <div class="seg-group" id="q6Seg">
+        <button class="seg-btn${qState.q6Filter === "top18" ? " active" : ""}" data-f="top18" type="button">Top 12 &amp; Bottom 6</button>
+        <button class="seg-btn${qState.q6Filter === "all" ? " active" : ""}" data-f="all" type="button">All 49 States</button>
       </div>
       <span class="mono" style="font-size:11px;color:var(--muted)"><b style="color:var(--viridian)">● 2-Yr</b> ——— Saving ——— <b style="color:var(--navy)">● 4-Yr</b></span>
     `;
     const draw = () => {
       const sorted = DATA.filter(d => d.sav != null).sort((a, b) => b.sav - a.sav);
-      const list = qState.q7Filter === "top18" ? [...sorted.slice(0, 12), ...sorted.slice(-6)] : sorted;
-      const W = 680, rowH = qState.q7Filter === "all" ? 19 : 24, H = list.length * rowH + 34;
+      const list = qState.q6Filter === "top18" ? [...sorted.slice(0, 12), ...sorted.slice(-6)] : sorted;
+      const W = 680, rowH = qState.q6Filter === "all" ? 19 : 24, H = list.length * rowH + 34;
       const pL = 134, pR = 86;
       const xOf = v => pL + (v / 19000) * (W - pL - pR);
       cv.innerHTML = `
@@ -854,7 +862,7 @@
             const x2 = xOf(d.t2), x4 = xOf(d.t4);
             return `
               <g class="svg-bar" data-st="${d.s}">
-                <text x="6" y="${y + 4}" class="svg-label" style="font-size:${qState.q7Filter === "all" ? 10 : 11.2}px">${d.s}</text>
+                <text x="6" y="${y + 4}" class="svg-label" style="font-size:${qState.q6Filter === "all" ? 10 : 11.2}px">${d.s}</text>
                 <line x1="${x2.toFixed(1)}" y1="${y}" x2="${x4.toFixed(1)}" y2="${y}" stroke="var(--viridian)" stroke-width="3.5" stroke-linecap="round" opacity="0.65" />
                 <circle cx="${x2.toFixed(1)}" cy="${y}" r="4.5" fill="var(--viridian)" />
                 <circle cx="${x4.toFixed(1)}" cy="${y}" r="4.5" fill="var(--navy)" />
@@ -865,10 +873,10 @@
         </svg>
       `;
     };
-    tb.querySelector("#q7Seg").addEventListener("click", e => {
+    tb.querySelector("#q6Seg").addEventListener("click", e => {
       const b = e.target.closest(".seg-btn");
       if (!b) return;
-      qState.q7Filter = b.dataset.f;
+      qState.q6Filter = b.dataset.f;
       tb.querySelectorAll(".seg-btn").forEach(x => x.classList.toggle("active", x === b));
       draw();
     });
@@ -881,23 +889,23 @@
     `);
   }
 
-  /* ---------- Q8: Interactive Work-Hours Stress Test (Default 450 hrs) ---------- */
-  function buildQ8(tb, cv) {
+  /* ---------- Q7: Interactive Work-Hours Stress Test (Default 450 hrs) ---------- */
+  function buildQ7(tb, cv) {
     tb.innerHTML = `
-      <div class="seg-group" id="q8Seg">
-        <button class="seg-btn${qState.q8Tier === "4yr" ? " active" : ""}" data-t="4yr" type="button">Four-Year (51)</button>
-        <button class="seg-btn${qState.q8Tier === "2yr" ? " active" : ""}" data-t="2yr" type="button">Two-Year (49)</button>
+      <div class="seg-group" id="q7Seg">
+        <button class="seg-btn${qState.q7Tier === "4yr" ? " active" : ""}" data-t="4yr" type="button">Four-Year (51)</button>
+        <button class="seg-btn${qState.q7Tier === "2yr" ? " active" : ""}" data-t="2yr" type="button">Two-Year (49)</button>
       </div>
       <div style="display:flex;align-items:center;gap:10px;flex:1;min-width:210px;max-width:340px">
-        <span class="mono" style="font-size:11px;white-space:nowrap">Budget: <b id="q8HrsLbl">${qState.q8Hours} hrs</b></span>
-        <input type="range" id="q8HrsRange" min="200" max="600" step="15" value="${qState.q8Hours}" aria-label="Adjust annual campus work hours">
-        <button class="seg-btn" id="q8Reset" type="button" style="border:1px solid var(--rule-strong);font-size:11px;padding:4px 8px">450h</button>
+        <span class="mono" style="font-size:11px;white-space:nowrap">Budget: <b id="q7HrsLbl">${qState.q7Hours} hrs</b></span>
+        <input type="range" id="q7HrsRange" min="200" max="600" step="15" value="${qState.q7Hours}" aria-label="Adjust annual campus work hours">
+        <button class="seg-btn" id="q7Reset" type="button" style="border:1px solid var(--rule-strong);font-size:11px;padding:4px 8px">450h</button>
       </div>
     `;
     const draw = () => {
-      const is4 = qState.q8Tier === "4yr";
-      const limit = qState.q8Hours;
-      document.getElementById("q8HrsLbl").textContent = limit + " hrs";
+      const is4 = qState.q7Tier === "4yr";
+      const limit = qState.q7Hours;
+      document.getElementById("q7HrsLbl").textContent = limit + " hrs";
       const rows = DATA.filter(d => (is4 ? d.h4 != null : d.h2 != null))
         .sort((a, b) => (is4 ? b.h4 - a.h4 : b.h2 - a.h2));
       const shortCount = rows.filter(d => (is4 ? d.h4 : d.h2) > limit).length;
@@ -932,27 +940,27 @@
         </svg>
       `;
     };
-    tb.querySelector("#q8Seg").addEventListener("click", e => {
+    tb.querySelector("#q7Seg").addEventListener("click", e => {
       const b = e.target.closest(".seg-btn");
       if (!b) return;
-      qState.q8Tier = b.dataset.t;
-      tb.querySelectorAll("#q8Seg .seg-btn").forEach(x => x.classList.toggle("active", x === b));
+      qState.q7Tier = b.dataset.t;
+      tb.querySelectorAll("#q7Seg .seg-btn").forEach(x => x.classList.toggle("active", x === b));
       draw();
     });
-    tb.querySelector("#q8HrsRange").addEventListener("input", e => { qState.q8Hours = +e.target.value; draw(); });
-    tb.querySelector("#q8Reset").addEventListener("click", () => { qState.q8Hours = 450; tb.querySelector("#q8HrsRange").value = 450; draw(); });
+    tb.querySelector("#q7HrsRange").addEventListener("input", e => { qState.q7Hours = +e.target.value; draw(); });
+    tb.querySelector("#q7Reset").addEventListener("click", () => { qState.q7Hours = 450; tb.querySelector("#q7HrsRange").value = 450; draw(); });
     draw();
     bindStateHover(cv, d => {
-      const is4 = qState.q8Tier === "4yr";
+      const is4 = qState.q7Tier === "4yr";
       const t = is4 ? d.t4 : d.t2;
       const hrs = is4 ? d.h4 : d.h2;
-      const bud = qState.q8Hours * d.hr;
+      const bud = qState.q7Hours * d.hr;
       const gap = t - bud;
       return `
         <div class="ht-head"><span class="ht-title">${d.s}</span><span class="ht-badge">${hrs.toFixed(1)} HRS</span></div>
         <div class="ht-row"><span>${is4 ? "4-Yr" : "2-Yr"} Tuition</span><b>${fmt$(t)}</b></div>
         <div class="ht-row"><span>Mean Hourly Wage</span><b>$${d.hr.toFixed(2)}/hr</b></div>
-        <div class="ht-row"><span>${qState.q8Hours}h Gross Budget</span><b>${fmt$(bud)}</b></div>
+        <div class="ht-row"><span>${qState.q7Hours}h Gross Budget</span><b>${fmt$(bud)}</b></div>
         <div class="ht-row"><span>Balance</span><b style="color:${gap > 0 ? "#ff867c" : "#6ae0c2"}">${gap > 0 ? "Short " + fmt$(gap) : "Surplus " + fmt$(-gap)}</b></div>
       `;
     });

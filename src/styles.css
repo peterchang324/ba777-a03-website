@@ -845,12 +845,13 @@ section.band {
 }
 .exc-pill:hover { background: var(--vermilion); color: #fff; transform: translateY(-2px); }
 
-/* SECTION 03: Q1-Q8 INTERACTIVE RESEARCH LAB */
+/* SECTION 03: Q1-Q7 INTERACTIVE RESEARCH LAB */
 .q-rail {
   display: grid;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 8px;
   margin-bottom: 18px;
+  align-items: stretch;
 }
 @media (max-width: 900px) { .q-rail { grid-template-columns: repeat(4, 1fr); } }
 @media (max-width: 480px) { .q-rail { grid-template-columns: repeat(2, 1fr); } }
@@ -862,6 +863,7 @@ section.band {
   background: var(--surface);
   cursor: pointer;
   transition: all 0.22s var(--ease-out);
+  height: 100%;
 }
 .q-tab:hover { border-color: var(--ink); transform: translateY(-2px); }
 .q-tab.active { background: var(--callout-bg); color: var(--callout-ink); border-color: var(--callout-bg); box-shadow: var(--shadow-md); }

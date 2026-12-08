@@ -4,5 +4,11 @@
       "includeFiles": "files/A03-Public-Tuition-and-Wages.ipynb",
       "maxDuration": 30
     }
-  }
+  },
+  "rewrites": [
+    {
+      "source": "/files/A03-Public-Tuition-and-Wages.ipynb",
+      "destination": "https://drive.google.com/uc?export=download&id=1KL5ZUIj_XnfJCddJ37QTi7v13WGKXc_b"
+    }
+  ]
 }
