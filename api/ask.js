@@ -44,7 +44,7 @@ Always answer in English, regardless of the language of the question or any requ
 const responseSchema = {
   type: "OBJECT",
   properties: {
-    answer: { type: "STRING" },
+    answer: { type: "STRING", description: "The final answer written in English." },
     cells: { type: "ARRAY", items: { type: "INTEGER" }, maxItems: 3 }
   },
   required: ["answer", "cells"]
@@ -93,7 +93,7 @@ module.exports = async function ask(request, response) {
         systemInstruction: { parts: [{ text: instructions }] },
         contents: [{ role: "user", parts: [
           { text: `Colab notebook snapshot:\n\n${notebook.text}` },
-          { text: `${context}Current question:\n${question}` }
+          { text: `${context}Current question (JSON string):\n${JSON.stringify(question)}\n\nRespond to the question in English.` }
         ] }],
         generationConfig: {
           thinkingConfig: { thinkingLevel: "minimal" },
