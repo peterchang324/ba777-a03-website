@@ -1,0 +1,89 @@
+{
+  "overview": {
+    "label": "Overview",
+    "purpose": "The very first part of the webpage, also called the homepage, hero, or opening section. It introduces the 2020–21 to 2025–26 comparison of public in-state college tuition and local wages across 50 states plus DC. The takeaway is that pay grew faster than four-year tuition in most places, with five exceptions.",
+    "controls": [
+      "The interactive scatter plot next to the headline (or below it on a narrow screen) has three mode buttons. Burden plots median annual local pay left-to-right and four-year tuition bottom-to-top; higher tuition relative to pay means more burden. Growth Race plots annual mean wage growth horizontally and four-year tuition growth vertically. Above the parity diagonal, tuition outgrew pay. 2-Yr Saving compares two-year tuition horizontally with four-year tuition vertically, showing the same-state sticker-price difference. Alaska and DC lack two-year figures; do not use their dots to infer savings.",
+      "On desktop, move the pointer onto a dot to read the tooltip and click the dot to pin that place in the Atlas. If hover is unavailable, use the Explore the 51-State Atlas button and tap a state tile there.",
+      "Below the hero, the four clickable summary cards open Q1 (four-year vs. two-year average tuition gap), Q2 (places where tuition growth beat pay growth), Q5 (peak median-pay burden), and Q7 (typical first-year saving). Their tiny bars are visual accents, not separate charts.",
+      "Explore the 51-State Atlas opens the map; Open Q1–Q8 Research Lab opens the research charts; Run Your Budget opens the Simulator. The scrolling state headlines immediately below Overview are also clickable shortcuts to the Atlas."
+    ]
+  },
+  "story": {
+    "label": "My State · Your State Lens",
+    "purpose": "Personalizes the findings for a place and organizes the eight research questions into four acts.",
+    "controls": [
+      "Choose a place in the Your State Lens dropdown or click a shortcut such as MA (BU), PA, or MO. The headline and four cards update with Q2 growth, Q5 median-pay burden, Q7 two-year savings, and Q8 four-year work coverage at 450 hours. Clicking a result card opens its question in the Research Lab.",
+      "The selection also updates the Atlas, Simulator, and other state-aware views. Share [state] View copies a link for the chosen place.",
+      "Click an act card to move the website to its related view: Act I to Q1, Act II to Q4, Act III to the Atlas, and Act IV to the Simulator."
+    ]
+  },
+  "atlas": {
+    "label": "51-State Affordability Atlas",
+    "purpose": "The first numbered section on the page, labeled 01 · Interactive Geographic Explorer. Compare places on equal-sized tiles, then inspect the numbers and the six-year four-year tuition trend in the state profile.",
+    "controls": [
+      "Pick a map metric above the tiles: Median Burden, Tuition − Wage Growth, 2-Year Saving, 450-Hr Shortfall, 4-Year Tuition, or 4-Year Volatility. Read the legend for the active metric and units; the color meaning varies by view.",
+      "Hover a tile on desktop to preview it. Click or tap a tile to pin State A. Shift-click another tile or use the State B dropdown in the profile to compare them side by side. The trend chart distinguishes State A (solid line) from State B (dashed line).",
+      "Use Random State Duel to choose two places, Search State / Find State (⌘K or Ctrl+K) to jump by state name or code, or Load [state] in Simulator to start with the pinned place's values. Alaska and DC have no two-year prices in the project."
+    ]
+  },
+  "findings": {
+    "label": "Executive Findings",
+    "purpose": "Section 02 summarizes three key results as interactive cards: the widening tuition gap, the five pay-growth exceptions, and the campus work test.",
+    "controls": [
+      "Drag the year slider or click Play in Finding 01 to compare the four- and two-year averages and see their difference for each academic year.",
+      "In Finding 02, hover an exception pill to see its tuition growth, pay growth and difference, or click it to open that place in the Atlas. The five are Missouri, Wyoming, Connecticut, New Jersey, and Minnesota.",
+      "In Finding 03, switch between four- and two-year colleges. At the same 450-hour gross-pay assumption, the cards show 39/51 four-year places and 49/49 two-year places covered."
+    ]
+  },
+  "explorer": {
+    "label": "Q1–Q8 Research Lab",
+    "purpose": "Section 03 shows the interactive charts for eight research questions. Q1 is the first question in the Lab; it is distinct from the homepage Overview and the Atlas labeled Section 01.",
+    "controls": [
+      "Choose a Q1–Q8 tab. Read the question and Key Takeaways, then use the chart controls for that question. Hover plotted marks for exact values where shown. Expand BigQuery SQL Logic to see the displayed query logic.",
+      "Q1 Tuition Trends: use the state dropdown to overlay its tuition trend on the national averages. Hover a year to read its values and tier gap.",
+      "Q2 Growth vs. Pay: switch between 51-State Parity Scatter and Top & Bottom Divergence. The parity diagonal separates places where tuition outgrew pay from those where pay outgrew tuition.",
+      "Q3 Volatility: switch between Two-Year and Four-Year. Points above parity had more volatile annual tuition growth than wage growth.",
+      "Q4 Price Spread: hover dots on the two distributions to compare sticker prices. The boxes summarize quartiles; the IQR is the distance between the 25th and 75th percentiles.",
+      "Q5 Median Burden: switch between Rank by Median Burden (%) and Rank by Sticker Price ($), and between Top 10 vs Bottom 10 and All 51 Places. This reveals places that change rank after accounting for pay.",
+      "Q6 Wage Groups: inspect the wage-versus-tuition scatter and the wage benchmark line. Q6 uses mean annual wages, unlike Q5's median annual wages.",
+      "Q7 Two-Year Savings: switch between Top 12 & Bottom 6 and All 49 States. The gap between the points is the first-year sticker-price savings in that state.",
+      "Q8 450-Hr Job: switch between Four-Year (51) and Two-Year (49), drag the annual hours slider, or click 450h to restore the baseline. Compare the hours needed with the selected hours limit to see which places are covered."
+    ]
+  },
+  "spotlight": {
+    "label": "Spotlight",
+    "purpose": "Section 04 explains five real examples: Pennsylvania (highest burden), DC (lowest burden), Missouri (largest growth exception), Connecticut (largest two-year saving), and Vermont (largest four-year work shortfall).",
+    "controls": [
+      "Choose a place pill or click Prev / Next. The carousel can rotate automatically; hovering pauses it. Each profile shows the headline result and a tuition trend.",
+      "Click Inspect in Atlas for the state profile or Load in Simulator to explore a budget scenario with that state's inputs."
+    ]
+  },
+  "calculator": {
+    "label": "Decision Simulator · 2+2 Pathway",
+    "purpose": "Section 05 lets visitors compare sticker-price burden, work coverage, and a possible transfer path using their own assumptions.",
+    "controls": [
+      "Select a state preset or dropdown entry and choose 4-Yr or 2-Yr. Alaska and DC do not have a two-year price in the study; the simulator uses their four-year sticker price if 2-Yr is selected.",
+      "Tuition Burden: adjust Annual Tuition & Fees, Local Median Annual Pay, and Grant Aid / Scholarship. The percentage is tuition after grant aid (floored at zero) divided by median annual pay. The rank always compares against the 51-place four-year sticker-price baseline.",
+      "Campus Job Coverage: set Paid Hours per Week, Weeks Worked per Year, Hourly Wage, Tuition Target, and Effective Tax Withholding. Read the after-tax earnings, percent covered and remaining gap; the shared grant aid slider also reduces the target. Reset Sticker Baseline restores 15 hours × 30 weeks, no aid, and no tax.",
+      "The 4-Year Direct vs 2+2 Transfer card uses the selected state's published rates to compare four years at the four-year rate with two years at each rate. It assumes full credit transfer and excludes living expenses, aid, and changing rates; it does not use the edited sliders."
+    ]
+  },
+  "method": {
+    "label": "ERD · Methodology",
+    "purpose": "Section 06 lets visitors trace data from College Board and BLS through cleaned BigQuery tables, a 306-row joined view and the 600-row Tableau extract. Below the diagram are methodology caveats and team contributions.",
+    "controls": [
+      "Start with Full Pipeline or click a research-question filter to highlight its tables and fields. For example, Q5–Q6 Burden dims the two-year tuition source.",
+      "Hover a table to trace its relationships. Click it to open the inspector, which shows table grain and keys, example data for the selected state, and SQL or transformation notes. The QA badges summarize validation checks.",
+      "Methodology & Key Caveats explains nominal, equal-weighted in-state sticker prices, which BLS wage field each question uses, 51 versus 49 place coverage, and why 450 hours is a gross-pay comparison rather than actual student earnings."
+    ]
+  },
+  "files": {
+    "label": "Files · Project Artifacts",
+    "purpose": "Section 07 is the project archive and AI disclosure. Use it to inspect or download the supporting work.",
+    "controls": [
+      "Under Source Artifacts, open Tableau Public for the dashboards, open Colab for the notebook, download the .ipynb or .twbx, or follow the Raw Data Folder and Project Folder links.",
+      "Under How We Used AI, expand the individual records to read the disclosure details."
+    ]
+  }
+}

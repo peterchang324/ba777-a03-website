@@ -9,7 +9,16 @@
   const log = document.getElementById("askLog");
   const status = document.getElementById("askStatus");
   const notebookUrl = document.getElementById("colabNotebook").href;
+  const sections = [...document.querySelectorAll("main > section[id]")];
+  const masthead = document.querySelector(".masthead");
   let previousExchange;
+
+  function currentPage() {
+    const readingLine = masthead.getBoundingClientRect().bottom + innerHeight * 0.15;
+    const section = (sections.findLast(part => part.getBoundingClientRect().top <= readingLine) ?? sections[0]).id;
+    const tab = document.querySelector('#qRail [aria-selected="true"]');
+    return { section, activeQuestion: section === "explorer" && tab ? Number(tab.dataset.q) + 1 : null };
+  }
 
   function setOpen(open) {
     panel.hidden = !open;
@@ -29,13 +38,20 @@
       links.className = "ask-cites";
       for (const source of sources) {
         const link = document.createElement("a");
-        const url = new URL(notebookUrl);
-        url.hash = source.id ? `scrollTo=${source.id}` : "";
-        link.href = url;
-        link.target = "_blank";
-        link.rel = "noopener";
         link.className = "ask-cite";
-        link.textContent = `Colab · Cell ${source.cell}`;
+        if (source.section) {
+          if (!sections.some(part => part.id === source.section)) continue;
+          link.href = `#${source.section}`;
+          link.textContent = `Go to ${source.label} ↗`;
+          link.addEventListener("click", () => setOpen(false));
+        } else {
+          const url = new URL(notebookUrl);
+          url.hash = source.id ? `scrollTo=${source.id}` : "";
+          link.href = url;
+          link.target = "_blank";
+          link.rel = "noopener";
+          link.textContent = `Colab · Cell ${source.cell}`;
+        }
         links.append(link);
       }
       message.append(links);
@@ -74,13 +90,13 @@
     send.disabled = true;
     appendMessage("user", question);
     input.value = "";
-    status.textContent = "Reading the Colab notebook…";
+    status.textContent = "Looking up the website guide…";
 
     try {
       const response = await fetch("/api/ask", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ question, previousExchange }),
+        body: JSON.stringify({ question, previousExchange, ...currentPage() }),
         signal: AbortSignal.timeout(27000)
       });
       const result = await response.json();
