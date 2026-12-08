@@ -14,12 +14,11 @@
   color: #f5f0e7;
   font: 700 11px var(--font-mono);
   letter-spacing: 0.05em;
-  text-transform: uppercase;
   cursor: pointer;
   box-shadow: var(--shadow-lg);
 }
 .ask-fab:hover { transform: translateY(-2px); }
-.ask-fab-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--vermilion); }
+.ask-fab-icon { flex: 0 0 auto; color: #ff8f80; }
 .ask-fab kbd { color: #b7c6d8; padding: 2px 4px; border: 1px solid #596573; border-radius: 4px; }
 
 .ask-panel {

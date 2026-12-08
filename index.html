@@ -1785,12 +1785,11 @@ footer b { color: var(--ink); }
   color: #f5f0e7;
   font: 700 11px var(--font-mono);
   letter-spacing: 0.05em;
-  text-transform: uppercase;
   cursor: pointer;
   box-shadow: var(--shadow-lg);
 }
 .ask-fab:hover { transform: translateY(-2px); }
-.ask-fab-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--vermilion); }
+.ask-fab-icon { flex: 0 0 auto; color: #ff8f80; }
 .ask-fab kbd { color: #b7c6d8; padding: 2px 4px; border: 1px solid #596573; border-radius: 4px; }
 
 .ask-panel {
@@ -2572,9 +2571,12 @@ footer b { color: var(--ink); }
 </footer>
 
 <!-- A03 Research Desk · Colab Q&A with Gemini -->
-<button class="ask-fab" id="askFab" type="button" aria-expanded="false" aria-controls="askPanel" data-cursor="ASK A03">
-  <span class="ask-fab-dot" aria-hidden="true"></span>
-  <span>Ask A03</span>
+<button class="ask-fab" id="askFab" type="button" aria-expanded="false" aria-controls="askPanel" data-cursor="ASK BOT">
+  <svg class="ask-fab-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <rect x="4" y="7" width="16" height="13" rx="4"/>
+    <path d="M12 3v4M2 13h2m16 0h2M9 12v1m6-1v1m-5 4h4"/>
+  </svg>
+  <span>ASK bot</span>
   <kbd>⌘J</kbd>
 </button>
 
