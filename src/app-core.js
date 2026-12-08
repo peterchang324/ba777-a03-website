@@ -197,8 +197,17 @@
           revIO.unobserve(en.target);
         }
       });
-    }, { threshold: 0.08 });
+    }, { threshold: 0.01, rootMargin: "140px 0px" });
     document.querySelectorAll(".reveal").forEach(el => revIO.observe(el));
+    const revealVisible = () => {
+      const lim = window.innerHeight + 160;
+      document.querySelectorAll(".reveal:not(.in)").forEach(el => {
+        if (el.getBoundingClientRect().top < lim) { el.classList.add("in"); revIO.unobserve(el); }
+      });
+    };
+    window.addEventListener("hashchange", () => setTimeout(revealVisible, 60));
+    window.addEventListener("scroll", revealVisible, { passive: true });
+    setTimeout(revealVisible, 80);
 
     const cntIO = new IntersectionObserver(entries => {
       entries.forEach(en => {
