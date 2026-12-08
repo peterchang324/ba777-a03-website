@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111820'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-weight='700' font-size='13' fill='%23f4efe6'%3EA03%3C/text%3E%3C/svg%3E">
 <title>Public Tuition &amp; Local Wages (2020–26) — BA 777 · Team 3</title>
-<meta name="description" content="Interactive 51-state atlas, Q1–Q8 research lab, affordability simulator, and BigQuery/Tableau ERD for Boston University Questrom BA 777 Project A03 (Team 3).">
+<meta name="description" content="Interactive 51-state story, Q1–Q8 research lab, personalized budget simulator, and architectural BigQuery/Tableau ERD for Boston University Questrom BA 777 Project A03 (Team 3).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -1285,6 +1285,473 @@ footer {
 footer .foot-in { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; flex-wrap: wrap; }
 footer b { color: var(--ink); }
 
+/* =====================================================================
+   V2 UPGRADE: STORY SPINE · PERSONAL VERDICT · 2+2 WORKBENCH · ARCHITECTURAL ERD
+   ===================================================================== */
+
+/* 1. PERSONAL VERDICT & 4-ACT STORY SPINE */
+.story-band {
+  padding: 46px 0 54px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--paper-alt) 55%, var(--paper)) 0%, var(--paper) 100%);
+  border-bottom: 1px solid var(--rule);
+  scroll-margin-top: 66px;
+}
+
+.verdict-shell {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+.verdict-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 22px;
+  background: var(--callout-bg);
+  color: var(--callout-ink);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.verdict-bar-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.verdict-tag {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 4px 9px;
+  border-radius: 5px;
+  background: rgba(232, 98, 88, 0.22);
+  color: #ff9c94;
+}
+.verdict-bar select {
+  padding: 6px 12px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.verdict-bar select option { color: #111820; background: #fff; }
+.verdict-quick { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.vq-chip {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: #cfd8e3;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.vq-chip:hover, .vq-chip.active { background: #fff; color: #111820; border-color: #fff; }
+
+.verdict-body {
+  padding: 22px 24px 24px;
+}
+.verdict-headline-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.verdict-headline {
+  font-family: var(--font-serif);
+  font-size: clamp(20px, 2.3vw, 26px);
+  font-weight: 600;
+  line-height: 1.28;
+  color: var(--ink);
+  max-width: 68ch;
+  margin: 0;
+}
+.verdict-headline em { color: var(--vermilion); font-style: italic; }
+.verdict-headline strong { color: var(--viridian); font-weight: 600; }
+
+.share-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--rule-strong);
+  background: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-2);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.18s ease;
+}
+.share-pill:hover { border-color: var(--ink); background: var(--surface-elev); color: var(--ink); }
+
+.verdict-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+@media (max-width: 920px) { .verdict-cards { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .verdict-cards { grid-template-columns: 1fr; } }
+.vc-item {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 14px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-spring), border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.vc-item:hover { transform: translateY(-2px); border-color: var(--ink); box-shadow: var(--shadow-sm); }
+.vc-top { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.vc-status {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+.vc-status.good { background: var(--viridian-soft); color: var(--viridian); }
+.vc-status.warn { background: var(--ochre-soft); color: var(--ochre); }
+.vc-status.bad { background: var(--vermilion-soft); color: var(--vermilion); }
+.vc-val { font-family: var(--font-mono); font-size: 22px; font-weight: 700; color: var(--ink); line-height: 1.15; }
+.vc-sub { font-size: 12.2px; color: var(--muted); line-height: 1.4; }
+
+/* 4-Act Narrative Story Spine */
+.story-spine {
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  position: relative;
+}
+@media (max-width: 940px) { .story-spine { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 540px) { .story-spine { grid-template-columns: 1fr; } }
+.act-card {
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 15px 16px;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.22s var(--ease-out);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.act-card:hover { border-color: var(--ink); transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+.act-card.active { border-color: var(--vermilion); box-shadow: 0 0 0 1px var(--vermilion), var(--shadow-sm); }
+.act-head { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--vermilion); }
+.act-qs { color: var(--muted); font-weight: 600; }
+.act-card b { font-family: var(--font-serif); font-size: 17px; font-weight: 600; color: var(--ink); line-height: 1.2; }
+.act-card p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+.act-next { margin-top: auto; padding-top: 6px; font-family: var(--font-mono); font-size: 10.5px; color: var(--navy); font-weight: 600; }
+
+/* Q1–Q8 4-Dashboard Grouping Strip */
+.q-groups {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 8px;
+}
+@media (max-width: 900px) { .q-groups { display: none; } }
+.q-grp-lbl {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 5px 10px;
+  background: var(--paper-alt);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  display: flex;
+  justify-content: space-between;
+}
+.q-grp-lbl span { color: var(--vermilion); }
+
+/* Simulator Realistic Realism Drawer + 2+2 Pathway Comparator */
+.realism-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 10px 0 14px;
+  padding: 10px 12px;
+  background: var(--paper-alt);
+  border: 1px dashed var(--rule-strong);
+  border-radius: 8px;
+}
+.realism-row label { font-size: 11px; font-family: var(--font-mono); color: var(--muted); display: flex; justify-content: space-between; margin-bottom: 4px; }
+.realism-row output { color: var(--ink); font-weight: 700; }
+.pathway-card {
+  margin-top: 22px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  padding: 24px 26px;
+}
+.pathway-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+.pathway-head h3 { font-size: 22px; margin-bottom: 4px; }
+.pathway-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 24px; align-items: center; }
+@media (max-width: 860px) { .pathway-grid { grid-template-columns: 1fr; } }
+.path-bars { display: grid; gap: 14px; }
+.path-row-top { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+.path-track { height: 28px; background: var(--paper-deep); border-radius: 8px; overflow: hidden; display: flex; }
+.path-seg {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+  transition: width 0.45s var(--ease-out);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.path-callout {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--viridian);
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+.path-save-big { font-family: var(--font-serif); font-size: 36px; font-weight: 600; color: var(--viridian); line-height: 1.05; }
+
+/* =====================================================================
+   ARCHITECTURAL INTERACTIVE ERD BLUEPRINT STUDIO
+   ===================================================================== */
+.erd-studio {
+  background: #0b1119;
+  color: #e8eef5;
+  border: 1px solid #1e2d3f;
+  border-radius: 16px;
+  box-shadow: 0 28px 68px -28px rgba(7, 12, 20, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+  margin-bottom: 24px;
+  position: relative;
+}
+.erd-studio::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(rgba(124, 168, 219, 0.16) 1px, transparent 1px),
+    radial-gradient(ellipse 60% 45% at 22% 18%, rgba(65, 184, 158, 0.1), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 82% 75%, rgba(232, 98, 88, 0.1), transparent 70%);
+  background-size: 22px 22px, 100% 100%, 100% 100%;
+}
+
+.erd-topbar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 22px;
+  background: rgba(16, 24, 36, 0.88);
+  border-bottom: 1px solid #1e2d3f;
+}
+.erd-top-title { display: flex; align-items: center; gap: 10px; }
+.erd-live-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #41b89e;
+  box-shadow: 0 0 10px #41b89e;
+}
+.erd-top-title b { font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.04em; color: #fff; }
+.erd-top-title span { font-family: var(--font-mono); font-size: 11px; color: #7f95ae; }
+
+.erd-lineage-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.erd-lpill {
+  border: 1px solid #2a3c52;
+  background: rgba(255, 255, 255, 0.04);
+  color: #a9bcd0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.erd-lpill:hover { border-color: #6ea3db; color: #fff; }
+.erd-lpill.active { background: #e86258; border-color: #e86258; color: #fff; box-shadow: 0 0 18px rgba(232, 98, 88, 0.45); }
+
+.erd-canvas-scroll {
+  position: relative;
+  z-index: 2;
+  overflow-x: auto;
+  padding: 24px 22px 18px;
+}
+.erd-svg-stage {
+  min-width: 960px;
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* SVG Entity Styling inside Blueprint */
+.erd-ent { cursor: pointer; transition: opacity 0.25s ease, filter 0.25s ease; }
+.erd-ent.dim { opacity: 0.24; }
+.erd-ent.lit .erd-card-bg { stroke: #e86258; stroke-width: 2; filter: drop-shadow(0 0 14px rgba(232, 98, 88, 0.32)); }
+.erd-ent.sel .erd-card-bg { stroke: #f2c464; stroke-width: 2.4; filter: drop-shadow(0 0 18px rgba(242, 196, 100, 0.4)); }
+.erd-card-bg { fill: #121c29; stroke: #283b52; stroke-width: 1.3; transition: stroke 0.2s ease, filter 0.2s ease; }
+.erd-ent:hover .erd-card-bg { stroke: #7ca8db; }
+.erd-hdr-raw { fill: #1c2838; }
+.erd-hdr-clean { fill: #153133; }
+.erd-hdr-join { fill: #332024; }
+.erd-hdr-tab { fill: #2e2616; }
+
+.erd-edge { fill: none; stroke: #35506d; stroke-width: 2; transition: stroke 0.25s ease, opacity 0.25s ease, stroke-width 0.25s ease; }
+.erd-edge.dim { opacity: 0.14; }
+.erd-edge.lit { stroke: #41b89e; stroke-width: 2.6; }
+.erd-edge.lit-hot { stroke: #e86258; stroke-width: 2.8; }
+.erd-flow-dash {
+  fill: none;
+  stroke: #79f2d0;
+  stroke-width: 2.6;
+  stroke-dasharray: 6 24;
+  stroke-linecap: round;
+  animation: erdFlow 2.1s linear infinite;
+  pointer-events: none;
+}
+.erd-flow-dash.hot { stroke: #ff9c94; }
+.erd-flow-dash.dim { opacity: 0; }
+@keyframes erdFlow {
+  from { stroke-dashoffset: 60; }
+  to { stroke-dashoffset: 0; }
+}
+.erd-edge-pill { fill: #0e1724; stroke: #2b425c; stroke-width: 1; }
+.erd-edge-txt { font-family: "JetBrains Mono", monospace; font-size: 9.5px; font-weight: 700; fill: #9cc0e6; text-anchor: middle; }
+.erd-card-lbl { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; fill: #fff; }
+.erd-card-meta { font-family: "JetBrains Mono", monospace; font-size: 9.5px; fill: #7f9bb8; }
+.erd-col-name { font-family: "JetBrains Mono", monospace; font-size: 10.5px; fill: #dce6f2; }
+.erd-col-type { font-family: "JetBrains Mono", monospace; font-size: 9.5px; fill: #6e88a4; text-anchor: end; }
+.erd-col-hi { fill: #f2c464; font-weight: 700; }
+
+/* Quality Badges + Live Inspector Drawer inside ERD Studio */
+.erd-qa-strip {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 22px;
+  border-top: 1px solid #1c2a3a;
+  background: rgba(12, 19, 29, 0.78);
+}
+.qa-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: rgba(65, 184, 158, 0.12);
+  border: 1px solid rgba(65, 184, 158, 0.3);
+  color: #8ee8d2;
+}
+.erd-drawer {
+  position: relative;
+  z-index: 2;
+  padding: 18px 22px 22px;
+  background: #0f1722;
+  border-top: 1px solid #1e2d3f;
+}
+.erd-drawer-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 18px;
+  align-items: start;
+}
+@media (max-width: 860px) { .erd-drawer-grid { grid-template-columns: 1fr; } }
+.erd-sql-code {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: #080d14;
+  border: 1px solid #1e2d3f;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.55;
+  color: #c5dcf3;
+  overflow-x: auto;
+  white-space: pre-wrap;
+}
+
+/* Floating Presentation Companion Dock (bottom-right) */
+.story-dock {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 700;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--callout-bg) 92%, transparent);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: var(--shadow-lg);
+  color: #e8eef5;
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+.dock-state {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--vermilion);
+  color: #fff;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+}
+.dock-btn {
+  border: none;
+  background: transparent;
+  color: #b7c6d8;
+  padding: 5px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.15s, color 0.15s;
+}
+.dock-btn:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+@media (max-width: 720px) { .story-dock { display: none; } }
+
+/* Active State Highlight Pulse Ring inside Charts */
+@keyframes statePing {
+  0% { stroke-opacity: 0.95; r: 7; }
+  100% { stroke-opacity: 0; r: 17; }
+}
+.active-ping {
+  fill: none;
+  stroke: var(--ochre);
+  stroke-width: 2.2;
+  pointer-events: none;
+  animation: statePing 1.9s ease-out infinite;
+}
+
 </style>
 </head>
 <body>
@@ -1312,18 +1779,18 @@ footer b { color: var(--ink); }
       <span class="brand-mark">A03</span>
       <span class="brand-txt">
         <b>BA 777 · Team 3</b>
-        <span>BU Questrom · Tuition vs Wages</span>
+        <span>BU · Tuition vs Wages</span>
       </span>
     </a>
 
     <nav class="nav" aria-label="Primary sections">
       <a href="#overview" class="active">Overview</a>
+      <a href="#story">My State</a>
       <a href="#atlas">Atlas</a>
-      <a href="#findings">Findings</a>
       <a href="#explorer">Q1–Q8</a>
       <a href="#spotlight">Spotlight</a>
       <a href="#calculator">Simulator</a>
-      <a href="#method">Method</a>
+      <a href="#method">ERD</a>
       <a href="#files">Files</a>
     </nav>
 
@@ -1348,7 +1815,7 @@ footer b { color: var(--ink); }
         <div>
           <div class="issue-line">
             <span class="issue-dot"></span>
-            <span>Boston University · Questrom BA 777 · Analytics Project A03</span>
+            <span>Boston University · BA 777 · A03</span>
           </div>
           <h1>Public tuition rose. <em>Local pay rose faster</em> — in most states.</h1>
           <p class="hero-lede">
@@ -1431,6 +1898,63 @@ footer b { color: var(--ink); }
   <div class="ticker-wrap" aria-label="Verified state highlights ticker">
     <div class="ticker-track" id="tickerTrack"></div>
   </div>
+
+  <!-- PERSONALIZED STORY VERDICT + 4-ACT NARRATIVE SPINE -->
+  <section class="story-band" id="story">
+    <div class="wrap">
+      <div class="verdict-shell tactile reveal">
+        <div class="verdict-bar">
+          <div class="verdict-bar-left">
+            <span class="verdict-tag">Your State Lens</span>
+            <span style="font-size:13px;color:#cfd8e3">Personalize the entire story for:</span>
+            <select id="globalStateSelect" aria-label="Choose your state to personalize the site"></select>
+          </div>
+          <div class="verdict-quick" id="verdictQuick">
+            <button class="vq-chip" data-pick="Massachusetts" type="button">MA (BU)</button>
+            <button class="vq-chip" data-pick="Pennsylvania" type="button">PA</button>
+            <button class="vq-chip" data-pick="Missouri" type="button">MO</button>
+            <button class="vq-chip" data-pick="Connecticut" type="button">CT</button>
+            <button class="vq-chip" data-pick="Vermont" type="button">VT</button>
+            <button class="vq-chip" data-pick="California" type="button">CA</button>
+            <button class="vq-chip" data-pick="Washington, DC" type="button">DC</button>
+          </div>
+        </div>
+        <div class="verdict-body" id="verdictBody" aria-live="polite">
+          <!-- Populated dynamically by app-story-erd.js -->
+        </div>
+      </div>
+
+      <!-- 4-Act Story Spine matching Team 3's Tableau Storyboard -->
+      <div class="story-spine reveal" id="storySpine" aria-label="Four-act research narrative">
+        <button class="act-card active" data-act="0" data-target="#explorer" data-q="0" type="button" data-cursor="ACT I">
+          <div class="act-head"><span>Act I · The Illusion</span><span class="act-qs">Q1 + Q2</span></div>
+          <b>Pay won on average — but 5 states broke away</b>
+          <p>Wages outpaced tuition in 46 of 51 places, yet the 4-year price gap grew $884 wider and Missouri jumped +16.90 pp ahead of pay.</p>
+          <span class="act-next">Explore Trends &amp; Growth →</span>
+        </button>
+        <button class="act-card" data-act="1" data-target="#explorer" data-q="3" type="button" data-cursor="ACT II">
+          <div class="act-head"><span>Act II · Wild Spread</span><span class="act-qs">Q3 + Q4</span></div>
+          <b>One national price hides a $11,741 gulf</b>
+          <p>Four-year prices stretch $6,359 to $18,100 (IQR $4,339), while two-year tuition bounces harder than pay in 27 of 49 states.</p>
+          <span class="act-next">Explore Volatility &amp; Spread →</span>
+        </button>
+        <button class="act-card" data-act="2" data-target="#atlas" data-q="4" type="button" data-cursor="ACT III">
+          <div class="act-head"><span>Act III · Place Decides</span><span class="act-qs">Q5 + Q6</span></div>
+          <b>Same public college, 3.6× different burden</b>
+          <p>Higher-wage states charge more ($14,110 vs $10,804), so pay doesn’t erase burden: 34.19% in Pennsylvania vs 9.43% in DC.</p>
+          <span class="act-next">Explore Burden Atlas →</span>
+        </button>
+        <button class="act-card" data-act="3" data-target="#calculator" data-q="6" type="button" data-cursor="ACT IV">
+          <div class="act-head"><span>Act IV · Your Playbook</span><span class="act-qs">Q7 + Q8</span></div>
+          <b>Two-year start + realistic work math</b>
+          <p>Starting in-state at a 2-year college saves a median $6,828/yr and a 450-hr job covers 100% of 2-yr places (vs 76% of 4-yr).</p>
+          <span class="act-next">Simulate Your Plan →</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+
 
   <!-- SECTION 01: 51-STATE INTERACTIVE US ATLAS + STATE DUEL -->
   <section class="band" id="atlas">
@@ -1581,6 +2105,13 @@ footer b { color: var(--ink); }
         </div>
       </div>
 
+      <div class="q-groups reveal" aria-hidden="true">
+        <div class="q-grp-lbl"><b>01 · Trends &amp; Growth</b><span>Q1–Q2</span></div>
+        <div class="q-grp-lbl"><b>02 · Volatility &amp; Spread</b><span>Q3–Q4</span></div>
+        <div class="q-grp-lbl"><b>03 · Tuition vs Pay</b><span>Q5–Q6</span></div>
+        <div class="q-grp-lbl"><b>04 · First-Year Budget</b><span>Q7–Q8</span></div>
+      </div>
+
       <div class="q-rail reveal" id="qRail" role="tablist" aria-label="Research questions Q1 to Q8"></div>
 
       <div class="q-stage tactile reveal" id="qStage" aria-live="polite">
@@ -1655,6 +2186,16 @@ footer b { color: var(--ink); }
             <input type="range" id="rPay" min="30000" max="115000" step="1" value="63590">
           </div>
 
+          <div class="realism-row">
+            <div>
+              <label for="rAid">Grant Aid / Scholarship <output id="oAid">$0</output></label>
+              <input type="range" id="rAid" min="0" max="15000" step="250" value="0">
+            </div>
+            <div style="display:flex;align-items:flex-end;justify-content:flex-end">
+              <button class="seg-btn" id="resetSimBaseline" type="button" style="border:1px solid var(--rule-strong);font-size:11px;padding:5px 10px">↺ Reset Sticker Baseline</button>
+            </div>
+          </div>
+
           <div class="sim-output">
             <div class="sim-out-head">
               <div class="sim-big" id="burdenNum">25.0%</div>
@@ -1691,6 +2232,16 @@ footer b { color: var(--ink); }
             </div>
           </div>
 
+          <div class="realism-row">
+            <div>
+              <label for="rTax">Effective Tax Withholding <output id="oTax">0% (Gross)</output></label>
+              <input type="range" id="rTax" min="0" max="30" step="1" value="0">
+            </div>
+            <div style="font-size:11px;color:var(--muted);line-height:1.4;align-self:center">
+              Study baseline uses <b>0% tax (gross)</b>. Slide right to test realistic after-tax pay.
+            </div>
+          </div>
+
           <div class="sim-output">
             <div class="sim-out-head">
               <div class="sim-big" id="earnNum">$18,522</div>
@@ -1703,48 +2254,57 @@ footer b { color: var(--ink); }
           </div>
         </div>
       </div>
+
+      <!-- NEW: 4-Year Direct vs 2+2 Transfer Pathway Comparator -->
+      <div class="pathway-card tactile reveal" id="pathwayCard" aria-live="polite">
+        <!-- Populated dynamically by app-story-erd.js -->
+      </div>
     </div>
   </section>
 
-  <!-- SECTION 06: INTERACTIVE ERD & METHOD -->
+  <!-- SECTION 06: ARCHITECTURAL INTERACTIVE ERD & METHOD -->
   <section class="band" id="method">
     <div class="wrap">
       <div class="sec-head reveal">
         <div class="sec-head-left">
-          <span class="sec-kicker">06 · Data Engineering &amp; Method</span>
-          <h2>Interactive Data Pipeline (ERD) &amp; Verification</h2>
-          <p>Click any stage in our BigQuery → Tableau pipeline below to inspect its exact primary key, row counts, join rule, and sample rows from <span class="mono">ba-777-g3.a03_tuition_wages</span>.</p>
+          <span class="sec-kicker">06 · Data Architecture &amp; Lineage</span>
+          <h2>Interactive Entity-Relationship Blueprint (BigQuery → Tableau)</h2>
+          <p>Filter by research question to illuminate exact table &amp; column lineage, hover any entity to trace upstream/downstream joins, or click a table to inspect real rows for your selected state from <span class="mono">ba-777-g3.a03_tuition_wages</span>.</p>
         </div>
       </div>
 
-      <div class="erd-card tactile reveal">
-        <div class="erd-flow" id="erdFlow">
-          <button class="erd-node active" data-stage="raw" type="button" data-cursor="INSPECT">
-            <span class="erd-step">Stage 01 · Source</span>
-            <h4>10 Raw Input Tables</h4>
-            <div class="erd-rows">224,131 total rows</div>
-            <p>4 College Board CP-5 tables (51×26) + 6 BLS OEWS state tables (2020–2025).</p>
-          </button>
-          <button class="erd-node" data-stage="clean" type="button" data-cursor="INSPECT">
-            <span class="erd-step">Stage 02 · Clean</span>
-            <h4>7 Cleaned Tables</h4>
-            <div class="erd-rows">306 + (6 × 51) rows</div>
-            <p><span class="mono">tuition_clean</span> unpivoted by year; OEWS filtered to All Occupations (<span class="mono">00-0000</span>).</p>
-          </button>
-          <button class="erd-node" data-stage="joined" type="button" data-cursor="INSPECT">
-            <span class="erd-step">Stage 03 · Join</span>
-            <h4>tuition_and_wages</h4>
-            <div class="erd-rows">306 place-year rows</div>
-            <p>1:1 BigQuery view joined on <span class="mono">LOWER(TRIM(state))</span> + <span class="mono">start_year</span>.</p>
-          </button>
-          <button class="erd-node" data-stage="tableau" type="button" data-cursor="INSPECT">
-            <span class="erd-step">Stage 04 · Publish</span>
-            <h4>Tableau CollegePanel</h4>
-            <div class="erd-rows">600 extract rows</div>
-            <p>Reshaped to 1 row per place-year-sector (49×6 two-yr + 51×6 four-yr) in <span class="mono">.hyper</span>.</p>
-          </button>
+      <div class="erd-studio reveal" id="erdStudio">
+        <div class="erd-topbar">
+          <div class="erd-top-title">
+            <span class="erd-live-dot"></span>
+            <div>
+              <b>SCHEMA BLUEPRINT · ba-777-g3.a03_tuition_wages</b>
+              <div style="font-family:var(--font-mono);font-size:10.5px;color:#7f95ae">10 Raw Tables → 7 Cleaned Tables → 1 Joined View (306 rows) → Tableau CollegePanel (600 rows)</div>
+            </div>
+          </div>
+          <div class="erd-lineage-pills" id="erdLineagePills" role="tablist" aria-label="Filter ERD lineage by research question">
+            <button class="erd-lpill active" data-lin="all" type="button">Full Pipeline</button>
+            <button class="erd-lpill" data-lin="q12" type="button">Q1–Q2 Trends</button>
+            <button class="erd-lpill" data-lin="q34" type="button">Q3–Q4 Spread</button>
+            <button class="erd-lpill" data-lin="q56" type="button">Q5–Q6 Burden</button>
+            <button class="erd-lpill" data-lin="q78" type="button">Q7–Q8 Budget</button>
+          </div>
         </div>
-        <div class="erd-inspector" id="erdInspector"></div>
+
+        <div class="erd-canvas-scroll" id="erdCanvasScroll" data-cursor="TRACE ERD">
+          <!-- Interactive SVG Schema Graph rendered by app-story-erd.js -->
+        </div>
+
+        <div class="erd-qa-strip">
+          <span class="qa-badge">✓ 223,927 raw OEWS → 306 All-Occupations rows</span>
+          <span class="qa-badge">✓ 100 / 100 published 2025–26 tuition figures matched to $1</span>
+          <span class="qa-badge">✓ 1:1 join key: LOWER(TRIM(state)) + start_year</span>
+          <span class="qa-badge">✓ 0 duplicate PKs · Verified Dec 3, 2026</span>
+        </div>
+
+        <div class="erd-drawer" id="erdInspector" aria-live="polite">
+          <!-- Populated dynamically by app-story-erd.js -->
+        </div>
       </div>
 
       <div class="method-cols reveal">
@@ -1761,7 +2321,7 @@ footer b { color: var(--ink); }
 
         <div class="info-card tactile">
           <h3>Team 3 Contributions &amp; Deliverables</h3>
-          <p style="font-size:13.5px;color:var(--muted);margin:0 0 10px">Boston University Questrom · BA 777 · Due Wed Dec 9, 5:00 pm (Slides + BigQuery Notebook + Tableau <span class="mono">.twbx</span> + Interactive Web Layer).</p>
+          <p style="font-size:13.5px;color:var(--muted);margin:0 0 10px">Boston University · BA 777 · Due Wed Dec 9, 5:00 pm (Slides + BigQuery Notebook + Tableau <span class="mono">.twbx</span> + Interactive Web Layer).</p>
           <div class="team-grid">
             <div class="member-pill">
               <b>Ateh Nji-Tanji</b>
@@ -1785,6 +2345,7 @@ footer b { color: var(--ink); }
     </div>
   </section>
 
+
   <!-- SECTION 07: FILES & AI COMPLIANCE -->
   <section class="band" id="files">
     <div class="wrap">
@@ -1799,12 +2360,16 @@ footer b { color: var(--ink); }
       <div class="files-grid reveal">
         <div class="info-card tactile">
           <h3>Source Artifacts</h3>
-          <a class="file-row" href="https://drive.google.com/file/d/1YtdacYJk6djXsy8Vuw6IWdcHXFrtGFNY/view?usp=sharing" target="_blank" rel="noopener">
-            <div><b>Team 3 — A03-Public-Tuition-and-Wages.ipynb</b><small>BigQuery SQL notebook · 103 cells (Google Drive)</small></div>
+          <a class="file-row" href="https://public.tableau.com/app/profile/fang.han.chang/viz/A03-Public-Tuition-and-Wages/PublicCollegeTuitionandLocalWages?publish=yes" target="_blank" rel="noopener">
+            <div><b>A03-Public-Tuition-and-Wages on Tableau Public</b><small>Interactive dashboards in your browser, no download needed</small></div>
             <span class="mono">↗</span>
           </a>
-          <a class="file-row" href="https://colab.research.google.com/drive/1u5jFYMMC-ou7nYFw8oz6OEyK-Nu_pPUK" target="_blank" rel="noopener">
+          <a class="file-row" href="https://colab.research.google.com/drive/1t8NsCw4kPINq4ZZonjV3adfTUt2VyID4#scrollTo=dkJ-5RGvLD2F" target="_blank" rel="noopener">
             <div><b>Open Notebook in Google Colab</b><small>Interactive cloud notebook view</small></div>
+            <span class="mono">↗</span>
+          </a>
+          <a class="file-row" href="https://drive.google.com/file/d/1YtdacYJk6djXsy8Vuw6IWdcHXFrtGFNY/view?usp=sharing" target="_blank" rel="noopener">
+            <div><b>Team 3 — A03-Public-Tuition-and-Wages.ipynb</b><small>BigQuery SQL notebook · 103 cells (Google Drive)</small></div>
             <span class="mono">↗</span>
           </a>
           <a class="file-row" href="https://drive.google.com/file/d/1nKetPdw1OR11SluZFcvhynlFWiyvH1ZB/view?usp=sharing" target="_blank" rel="noopener">
@@ -1822,15 +2387,16 @@ footer b { color: var(--ink); }
         </div>
 
         <div class="info-card tactile">
-          <h3>How Team 3 Used AI</h3>
+          <h3>How We Used AI</h3>
           <p style="font-size:14px;color:var(--ink-2);margin:0 0 12px">AI tools assisted our team with SQL debugging, logical consistency checks across notebook cells, grammar refinement (as non-native English speakers), Tableau workflow references, and building this interactive web presentation layer from our verified BigQuery and Tableau outputs.</p>
-          <p style="font-size:13.5px;color:var(--muted);margin:0 0 14px">Every numeric figure rendered on this website was programmatically audited against our BigQuery notebook outputs and embedded Tableau <span class="mono">Team-A03.hyper</span> extract with zero discrepancies.</p>
+          <p style="font-size:13.5px;color:var(--muted);margin:0 0 14px">Every numeric figure rendered on this website was programmatically audited against our BigQuery notebook outputs and embedded Tableau <span class="mono">.hyper</span> extract with zero discrepancies.</p>
 
           <details class="prompt-acc"><summary><span>1 · Logical review of notebook</span><span class="mono">+</span></summary><blockquote>Find the parts of this notebook that don't make logical sense.</blockquote></details>
           <details class="prompt-acc"><summary><span>2 · SQL &amp; code error check</span><span class="mono">+</span></summary><blockquote>Find the errors in my code.</blockquote></details>
           <details class="prompt-acc"><summary><span>3 · Query optimization</span><span class="mono">+</span></summary><blockquote>Improve and optimize my code according to my ideas.</blockquote></details>
           <details class="prompt-acc"><summary><span>4 · Language &amp; grammar polish</span><span class="mono">+</span></summary><blockquote>Improve the grammar of this passage.</blockquote></details>
-          <details class="prompt-acc"><summary><span>5 · Web visualization build &amp; interactive upgrade</span><span class="mono">+</span></summary><blockquote>Combine the memo, notebook, and Tableau extract into an interactive, publication-grade web explorer and deploy on Vercel.</blockquote></details>
+          <details class="prompt-acc"><summary><span>5 · Web visualization build</span><span class="mono">+</span></summary><blockquote>Combine the memo, notebook, and Tableau extract into an interactive, publication-grade web explorer.</blockquote></details>
+          <details class="prompt-acc"><summary><span>6 · Vercel deployment</span><span class="mono">+</span></summary><blockquote>Connect the HTML to Vercel and publish it.</blockquote></details>
         </div>
       </div>
     </div>
@@ -1841,14 +2407,23 @@ footer b { color: var(--ink); }
   <div class="wrap foot-in">
     <div>
       <b>BA 777 A03 · Team 3</b> — Public College Tuition &amp; Local Wages, 2020–21 to 2025–26<br>
-      <span>Ateh Nji-Tanji · Chao Tsun Hsu (Sonic) · Fang Han Chang (Peter) · Jingjia Hao (Sally) · Boston University Questrom</span>
+      <span>Ateh Nji-Tanji · Chao Tsun Hsu (Sonic) · Fang Han Chang (Peter) · Jingjia Hao (Sally) · Boston University</span>
     </div>
     <div class="mono" style="font-size:11.5px;text-align:right">
-      Verified against BigQuery (Dec 3, 2026) &amp; Tableau Team-A03.hyper<br>
+      Verified against BigQuery (Dec 3, 2026) &amp; Tableau .hyper extract<br>
       Sources: College Board Table CP-5 · BLS OEWS May 2020–2025
     </div>
   </div>
 </footer>
+
+<!-- Floating Active-State & Demo Quick-Jump Dock -->
+<div class="story-dock" id="storyDock" aria-label="Quick navigation and active state">
+  <button class="dock-state" id="dockStateBtn" type="button" title="Jump to Your State Verdict">MA</button>
+  <button class="dock-btn" data-jump="#atlas" type="button">Atlas</button>
+  <button class="dock-btn" data-jump="#explorer" type="button">Q1–Q8</button>
+  <button class="dock-btn" data-jump="#calculator" type="button">Sim</button>
+  <button class="dock-btn" data-jump="#method" type="button">ERD</button>
+</div>
 
 <script>window.__STATES_51__ = [{"s":"Alabama","c":"AL","t4":12448,"t2":5620,"t4h":[10996,11338,11683,11888,12195,12448],"t2h":[4929,4929,4980,5072,5152,5620],"wm":57500,"wmed":45670,"wmh":[46840,48110,50620,53400,55350,57500],"wmedh":[36250,37250,38470,41350,43830,45670],"hr":27.65,"tg":13.2,"wg":22.76,"gap":-9.55,"v4":0.53,"v2":3.25,"vw":1.03,"bm":27.26,"sm":21.65,"wg_hi":false,"sav":6828,"h4":450.2,"h2":203.3,"sf4":5.5,"sf2":0.0,"gb":12442.5},{"s":"Alaska","c":"AK","t4":9704,"t2":null,"t4h":[8610,8815,9024,9081,9423,9704],"t2h":[null,null,null,null,null,null],"wm":74720,"wmed":61000,"wmh":[61760,63480,66130,69880,72810,74720],"wmedh":[50860,48820,52000,56140,59400,61000],"hr":35.92,"tg":12.71,"wg":20.98,"gap":-8.28,"v4":1.03,"v2":null,"vw":1.11,"bm":15.91,"sm":12.99,"wg_hi":true,"sav":null,"h4":270.2,"h2":null,"sf4":0.0,"sf2":null,"gb":16164.0},{"s":"Arizona","c":"AZ","t4":13159,"t2":2917,"t4h":[11811,11820,12184,12585,12865,13159],"t2h":[2259,2591,2608,2870,2899,2917],"wm":67620,"wmed":50060,"wmh":[53400,55170,58620,63040,65740,67620],"wmedh":[40260,39500,45290,47680,48810,50060],"hr":32.51,"tg":11.41,"wg":26.63,"gap":-15.22,"v4":1.14,"v2":5.88,"vw":1.78,"bm":26.29,"sm":19.46,"wg_hi":true,"sav":10242,"h4":404.8,"h2":89.7,"sf4":0.0,"sf2":0.0,"gb":14629.5},{"s":"Arkansas","c":"AR","t4":10482,"t2":4811,"t4h":[9078,9250,9478,9740,10105,10482],"t2h":[3887,3887,4118,4356,4551,4811],"wm":54890,"wmed":43630,"wmh":[44780,46500,48570,51250,53070,54890],"wmedh":[34330,36680,37270,39060,41020,43630],"hr":26.39,"tg":15.47,"wg":22.58,"gap":-7.11,"v4":0.72,"v2":2.25,"vw":0.77,"bm":24.02,"sm":19.1,"wg_hi":false,"sav":5671,"h4":397.2,"h2":182.3,"sf4":0.0,"sf2":0.0,"gb":11875.5},{"s":"California","c":"CA","t4":11932,"t2":1438,"t4h":[9924,9943,10353,10737,11337,11932],"t2h":[1428,1428,1433,1435,1435,1438],"wm":80690,"wmed":58240,"wmh":[65740,68510,73220,76960,79900,80690],"wmedh":[47290,47920,49740,54030,56940,58240],"hr":38.79,"tg":20.23,"wg":22.74,"gap":-2.51,"v4":1.92,"v2":0.13,"vw":1.92,"bm":20.49,"sm":14.79,"wg_hi":true,"sav":10494,"h4":307.6,"h2":37.1,"sf4":0.0,"sf2":0.0,"gb":17455.5},{"s":"Colorado","c":"CO","t4":13729,"t2":5501,"t4h":[11483,11769,12185,12767,13201,13729],"t2h":[4783,4798,4870,5116,5339,5501],"wm":77190,"wmed":59800,"wmh":[60840,62900,67870,71960,75560,77190],"wmedh":[46850,47940,50250,54050,58210,59800],"hr":37.11,"tg":19.56,"wg":26.87,"gap":-7.31,"v4":0.75,"v2":1.76,"vw":2.01,"bm":22.96,"sm":17.79,"wg_hi":true,"sav":8228,"h4":370.0,"h2":148.2,"sf4":0.0,"sf2":0.0,"gb":16699.5},{"s":"Connecticut","c":"CT","t4":17353,"t2":5218,"t4h":[14221,14914,15780,16523,17195,17353],"t2h":[4515,4515,4740,4972,5218,5218],"wm":77420,"wmed":59690,"wmh":[65450,66130,69310,73740,76050,77420],"wmedh":[51090,48720,51780,56130,58400,59690],"hr":37.22,"tg":22.02,"wg":18.29,"gap":3.73,"v4":1.67,"v2":2.42,"vw":1.96,"bm":29.07,"sm":22.41,"wg_hi":true,"sav":12135,"h4":466.2,"h2":140.2,"sf4":604.0,"sf2":0.0,"gb":16749.0},{"s":"Washington, DC","c":"DC","t4":8636,"t2":null,"t4h":[8636,8636,8636,8636,8636,8636],"t2h":[null,null,null,null,null,null],"wm":111010,"wmed":91540,"wmh":[95330,98370,102060,106230,109420,111010],"wmedh":[79650,79960,82930,84450,88000,91540],"hr":53.37,"tg":0.0,"wg":16.45,"gap":-16.45,"v4":0.0,"v2":null,"vw":0.91,"bm":9.43,"sm":7.78,"wg_hi":true,"sav":null,"h4":161.8,"h2":null,"sf4":0.0,"sf2":null,"gb":24016.5},{"s":"Delaware","c":"DE","t4":16527,"t2":4945,"t4h":[13593,13901,14190,15024,15676,16527],"t2h":[4945,4945,4945,4945,4945,4945],"wm":69880,"wmed":52190,"wmh":[56700,59820,62260,65990,67640,69880],"wmedh":[43090,46700,47150,49280,51030,52190],"hr":33.6,"tg":21.58,"wg":23.25,"gap":-1.66,"v4":1.57,"v2":0.0,"vw":1.31,"bm":31.67,"sm":23.65,"wg_hi":true,"sav":11582,"h4":491.9,"h2":147.2,"sf4":1407.0,"sf2":0.0,"gb":15120.0},{"s":"Florida","c":"FL","t4":6359,"t2":3237,"t4h":[6365,6366,6364,6362,6359,6359],"t2h":[3235,3242,3242,3238,3232,3237],"wm":64670,"wmed":47880,"wmh":[50020,51950,55980,60210,62990,64670],"wmedh":[37580,37920,40820,45070,46860,47880],"hr":31.09,"tg":-0.09,"wg":29.29,"gap":-29.38,"v4":0.02,"v2":0.15,"vw":2.03,"bm":13.28,"sm":9.83,"wg_hi":false,"sav":3122,"h4":204.5,"h2":104.1,"sf4":0.0,"sf2":0.0,"gb":13990.5},{"s":"Georgia","c":"GA","t4":8478,"t2":4223,"t4h":[8865,8885,8291,8345,8529,8478],"t2h":[4012,4026,3990,4012,4226,4223],"wm":65920,"wmed":48170,"wmh":[51940,53940,58000,61250,64210,65920],"wmedh":[38660,38340,42890,45480,47020,48170],"hr":31.69,"tg":-4.37,"wg":26.92,"gap":-31.28,"v4":3.06,"v2":2.2,"vw":1.64,"bm":17.6,"sm":12.86,"wg_hi":false,"sav":4255,"h4":267.5,"h2":133.3,"sf4":0.0,"sf2":0.0,"gb":14260.5},{"s":"Hawaii","c":"HI","t4":11491,"t2":4017,"t4h":[10999,10999,11102,11185,11237,11491],"t2h":[4017,4017,4019,4018,4017,4017],"wm":70270,"wmed":56320,"wmh":[58190,59760,61420,65030,68280,70270],"wmedh":[46680,47700,48560,50510,53260,56320],"hr":33.78,"tg":4.47,"wg":20.76,"gap":-16.29,"v4":0.76,"v2":0.03,"vw":1.33,"bm":20.4,"sm":16.35,"wg_hi":true,"sav":7474,"h4":340.2,"h2":118.9,"sf4":0.0,"sf2":0.0,"gb":15201.0},{"s":"Idaho","c":"ID","t4":9175,"t2":4564,"t4h":[7992,8000,8186,8604,8864,9175],"t2h":[4175,4175,4200,4201,4240,4564],"wm":61170,"wmed":47970,"wmh":[46800,47940,51350,55640,58440,61170],"wmedh":[37010,37550,40060,44240,46470,47970],"hr":29.41,"tg":14.8,"wg":30.71,"gap":-15.9,"v4":1.64,"v2":2.92,"vw":2.05,"bm":19.13,"sm":15.0,"wg_hi":false,"sav":4611,"h4":312.0,"h2":155.2,"sf4":0.0,"sf2":0.0,"gb":13234.5},{"s":"Illinois","c":"IL","t4":15623,"t2":4808,"t4h":[14450,14667,15012,15176,15333,15623],"t2h":[4383,4419,4480,4572,4702,4808],"wm":71130,"wmed":51960,"wmh":[58070,59650,63930,67130,69020,71130],"wmedh":[43700,46630,47480,48730,50000,51960],"hr":34.2,"tg":8.12,"wg":22.49,"gap":-14.37,"v4":0.5,"v2":0.7,"vw":1.73,"bm":30.07,"sm":21.96,"wg_hi":true,"sav":10815,"h4":456.8,"h2":140.6,"sf4":233.0,"sf2":0.0,"gb":15390.0},{"s":"Indiana","c":"IN","t4":10614,"t2":5506,"t4h":[9812,9937,10095,10386,10646,10614],"t2h":[4967,4997,5054,5299,5524,5506],"wm":60840,"wmed":47860,"wmh":[48650,50440,53500,56420,58800,60840],"wmedh":[38600,38330,42100,45470,46930,47860],"hr":29.25,"tg":8.17,"wg":25.06,"gap":-16.88,"v4":1.11,"v2":2.06,"vw":1.02,"bm":22.18,"sm":17.45,"wg_hi":false,"sav":5108,"h4":362.9,"h2":188.2,"sf4":0.0,"sf2":0.0,"gb":13162.5},{"s":"Iowa","c":"IA","t4":11189,"t2":6655,"t4h":[9374,9668,10115,10577,10870,11189],"t2h":[5669,5786,6045,6299,6489,6655],"wm":59830,"wmed":48540,"wmh":[49280,51140,53520,56400,58350,59830],"wmedh":[39920,39070,44350,46460,47670,48540],"hr":28.76,"tg":19.36,"wg":21.41,"gap":-2.05,"v4":0.82,"v2":0.93,"vw":0.98,"bm":23.05,"sm":18.7,"wg_hi":false,"sav":4534,"h4":389.0,"h2":231.4,"sf4":0.0,"sf2":0.0,"gb":12942.0},{"s":"Kansas","c":"KS","t4":10607,"t2":3889,"t4h":[9277,9363,9456,9914,10338,10607],"t2h":[3285,3387,3477,3580,3745,3889],"wm":60640,"wmed":48010,"wmh":[48610,49680,52850,56270,58230,60640],"wmedh":[38670,38050,41870,45250,46850,48010],"hr":29.15,"tg":14.34,"wg":24.75,"gap":-10.41,"v4":1.62,"v2":0.7,"vw":1.67,"bm":22.09,"sm":17.49,"wg_hi":false,"sav":6718,"h4":363.9,"h2":133.4,"sf4":0.0,"sf2":0.0,"gb":13117.5},{"s":"Kentucky","c":"KY","t4":12486,"t2":6090,"t4h":[11010,11169,11410,11859,12036,12486],"t2h":[5610,5610,5700,5820,5910,6090],"wm":58990,"wmed":46920,"wmh":[46000,48170,51490,54030,56310,58990],"wmedh":[37230,37660,40180,43730,45740,46920],"hr":28.36,"tg":13.41,"wg":28.24,"gap":-14.83,"v4":1.08,"v2":0.99,"vw":0.92,"bm":26.61,"sm":21.17,"wg_hi":false,"sav":6396,"h4":440.3,"h2":214.7,"sf4":0.0,"sf2":0.0,"gb":12762.0},{"s":"Louisiana","c":"LA","t4":10705,"t2":5248,"t4h":[9930,10042,10233,10351,10288,10705],"t2h":[4197,4200,4191,4373,4491,5248],"wm":56600,"wmed":45520,"wmh":[46460,47740,50940,53440,55130,56600],"wmedh":[36460,37320,38970,41320,43770,45520],"hr":27.21,"tg":7.8,"wg":21.83,"gap":-14.02,"v4":1.51,"v2":6.28,"vw":1.56,"bm":23.52,"sm":18.91,"wg_hi":false,"sav":5457,"h4":393.4,"h2":192.9,"sf4":0.0,"sf2":0.0,"gb":12244.5},{"s":"Maine","c":"ME","t4":12729,"t2":4156,"t4h":[10800,11031,11238,11824,12319,12729],"t2h":[3837,3837,3843,3845,4156,4156],"wm":65780,"wmed":51430,"wmh":[51220,53230,55960,60000,63760,65780],"wmedh":[40460,42950,45420,47590,49440,51430],"hr":31.63,"tg":17.86,"wg":28.43,"gap":-10.57,"v4":1.25,"v2":3.22,"vw":1.48,"bm":24.75,"sm":19.35,"wg_hi":false,"sav":8573,"h4":402.4,"h2":131.4,"sf4":0.0,"sf2":0.0,"gb":14233.5},{"s":"Maryland","c":"MD","t4":11445,"t2":5077,"t4h":[10136,10317,10573,10819,11117,11445],"t2h":[4821,4856,4909,4943,4994,5077],"wm":77580,"wmed":59510,"wmh":[63610,65900,69750,73620,76130,77580],"wmedh":[48740,48460,51420,55810,58050,59510],"hr":37.3,"tg":12.91,"wg":21.96,"gap":-9.05,"v4":0.4,"v2":0.35,"vw":1.46,"bm":19.23,"sm":14.75,"wg_hi":true,"sav":6368,"h4":306.8,"h2":136.1,"sf4":0.0,"sf2":0.0,"gb":16785.0},{"s":"Massachusetts","c":"MA","t4":15883,"t2":7621,"t4h":[13982,13986,14488,14892,15292,15883],"t2h":[6812,6840,6891,7062,7461,7621],"wm":85610,"wmed":63590,"wmh":[70010,72940,76600,80330,83050,85610],"wmedh":[53550,58540,58450,60690,62270,63590],"hr":41.16,"tg":13.6,"wg":22.28,"gap":-8.69,"v4":1.36,"v2":1.86,"vw":0.77,"bm":24.98,"sm":18.55,"wg_hi":true,"sav":8262,"h4":385.9,"h2":185.2,"sf4":0.0,"sf2":0.0,"gb":18522.0},{"s":"Michigan","c":"MI","t4":16678,"t2":4652,"t4h":[13975,14339,14864,15461,15998,16678],"t2h":[4069,4117,4287,4420,4530,4652],"wm":64920,"wmed":49270,"wmh":[53390,55160,58000,60600,63120,64920],"wmedh":[40920,45190,45500,46940,48300,49270],"hr":31.21,"tg":19.34,"wg":21.6,"gap":-2.25,"v4":0.57,"v2":0.95,"vw":0.82,"bm":33.85,"sm":25.69,"wg_hi":false,"sav":12026,"h4":534.4,"h2":149.1,"sf4":2633.5,"sf2":0.0,"gb":14044.5},{"s":"Minnesota","c":"MN","t4":14690,"t2":6411,"t4h":[12027,12450,13020,13442,13886,14690],"t2h":[5632,5900,6140,6155,6181,6411],"wm":71160,"wmed":56920,"wmh":[58720,60480,63640,66700,68880,71160],"wmedh":[46610,47590,48760,50880,53810,56920],"hr":34.21,"tg":22.14,"wg":21.19,"gap":0.96,"v4":0.98,"v2":1.92,"vw":0.91,"bm":25.81,"sm":20.64,"wg_hi":true,"sav":8279,"h4":429.4,"h2":187.4,"sf4":0.0,"sf2":0.0,"gb":15394.5},{"s":"Mississippi","c":"MS","t4":10115,"t2":4121,"t4h":[8665,8872,9109,9392,9722,10115],"t2h":[3455,3581,3732,3839,3998,4121],"wm":50810,"wmed":40120,"wmh":[41600,42700,45180,47570,49740,50810],"wmedh":[32710,35070,36100,37500,39070,40120],"hr":24.43,"tg":16.73,"wg":22.14,"gap":-5.41,"v4":0.59,"v2":0.55,"vw":1.45,"bm":25.21,"sm":19.91,"wg_hi":false,"sav":5994,"h4":414.0,"h2":168.7,"sf4":0.0,"sf2":0.0,"gb":10993.5},{"s":"Missouri","c":"MO","t4":13146,"t2":4822,"t4h":[9332,9803,10294,11769,12477,13146],"t2h":[3949,4133,4317,4492,4718,4822],"wm":62160,"wmed":47800,"wmh":[50140,51390,54520,57580,59630,62160],"wmedh":[38890,38130,42310,45080,46390,47800],"hr":29.89,"tg":40.87,"wg":23.97,"gap":16.9,"v4":3.61,"v2":0.99,"vw":1.32,"bm":27.5,"sm":21.15,"wg_hi":false,"sav":8324,"h4":439.8,"h2":161.3,"sf4":0.0,"sf2":0.0,"gb":13450.5},{"s":"Montana","c":"MT","t4":8790,"t2":4548,"t4h":[7204,7265,7467,7869,8253,8790],"t2h":[3836,3937,3912,4145,4302,4548],"wm":60880,"wmed":48740,"wmh":[47270,49340,52220,55920,58160,60880],"wmedh":[37860,38050,42210,45690,47360,48740],"hr":29.27,"tg":22.02,"wg":28.79,"gap":-6.78,"v4":2.02,"v2":2.4,"vw":1.13,"bm":18.03,"sm":14.44,"wg_hi":false,"sav":4242,"h4":300.3,"h2":155.4,"sf4":0.0,"sf2":0.0,"gb":13171.5},{"s":"Nebraska","c":"NE","t4":10158,"t2":3729,"t4h":[9078,9093,9018,9352,9514,10158],"t2h":[3383,3408,3500,3563,3600,3729],"wm":62400,"wmed":48980,"wmh":[50260,52110,55070,58080,60230,62400],"wmedh":[39850,38780,44100,46440,47990,48980],"hr":30.0,"tg":11.9,"wg":24.15,"gap":-12.26,"v4":2.71,"v2":1.05,"vw":0.94,"bm":20.74,"sm":16.28,"wg_hi":false,"sav":6429,"h4":338.6,"h2":124.3,"sf4":0.0,"sf2":0.0,"gb":13500.0},{"s":"Nevada","c":"NV","t4":9853,"t2":4507,"t4h":[8269,8383,8600,8811,9336,9853],"t2h":[3737,3798,3917,4060,4291,4507],"wm":62050,"wmed":47660,"wmh":[50360,51080,55490,58900,60310,62050],"wmedh":[38580,37900,40810,44810,46440,47660],"hr":29.83,"tg":19.16,"wg":23.21,"gap":-4.06,"v4":1.82,"v2":1.43,"vw":2.69,"bm":20.67,"sm":15.88,"wg_hi":false,"sav":5346,"h4":330.3,"h2":151.1,"sf4":0.0,"sf2":0.0,"gb":13423.5},{"s":"New Hampshire","c":"NH","t4":17955,"t2":7543,"t4h":[16976,16991,17094,17284,17478,17955],"t2h":[7095,7095,7096,7093,7096,7543],"wm":71360,"wmed":55880,"wmh":[56730,59270,62550,66110,68800,71360],"wmedh":[44130,46960,47920,49980,52610,55880],"hr":34.31,"tg":5.77,"wg":25.79,"gap":-20.02,"v4":0.89,"v2":2.52,"vw":0.79,"bm":32.13,"sm":25.16,"wg_hi":true,"sav":10412,"h4":523.3,"h2":219.8,"sf4":2515.5,"sf2":0.0,"gb":15439.5},{"s":"New Jersey","c":"NJ","t4":17965,"t2":6431,"t4h":[14414,14963,15479,16252,17058,17965],"t2h":[5397,5482,5672,5867,6051,6431],"wm":78040,"wmed":58570,"wmh":[63690,67120,70890,73980,76320,78040],"wmedh":[48130,48200,51080,54860,57230,58570],"hr":37.52,"tg":24.64,"wg":22.53,"gap":2.1,"v4":0.74,"v2":1.52,"vw":1.29,"bm":30.67,"sm":23.02,"wg_hi":true,"sav":11534,"h4":478.8,"h2":171.4,"sf4":1081.0,"sf2":0.0,"gb":16884.0},{"s":"New Mexico","c":"NM","t4":9262,"t2":2263,"t4h":[8106,7975,8955,9109,9183,9262],"t2h":[1937,1959,2100,2129,2208,2263],"wm":62330,"wmed":47210,"wmh":[49650,51860,54400,57520,60290,62330],"wmedh":[37380,37810,39900,43620,45870,47210],"hr":29.96,"tg":14.26,"wg":25.54,"gap":-11.28,"v4":4.87,"v2":2.21,"vw":0.76,"bm":19.62,"sm":14.86,"wg_hi":false,"sav":6999,"h4":309.1,"h2":75.5,"sf4":0.0,"sf2":0.0,"gb":13482.0},{"s":"New York","c":"NY","t4":8748,"t2":6246,"t4h":[8477,8556,8582,8654,8722,8748],"t2h":[5677,5746,5745,5936,6100,6246],"wm":82460,"wmed":59670,"wmh":[67850,70460,74870,78620,80630,82460],"wmedh":[49580,48800,52470,56840,58560,59670],"hr":39.65,"tg":3.2,"wg":21.53,"gap":-18.34,"v4":0.27,"v2":1.2,"vw":1.5,"bm":14.66,"sm":10.61,"wg_hi":true,"sav":2502,"h4":220.6,"h2":157.5,"sf4":0.0,"sf2":0.0,"gb":17842.5},{"s":"North Carolina","c":"NC","t4":7522,"t2":2574,"t4h":[7264,7378,7392,7449,7480,7522],"t2h":[2457,2484,2497,2527,2530,2574],"wm":64290,"wmed":47970,"wmh":[51010,53100,56220,59730,62440,64290],"wmedh":[38740,38370,41810,45440,46950,47970],"hr":30.91,"tg":3.55,"wg":26.03,"gap":-22.48,"v4":0.47,"v2":0.56,"vw":1.2,"bm":15.68,"sm":11.7,"wg_hi":false,"sav":4948,"h4":243.4,"h2":83.3,"sf4":0.0,"sf2":0.0,"gb":13909.5},{"s":"North Dakota","c":"ND","t4":11089,"t2":6480,"t4h":[9650,10089,10375,10428,10490,11089],"t2h":[5295,5471,5613,5630,5744,6480],"wm":64050,"wmed":52480,"wmh":[52450,53380,55800,59050,61810,64050],"wmedh":[44220,46960,47410,48830,50320,52480],"hr":30.79,"tg":14.91,"wg":22.12,"gap":-7.2,"v4":2.08,"v2":4.41,"vw":1.35,"bm":21.13,"sm":17.31,"wg_hi":false,"sav":4609,"h4":360.1,"h2":210.5,"sf4":0.0,"sf2":0.0,"gb":13855.5},{"s":"Ohio","c":"OH","t4":13829,"t2":5934,"t4h":[11699,12052,12609,13065,13456,13829],"t2h":[4975,5081,5245,5618,5762,5934],"wm":64390,"wmed":49380,"wmh":[51510,53170,56530,59890,62280,64390],"wmedh":[40300,39680,44750,46690,48060,49380],"hr":30.96,"tg":18.21,"wg":25.0,"gap":-6.8,"v4":0.67,"v2":1.79,"vw":1.3,"bm":28.01,"sm":21.48,"wg_hi":false,"sav":7895,"h4":446.7,"h2":191.7,"sf4":0.0,"sf2":0.0,"gb":13932.0},{"s":"Oklahoma","c":"OK","t4":10283,"t2":4849,"t4h":[9012,9233,9444,9631,10047,10283],"t2h":[4558,4583,4672,4687,4773,4849],"wm":56950,"wmed":45600,"wmh":[47340,48360,50940,53450,54960,56950],"wmedh":[37110,37500,39100,41480,43950,45600],"hr":27.38,"tg":14.1,"wg":20.3,"gap":-6.2,"v4":0.84,"v2":0.68,"vw":1.21,"bm":22.55,"sm":18.06,"wg_hi":false,"sav":5434,"h4":375.6,"h2":177.1,"sf4":0.0,"sf2":0.0,"gb":12321.0},{"s":"Oregon","c":"OR","t4":14885,"t2":6894,"t4h":[11907,12251,12962,13560,14188,14885],"t2h":[5839,6034,6182,6431,6666,6894],"wm":72460,"wmed":57000,"wmh":[56880,59070,62680,66710,70290,72460],"wmedh":[43760,46910,47770,50010,53390,57000],"hr":34.84,"tg":25.01,"wg":27.39,"gap":-2.38,"v4":0.95,"v2":0.52,"vw":1.3,"bm":26.11,"sm":20.54,"wg_hi":true,"sav":7991,"h4":427.2,"h2":197.9,"sf4":0.0,"sf2":0.0,"gb":15678.0},{"s":"Pennsylvania","c":"PA","t4":16991,"t2":6299,"t4h":[15029,15312,15841,16072,16312,16991],"t2h":[5578,5632,5816,6027,6131,6299],"wm":65730,"wmed":49690,"wmh":[53950,55490,58470,61920,63690,65730],"wmedh":[41760,44900,45790,47430,48550,49690],"hr":31.6,"tg":13.05,"wg":21.84,"gap":-8.78,"v4":1.11,"v2":0.99,"vw":1.32,"bm":34.19,"sm":25.85,"wg_hi":false,"sav":10692,"h4":537.7,"h2":199.3,"sf4":2771.0,"sf2":0.0,"gb":14220.0},{"s":"Rhode Island","c":"RI","t4":16014,"t2":5868,"t4h":[13741,14100,14696,15201,15619,16014],"t2h":[4845,4980,5090,5326,5550,5868],"wm":71900,"wmed":56780,"wmh":[60240,62120,64530,66610,69270,71900],"wmedh":[47360,47780,49360,50970,54040,56780],"hr":34.57,"tg":16.54,"wg":19.36,"gap":-2.81,"v4":0.64,"v2":1.27,"vw":0.36,"bm":28.2,"sm":22.27,"wg_hi":true,"sav":10146,"h4":463.2,"h2":169.7,"sf4":457.5,"sf2":0.0,"gb":15556.5},{"s":"South Carolina","c":"SC","t4":13249,"t2":6281,"t4h":[13104,13119,13130,13137,13189,13249],"t2h":[5891,5910,5948,6010,6100,6281],"wm":59280,"wmed":46490,"wmh":[46230,47490,50650,54250,56990,59280],"wmedh":[36100,37250,38870,42220,44760,46490],"hr":28.5,"tg":1.11,"wg":28.23,"gap":-27.12,"v4":0.17,"v2":0.92,"vw":1.63,"bm":28.5,"sm":22.35,"wg_hi":false,"sav":6968,"h4":464.9,"h2":220.4,"sf4":424.0,"sf2":0.0,"gb":12825.0},{"s":"South Dakota","c":"SD","t4":9438,"t2":7658,"t4h":[9129,9295,9124,9192,9155,9438],"t2h":[7062,7237,7291,7256,7238,7658],"wm":57610,"wmed":47080,"wmh":[44960,46810,49890,53230,55480,57610],"wmedh":[36820,37710,39870,43680,45620,47080],"hr":27.7,"tg":3.38,"wg":28.14,"gap":-24.75,"v4":1.71,"v2":2.32,"vw":1.27,"bm":20.05,"sm":16.38,"wg_hi":false,"sav":1780,"h4":340.7,"h2":276.5,"sf4":0.0,"sf2":0.0,"gb":12465.0},{"s":"Tennessee","c":"TN","t4":11806,"t2":5164,"t4h":[10450,10570,10627,10920,11364,11806],"t2h":[4569,4637,4639,4767,5000,5164],"wm":60800,"wmed":47380,"wmh":[47530,49330,52820,56030,58700,60800],"wmedh":[37440,37700,39930,43820,46120,47380],"hr":29.23,"tg":12.98,"wg":27.92,"gap":-14.94,"v4":1.42,"v2":1.64,"vw":1.34,"bm":24.92,"sm":19.42,"wg_hi":false,"sav":6642,"h4":403.9,"h2":176.7,"sf4":0.0,"sf2":0.0,"gb":13153.5},{"s":"Texas","c":"TX","t4":11211,"t2":3302,"t4h":[10827,11095,11136,11198,11253,11211],"t2h":[2863,2889,3041,3170,3238,3302],"wm":65750,"wmed":48620,"wmh":[52400,54230,57300,61240,63660,65750],"wmedh":[39640,39030,43460,45970,47500,48620],"hr":31.61,"tg":3.55,"wg":25.48,"gap":-21.93,"v4":0.95,"v2":1.6,"vw":1.39,"bm":23.06,"sm":17.05,"wg_hi":false,"sav":7909,"h4":354.7,"h2":104.5,"sf4":0.0,"sf2":0.0,"gb":14224.5},{"s":"Utah","c":"UT","t4":8183,"t2":4509,"t4h":[7221,7387,7720,7747,8007,8183],"t2h":[3942,4058,4229,4228,4396,4509],"wm":66290,"wmed":50110,"wmh":[51430,53400,57360,61070,63960,66290],"wmedh":[39480,38860,44470,47020,48600,50110],"hr":31.87,"tg":13.32,"wg":28.89,"gap":-15.57,"v4":1.38,"v2":1.51,"vw":1.49,"bm":16.33,"sm":12.34,"wg_hi":false,"sav":3674,"h4":256.8,"h2":141.5,"sf4":0.0,"sf2":0.0,"gb":14341.5},{"s":"Vermont","c":"VT","t4":18100,"t2":8900,"t4h":[17722,17747,17772,17236,17648,18100],"t2h":[8600,8600,8660,8660,8660,8900],"wm":69050,"wmed":56390,"wmh":[53420,55450,59190,62780,66330,69050],"wmedh":[43270,46910,47320,49630,52410,56390],"hr":33.2,"tg":2.13,"wg":29.26,"gap":-27.13,"v4":2.02,"v2":1.07,"vw":1.14,"bm":32.1,"sm":26.21,"wg_hi":true,"sav":9200,"h4":545.2,"h2":268.1,"sf4":3160.0,"sf2":0.0,"gb":14940.0},{"s":"Virginia","c":"VA","t4":16080,"t2":5697,"t4h":[13868,14121,14620,15217,15654,16080],"t2h":[5216,5229,5254,5365,5529,5697],"wm":74040,"wmed":55690,"wmh":[60160,62330,65590,70050,72060,74040],"wmedh":[45210,47200,48290,49920,53020,55690],"hr":35.6,"tg":15.95,"wg":23.07,"gap":-7.12,"v4":0.77,"v2":1.21,"vw":1.55,"bm":28.87,"sm":21.72,"wg_hi":true,"sav":10383,"h4":451.7,"h2":160.0,"sf4":60.0,"sf2":0.0,"gb":16020.0},{"s":"Washington","c":"WA","t4":12275,"t2":5441,"t4h":[10663,10902,11187,11515,11868,12275],"t2h":[4717,4791,4932,5131,5273,5441],"wm":83330,"wmed":62990,"wmh":[66870,68740,72350,78130,81550,83330],"wmedh":[51600,50450,56320,59920,61590,62990],"hr":40.06,"tg":15.12,"wg":24.61,"gap":-9.5,"v4":0.4,"v2":0.8,"vw":2.05,"bm":19.49,"sm":14.73,"wg_hi":true,"sav":6834,"h4":306.4,"h2":135.8,"sf4":0.0,"sf2":0.0,"gb":18027.0},{"s":"West Virginia","c":"WV","t4":9988,"t2":5399,"t4h":[8555,8733,8954,9225,9582,9988],"t2h":[4377,4413,4525,4988,5144,5399],"wm":56470,"wmed":45300,"wmh":[45380,46490,49170,52200,54940,56470],"wmedh":[35500,36860,37770,39770,43320,45300],"hr":27.15,"tg":16.75,"wg":24.44,"gap":-7.69,"v4":0.81,"v2":3.23,"vw":1.55,"bm":22.05,"sm":17.69,"wg_hi":false,"sav":4589,"h4":367.9,"h2":198.9,"sf4":0.0,"sf2":0.0,"gb":12217.5},{"s":"Wisconsin","c":"WI","t4":10625,"t2":5117,"t4h":[9096,9162,9284,9693,10133,10625],"t2h":[4562,4661,4731,4858,4993,5117],"wm":64270,"wmed":50270,"wmh":[51250,53120,56120,59500,61690,64270],"wmedh":[41150,45000,45650,47590,48930,50270],"hr":30.9,"tg":16.81,"wg":25.4,"gap":-8.6,"v4":1.77,"v2":0.46,"vw":1.0,"bm":21.14,"sm":16.53,"wg_hi":false,"sav":5508,"h4":343.9,"h2":165.6,"sf4":0.0,"sf2":0.0,"gb":13905.0},{"s":"Wyoming","c":"WY","t4":7435,"t2":4694,"t4h":[5792,6097,6441,6698,6957,7435],"t2h":[4317,4557,4614,4619,4639,4694],"wm":61560,"wmed":50270,"wmh":[51180,52110,54440,57930,60200,61560],"wmedh":[43030,45890,45450,47250,49160,50270],"hr":29.6,"tg":28.37,"wg":20.28,"gap":8.09,"v4":1.11,"v2":1.97,"vw":1.65,"bm":14.79,"sm":12.08,"wg_hi":false,"sav":2741,"h4":251.2,"h2":158.6,"sf4":0.0,"sf2":0.0,"gb":13320.0}];</script>
 <script>
@@ -2039,7 +2614,7 @@ footer b { color: var(--ink); }
         }
       });
     }, { rootMargin: "-30% 0px -60% 0px" });
-    ["overview", "atlas", "findings", "explorer", "spotlight", "calculator", "method", "files"].forEach(id => {
+    ["overview", "story", "atlas", "findings", "explorer", "spotlight", "calculator", "method", "files"].forEach(id => {
       const el = document.getElementById(id);
       if (el) spy.observe(el);
     });
@@ -2265,30 +2840,41 @@ footer b { color: var(--ink); }
       : heroMode === "race" ? ["MO", "WY", "CT", "NJ", "MN", "GA"]
       : ["CT", "MI", "CA", "VT", "SD"];
 
+    const activeName = window.__A03__.activeState || "Massachusetts";
     nodes.forEach(n => {
       const isHov = n === hoverNode;
+      const isAct = n.d.s === activeName;
       const fill = palette[n.col] || palette.navy;
       ctx.save();
+      if (isAct) {
+        const pulse = 9 + Math.sin(performance.now() * 0.005) * 4;
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, pulse, 0, Math.PI * 2);
+        ctx.strokeStyle = palette.ochre;
+        ctx.lineWidth = 2;
+        ctx.globalAlpha = 0.72;
+        ctx.stroke();
+      }
       ctx.beginPath();
-      ctx.arc(n.x, n.y, isHov ? n.r + 3.5 : n.r, 0, Math.PI * 2);
+      ctx.arc(n.x, n.y, isHov ? n.r + 3.5 : isAct ? n.r + 2 : n.r, 0, Math.PI * 2);
       ctx.fillStyle = fill;
-      ctx.globalAlpha = isHov ? 1 : 0.86;
+      ctx.globalAlpha = isHov || isAct ? 1 : 0.84;
       ctx.fill();
-      if (isHov) {
-        ctx.lineWidth = 2.5;
-        ctx.strokeStyle = cInk;
+      if (isHov || isAct) {
+        ctx.lineWidth = 2.4;
+        ctx.strokeStyle = isAct ? palette.ochre : cInk;
         ctx.stroke();
       }
       ctx.restore();
 
-      if (isHov || KEY_LABELS.includes(n.d.c)) {
-        const off = isHov ? [n.r + 6, 4] : (LABEL_OFF[n.d.c] || [n.r + 4, 3.5]);
+      if (isHov || isAct || KEY_LABELS.includes(n.d.c)) {
+        const off = isHov ? [n.r + 6, 4] : (LABEL_OFF[n.d.c] || [n.r + 6, 3.5]);
         ctx.save();
-        ctx.font = (isHov ? '700 11px ' : '600 9.5px ') + '"JetBrains Mono", monospace';
+        ctx.font = (isHov || isAct ? '700 11px ' : '600 9.5px ') + '"JetBrains Mono", monospace';
         ctx.lineWidth = 3;
         ctx.strokeStyle = cPaper;
         ctx.strokeText(n.d.c, n.x + off[0], n.y + off[1]);
-        ctx.fillStyle = isHov ? cInk : cMuted;
+        ctx.fillStyle = isHov ? cInk : isAct ? palette.ochre : cMuted;
         ctx.fillText(n.d.c, n.x + off[0], n.y + off[1]);
         ctx.restore();
       }
@@ -2561,13 +3147,15 @@ footer b { color: var(--ink); }
 
   const rTuition = document.getElementById("rTuition");
   const rPay = document.getElementById("rPay");
+  const rAid = document.getElementById("rAid");
   const rHrs = document.getElementById("rHrs");
   const rWks = document.getElementById("rWks");
+  const rTax = document.getElementById("rTax");
   const nWage = document.getElementById("nWage");
   const nGoal = document.getElementById("nGoal");
   const sortedBurden = [...DATA].sort((a, b) => a.bm - b.bm);
 
-  function loadSimState(stateName, tier) {
+  function loadSimState(stateName, tier, fromGlobal) {
     const d = BY_NAME[stateName];
     if (!d) return;
     simSelect.value = d.s;
@@ -2580,15 +3168,20 @@ footer b { color: var(--ink); }
     nWage.value = d.hr.toFixed(2);
     nGoal.value = tVal;
     updateSimulator();
+    if (window.__A03__.renderPathway) window.__A03__.renderPathway(d.s);
+    if (!fromGlobal && window.__A03__.setActiveState) window.__A03__.setActiveState(d.s, { source: "sim" });
   }
   window.__A03__.loadSimState = loadSimState;
 
   function updateSimulator() {
     const t = +rTuition.value;
     const p = +rPay.value;
+    const aid = rAid ? +rAid.value : 0;
+    const netT = Math.max(0, t - aid);
     document.getElementById("oTuition").textContent = fmt$(t);
     document.getElementById("oPay").textContent = fmt$(p);
-    const burden = (t / p) * 100;
+    if (document.getElementById("oAid")) document.getElementById("oAid").textContent = aid > 0 ? "−" + fmt$(aid) : "$0";
+    const burden = (netT / p) * 100;
     const burden2 = Math.round(burden * 100) / 100;
     document.getElementById("burdenNum").textContent = burden.toFixed(2) + "%";
 
@@ -2600,7 +3193,7 @@ footer b { color: var(--ink); }
     rankEl.style.color = burden >= 28 ? "var(--vermilion)" : burden <= 16 ? "var(--viridian)" : "var(--ink)";
 
     // Draw live 51-state rank dot strip
-    const minB = 5, maxB = 38;
+    const minB = 0, maxB = 38;
     const xOf = v => clamp(((v - minB) / (maxB - minB)) * 100, 1, 99);
     const ux = xOf(burden);
     document.getElementById("burdenStrip").innerHTML = `
@@ -2615,44 +3208,57 @@ footer b { color: var(--ink); }
     `;
     const nearest = [...DATA].sort((a, b) => Math.abs(a.bm - burden) - Math.abs(b.bm - burden))[0];
     document.getElementById("burdenText").innerHTML =
-      `Closest real 2025–26 match: <b>${nearest.s}</b> (${nearest.bm.toFixed(2)}%). ` +
+      (aid > 0 ? `Net tuition after ${fmt$(aid)} grant aid: <b>${fmt$(netT)}</b>. ` : "") +
+      `Closest 2025–26 sticker match: <b>${nearest.s}</b> (${nearest.bm.toFixed(2)}%). ` +
       (burden > 34.19 ? "Exceeds Pennsylvania — heavier than every place in the study." :
         burden < 9.43 ? "Lighter than Washington, DC — the lowest burden in the study." :
           `Sits ${(34.19 - burden).toFixed(1)} pp below Pennsylvania and ${(burden - 9.43).toFixed(1)} pp above DC.`);
 
-    // Q8 Work Planner
+    // Q8 Work Planner (supports optional tax withholding)
     const h = +rHrs.value, w = +rWks.value;
+    const tax = rTax ? +rTax.value : 0;
     const wage = Math.max(1, parseFloat(nWage.value) || 0);
-    const goal = Math.max(1, parseFloat(nGoal.value) || 0);
+    const goal = Math.max(1, (parseFloat(nGoal.value) || 0) - aid);
     document.getElementById("oHrs").textContent = h + " hrs";
     document.getElementById("oWks").textContent = w + " wks";
-    const earned = h * w * wage;
+    if (document.getElementById("oTax")) document.getElementById("oTax").textContent = tax === 0 ? "0% (Gross)" : tax + "% Tax";
+    const effWage = wage * (1 - tax / 100);
+    const earned = h * w * effWage;
     const pct = (earned / goal) * 100;
     const diff = earned - goal;
     document.getElementById("earnNum").textContent = fmt$(earned);
     const badge = document.getElementById("earnBadge");
-    badge.textContent = `${Math.round(pct)}% of Tuition`;
+    badge.textContent = `${Math.round(pct)}% of ${aid > 0 ? "Net" : "Tuition"}`;
     badge.style.color = diff >= 0 ? "var(--viridian)" : "var(--vermilion)";
     const bar = document.getElementById("earnBar");
     bar.style.width = clamp(pct, 0, 100).toFixed(1) + "%";
     bar.style.background = diff >= 0 ? "var(--viridian)" : "var(--vermilion)";
-    const hrsNeeded = goal / wage;
+    const hrsNeeded = goal / Math.max(0.01, effWage);
     const hrsPerWkNeeded = hrsNeeded / w;
     document.getElementById("earnText").innerHTML = diff >= 0
-      ? `<b>Covered with ${fmt$(diff)} to spare</b> across ${h * w} gross hours (${hrsNeeded.toFixed(0)} hrs required at $${wage.toFixed(2)}/hr).`
-      : `<b>Short by ${fmt$(Math.abs(diff))}</b>. You would need <b>${hrsPerWkNeeded.toFixed(1)} hrs/wk</b> over ${w} weeks (or ${Math.ceil(hrsNeeded - h * w)} extra hours) before tax.`;
+      ? `<b>Covered with ${fmt$(diff)} to spare</b> across ${h * w} ${tax > 0 ? "after-tax" : "gross"} hours (${hrsNeeded.toFixed(0)} hrs required at $${effWage.toFixed(2)}/hr).`
+      : `<b>Short by ${fmt$(Math.abs(diff))}</b>. You would need <b>${hrsPerWkNeeded.toFixed(1)} hrs/wk</b> over ${w} weeks (or ${Math.ceil(hrsNeeded - h * w)} extra hours)${tax > 0 ? " after " + tax + "% tax" : " before tax"}.`;
   }
 
-  [rTuition, rPay, rHrs, rWks, nWage, nGoal].forEach(el => el.addEventListener("input", updateSimulator));
+  [rTuition, rPay, rAid, rHrs, rWks, rTax, nWage, nGoal].filter(Boolean).forEach(el => el.addEventListener("input", updateSimulator));
+  const resetBtn = document.getElementById("resetSimBaseline");
+  if (resetBtn) {
+    resetBtn.addEventListener("click", () => {
+      if (rAid) rAid.value = 0;
+      if (rTax) rTax.value = 0;
+      rHrs.value = 15; rWks.value = 30;
+      loadSimState(simSelect.value, simTier, true);
+    });
+  }
   document.querySelectorAll(".preset-bar .pill-btn").forEach(b => b.addEventListener("click", () => loadSimState(b.dataset.preset, simTier)));
   simSelect.addEventListener("change", () => loadSimState(simSelect.value, simTier));
   document.getElementById("simTierSeg").addEventListener("click", e => {
     const b = e.target.closest(".seg-btn");
     if (b) loadSimState(simSelect.value, b.dataset.tier);
   });
-  loadSimState("Massachusetts", "4yr");
+  loadSimState("Massachusetts", "4yr", true);
 
-  /* ================= Interactive ERD Inspector ================= */
+  /* ================= Legacy ERD guard (upgraded in app-story-erd.js) ================= */
   const ERD_STAGES = {
     raw: {
       title: "Raw Input Layer — 10 BigQuery Tables",
@@ -2719,11 +3325,13 @@ footer b { color: var(--ink); }
       </div>
     `;
   }
-  document.getElementById("erdFlow").addEventListener("click", e => {
-    const n = e.target.closest(".erd-node");
-    if (n) renderERD(n.dataset.stage);
-  });
-  renderERD("raw");
+  if (document.getElementById("erdFlow")) {
+    document.getElementById("erdFlow").addEventListener("click", e => {
+      const n = e.target.closest(".erd-node");
+      if (n) renderERD(n.dataset.stage);
+    });
+    renderERD("raw");
+  }
 
   /* ================= ⌘K State Search Command Palette ================= */
   const cmdBackdrop = document.getElementById("cmdBackdrop");
@@ -3020,7 +3628,10 @@ footer b { color: var(--ink); }
     const tile = e.target.closest(".st-tile");
     if (!tile) return;
     if (e.shiftKey) stateB = tile.dataset.state;
-    else stateA = tile.dataset.state;
+    else {
+      stateA = tile.dataset.state;
+      if (A.setActiveState) A.setActiveState(stateA, { source: "atlas" });
+    }
     renderAtlasMap();
     renderDossier();
   });
@@ -3034,11 +3645,12 @@ footer b { color: var(--ink); }
     renderAtlasMap();
   });
 
-  A.focusStateInAtlas = function (name, scroll) {
+  A.focusStateInAtlas = function (name, scroll, fromGlobal) {
     if (!BY_NAME[name]) return;
     stateA = name;
     renderAtlasMap();
     renderDossier();
+    if (!fromGlobal && A.setActiveState) A.setActiveState(name, { source: "atlas" });
     if (scroll) document.getElementById("atlas").scrollIntoView({ behavior: "smooth" });
   };
 
@@ -3350,12 +3962,14 @@ footer b { color: var(--ink); }
             <text x="${xOf(34.5).toFixed(1)}" y="${(yOf(35.8)).toFixed(1)}" class="svg-axis" text-anchor="end" fill="var(--vermilion)">Tuition growth = Wage growth</text>
             ${DATA.map(d => {
               const hot = d.gap > 0;
+              const isAct = d.s === A.activeState;
               const cx = xOf(d.wg).toFixed(1), cy = yOf(d.tg).toFixed(1);
               const off = q2Off[d.c] || [9, 4];
               return `
-                <circle class="svg-dot" data-st="${d.s}" cx="${cx}" cy="${cy}" r="${hot ? 7 : 5}"
-                  fill="${hot ? "var(--vermilion)" : "var(--viridian)"}" fill-opacity="${hot ? 0.95 : 0.72}" stroke="var(--surface)" stroke-width="1.4" />
-                ${q2Off[d.c] ? `<text x="${(+cx + off[0]).toFixed(1)}" y="${(+cy + off[1]).toFixed(1)}" class="svg-axis" style="font-weight:700;fill:${hot ? "var(--vermilion)" : "var(--ink)"}">${d.c}</text>` : ""}
+                ${isAct ? `<circle class="active-ping" cx="${cx}" cy="${cy}" r="9" />` : ""}
+                <circle class="svg-dot" data-st="${d.s}" cx="${cx}" cy="${cy}" r="${hot || isAct ? 7 : 5}"
+                  fill="${hot ? "var(--vermilion)" : "var(--viridian)"}" fill-opacity="${hot || isAct ? 0.98 : 0.72}" stroke="${isAct ? "var(--ochre)" : "var(--surface)"}" stroke-width="${isAct ? 2.4 : 1.4}" />
+                ${q2Off[d.c] || isAct ? `<text x="${(+cx + off[0]).toFixed(1)}" y="${(+cy + off[1]).toFixed(1)}" class="svg-axis" style="font-weight:700;fill:${isAct ? "var(--ochre)" : hot ? "var(--vermilion)" : "var(--ink)"}">${d.c}</text>` : ""}
               `;
             }).join("")}
             <text x="${W / 2}" y="${H - 4}" class="svg-axis" text-anchor="middle">Annual Mean Wage Growth 2020→2025 (%)</text>
@@ -3590,11 +4204,13 @@ footer b { color: var(--ink); }
         <text x="${(benchX + 6).toFixed(1)}" y="${pT + 14}" class="svg-axis" fill="var(--ochre)" style="font-weight:700">Benchmark $67,387</text>
         ${DATA.map(d => {
           const cx = xOf(d.wm).toFixed(1), cy = yOf(d.t4).toFixed(1);
+          const isAct = d.s === A.activeState;
           const col = d.wg_hi ? "var(--navy)" : "var(--viridian)";
-          const showLbl = ["DC", "MA", "NY", "CA", "VT", "PA", "FL", "MS", "NJ"].includes(d.c);
+          const showLbl = isAct || ["DC", "MA", "NY", "CA", "VT", "PA", "FL", "MS", "NJ"].includes(d.c);
           return `
-            <circle class="svg-dot" data-st="${d.s}" cx="${cx}" cy="${cy}" r="5.6" fill="${col}" fill-opacity="0.86" stroke="var(--surface)" stroke-width="1.3" />
-            ${showLbl ? `<text x="${(+cx + 8).toFixed(1)}" y="${(+cy + 4).toFixed(1)}" class="svg-axis" style="font-weight:700;fill:var(--ink)">${d.c}</text>` : ""}
+            ${isAct ? `<circle class="active-ping" cx="${cx}" cy="${cy}" r="9" />` : ""}
+            <circle class="svg-dot" data-st="${d.s}" cx="${cx}" cy="${cy}" r="${isAct ? 7.2 : 5.6}" fill="${col}" fill-opacity="${isAct ? 1 : 0.86}" stroke="${isAct ? "var(--ochre)" : "var(--surface)"}" stroke-width="${isAct ? 2.4 : 1.3}" />
+            ${showLbl ? `<text x="${(+cx + 8).toFixed(1)}" y="${(+cy + 4).toFixed(1)}" class="svg-axis" style="font-weight:700;fill:${isAct ? "var(--ochre)" : "var(--ink)"}">${d.c}</text>` : ""}
           `;
         }).join("")}
         <text x="${W / 2}" y="${H - 4}" class="svg-axis" text-anchor="middle">Local Annual Mean Wage, May 2025 ($)</text>
@@ -3735,7 +4351,560 @@ footer b { color: var(--ink); }
     });
   }
 
+  A.syncQState = function (name) {
+    if (!BY_NAME[name]) return;
+    qState.q1Overlay = name;
+    renderQStage();
+  };
+
   renderQStage();
+})();
+
+</script>
+<script>
+(function () {
+  "use strict";
+
+  const A = window.__A03__;
+  const { DATA, BY_NAME, BY_CODE, fmt$, fmtPct, fmtPP } = A;
+
+  /* =====================================================================
+     1. GLOBAL "YOUR STATE LENS" + 3-SECOND PERSONAL VERDICT + 4-ACT SPINE
+     ===================================================================== */
+  const globalSelect = document.getElementById("globalStateSelect");
+  const verdictBody = document.getElementById("verdictBody");
+  const verdictQuick = document.getElementById("verdictQuick");
+  const dockStateBtn = document.getElementById("dockStateBtn");
+
+  globalSelect.innerHTML = DATA.map(d => `<option value="${d.s}">${d.s} (${d.c})</option>`).join("");
+
+  // Read initial state from URL (?state=PA or ?state=Missouri) or default Massachusetts (BU)
+  function resolveInitialState() {
+    try {
+      const sp = new URLSearchParams(window.location.search).get("state");
+      if (sp) {
+        if (BY_NAME[sp]) return sp;
+        if (BY_CODE[sp.toUpperCase()]) return BY_CODE[sp.toUpperCase()].s;
+      }
+    } catch (_) {}
+    return "Massachusetts";
+  }
+
+  A.activeState = resolveInitialState();
+
+  function renderVerdict(name) {
+    const d = BY_NAME[name] || BY_NAME["Massachusetts"];
+    const bRank = DATA.filter(x => x.bm > d.bm).length + 1;
+    const payWon = d.gap <= 0;
+    const workOk = d.sf4 <= 0;
+    const sav2yr = d.sav != null ? d.sav * 2 : null;
+
+    // Plain-English dynamic story headline tailored to THIS state
+    let storyLine = "";
+    if (!payWon) {
+      storyLine = `In <em>${d.s}</em>, four-year tuition outgrew wages by <em>${fmtPP(d.gap)}</em> — one of only 5 exceptions nationwide.`;
+    } else if (d.bm >= 29) {
+      storyLine = `In <em>${d.s}</em>, wages grew faster than tuition, yet one year of 4-year tuition still eats <em>${d.bm.toFixed(2)}%</em> of median pay (#${bRank} heaviest).`;
+    } else if (d.bm <= 15) {
+      storyLine = `In <strong>${d.s}</strong>, strong pay or low sticker prices keep 4-year tuition to just <strong>${d.bm.toFixed(2)}%</strong> of median pay (#${bRank} of 51).`;
+    } else {
+      storyLine = `In <strong>${d.s}</strong>, wages outpaced tuition by <strong>${Math.abs(d.gap).toFixed(2)} pp</strong> — and starting at a 2-year college still saves <strong>${d.sav != null ? fmt$(d.sav) + "/yr" : "—"}</strong>.`;
+    }
+
+    verdictBody.innerHTML = `
+      <div class="verdict-headline-row">
+        <p class="verdict-headline">${storyLine}</p>
+        <button class="share-pill" id="copyStateLink" type="button" data-cursor="COPY LINK">
+          <span>↗ Share ${d.c} View</span>
+        </button>
+      </div>
+      <div class="verdict-cards">
+        <div class="vc-item" data-jump-q="1" data-cursor="SEE Q2">
+          <div class="vc-top"><span>Q2 · Growth Race</span><span class="vc-status ${payWon ? "good" : "bad"}">${payWon ? "PAY WON" : "EXCEPTION"}</span></div>
+          <div class="vc-val" style="color:${payWon ? "var(--viridian)" : "var(--vermilion)"}">${fmtPP(d.gap)}</div>
+          <div class="vc-sub">Tuition ${d.tg >= 0 ? "+" : ""}${d.tg.toFixed(1)}% vs Wages +${d.wg.toFixed(1)}% (2020–25)</div>
+        </div>
+        <div class="vc-item" data-jump-q="4" data-cursor="SEE Q5">
+          <div class="vc-top"><span>Q5 · Median Burden</span><span class="vc-status ${d.bm >= 28 ? "bad" : d.bm <= 16 ? "good" : "warn"}">RANK #${bRank}/51</span></div>
+          <div class="vc-val">${fmtPct(d.bm)}</div>
+          <div class="vc-sub">4-Yr ${fmt$(d.t4)} ÷ Median Pay ${fmt$(d.wmed)}</div>
+        </div>
+        <div class="vc-item" data-jump-q="6" data-cursor="SEE Q7">
+          <div class="vc-top"><span>Q7 · 2-Yr Lever</span><span class="vc-status ${d.sav >= 6828 ? "good" : "warn"}">${d.sav == null ? "NO 2-YR" : d.sav >= 6828 ? "ABOVE MEDIAN" : "MODEST"}</span></div>
+          <div class="vc-val" style="color:var(--viridian)">${d.sav != null ? fmt$(d.sav) + "/yr" : "n/a"}</div>
+          <div class="vc-sub">${sav2yr != null ? `2+2 Transfer saves <b>${fmt$(sav2yr)}</b> over 2 yrs` : "No separate public 2-yr figure in CP-5"}</div>
+        </div>
+        <div class="vc-item" data-jump-q="7" data-cursor="SEE Q8">
+          <div class="vc-top"><span>Q8 · 450-Hr Job</span><span class="vc-status ${workOk ? "good" : "bad"}">${workOk ? "COVERED" : "SHORTFALL"}</span></div>
+          <div class="vc-val" style="color:${workOk ? "var(--viridian)" : "var(--vermilion)"}">${workOk ? "Covered" : "−" + fmt$(d.sf4)}</div>
+          <div class="vc-sub">Needs <b>${d.h4.toFixed(0)} hrs</b> at $${d.hr.toFixed(2)}/hr (450h budget: ${fmt$(d.gb)})</div>
+        </div>
+      </div>
+    `;
+
+    verdictBody.querySelectorAll(".vc-item[data-jump-q]").forEach(card => {
+      card.addEventListener("click", () => {
+        if (A.selectQ) A.selectQ(parseInt(card.dataset.jumpQ, 10));
+        document.getElementById("explorer").scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    const copyBtn = document.getElementById("copyStateLink");
+    copyBtn.addEventListener("click", () => {
+      try {
+        const u = new URL(window.location.href);
+        u.searchParams.set("state", d.c);
+        if (navigator.clipboard) navigator.clipboard.writeText(u.toString());
+        copyBtn.innerHTML = `<span>✓ Copied ${d.c} Link</span>`;
+        setTimeout(() => { copyBtn.innerHTML = `<span>↗ Share ${d.c} View</span>`; }, 1800);
+      } catch (_) {}
+    });
+  }
+
+  /* =====================================================================
+     2. 4-YEAR DIRECT VS 2+2 TRANSFER PATHWAY COMPARATOR
+     ===================================================================== */
+  const pathwayCard = document.getElementById("pathwayCard");
+  function renderPathway(name) {
+    const d = BY_NAME[name] || BY_NAME["Massachusetts"];
+    const direct4 = d.t4 * 4;
+    const has2 = d.t2 != null && d.sav != null;
+    const transfer4 = has2 ? (d.t2 * 2 + d.t4 * 2) : null;
+    const save2yr = has2 ? (direct4 - transfer4) : 0;
+    const pct2 = has2 ? (d.t2 * 2 / direct4) * 100 : 0;
+    const pct4 = has2 ? (d.t4 * 2 / direct4) * 100 : 100;
+
+    pathwayCard.innerHTML = `
+      <div class="pathway-head">
+        <div>
+          <span class="sec-kicker" style="margin-bottom:4px">Playbook Comparison · ${d.s} (${d.c})</span>
+          <h3>4-Year Direct vs. 2+2 Transfer Path (Sticker Price)</h3>
+          <p style="margin:4px 0 0;font-size:13.5px;color:var(--muted)">Applies Q7’s within-state savings over a full 4-year bachelor’s pathway (2 years public 2-yr + 2 years public 4-yr, assuming full credit transfer).</p>
+        </div>
+        <span class="dos-badge">${d.c} · 2025–26 Prices</span>
+      </div>
+      ${has2 ? `
+        <div class="pathway-grid">
+          <div class="path-bars">
+            <div>
+              <div class="path-row-top">
+                <span>Path A · 4 Years Direct at Public 4-Year</span>
+                <span class="mono">${fmt$(direct4)} <small style="color:var(--muted)">(${fmt$(d.t4)} × 4)</small></span>
+              </div>
+              <div class="path-track">
+                <div class="path-seg" style="width:100%;background:var(--navy)">4 × 4-Yr Public = ${fmt$(direct4)}</div>
+              </div>
+            </div>
+            <div>
+              <div class="path-row-top">
+                <span>Path B · 2 Years Community College + 2 Years 4-Year Transfer</span>
+                <span class="mono" style="color:var(--viridian)">${fmt$(transfer4)} <small style="color:var(--muted)">(${fmt$(d.t2)}×2 + ${fmt$(d.t4)}×2)</small></span>
+              </div>
+              <div class="path-track">
+                <div class="path-seg" style="width:${pct2.toFixed(1)}%;background:var(--viridian)">2-Yr × 2</div>
+                <div class="path-seg" style="width:${pct4.toFixed(1)}%;background:var(--navy);opacity:.85">4-Yr × 2</div>
+              </div>
+            </div>
+          </div>
+          <div class="path-callout">
+            <div class="mono" style="font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--viridian);font-weight:700">2-Year Cumulative Saving</div>
+            <div class="path-save-big">${fmt$(save2yr)}</div>
+            <p style="margin:6px 0 0;font-size:12.5px;color:var(--muted);line-height:1.45">
+              Cuts 4-year sticker tuition by <b>${Math.round(save2yr / direct4 * 100)}%</b> in ${d.s} (${fmt$(d.sav)}/yr). <i>Always confirm articulation agreements &amp; grant aid before transferring.</i>
+            </p>
+          </div>
+        </div>
+      ` : `
+        <p style="margin:0;font-size:14px;color:var(--muted)">
+          <b>${d.s}</b> does not report a separate public two-year tuition series in College Board Table CP-5 (4-year direct × 4 = <b>${fmt$(direct4)}</b>). Pick any of the 49 states with both tiers to compare the 2+2 pathway.
+        </p>
+      `}
+    `;
+  }
+  A.renderPathway = renderPathway;
+
+  function setActiveState(name, opts = {}) {
+    if (!BY_NAME[name]) return;
+    A.activeState = name;
+    const d = BY_NAME[name];
+    globalSelect.value = name;
+    verdictQuick.querySelectorAll(".vq-chip").forEach(b => b.classList.toggle("active", b.dataset.pick === name));
+    dockStateBtn.textContent = d.c;
+    renderVerdict(name);
+    renderPathway(name);
+
+    // Sync URL without cluttering history
+    try {
+      const u = new URL(window.location.href);
+      u.searchParams.set("state", d.c);
+      window.history.replaceState(null, "", u.toString());
+    } catch (_) {}
+
+    if (opts.source !== "atlas" && A.focusStateInAtlas) A.focusStateInAtlas(name, false, true);
+    if (opts.source !== "sim" && A.loadSimState) A.loadSimState(name, null, true);
+    if (A.syncQState) A.syncQState(name);
+    if (A.refreshERDDrawer) A.refreshERDDrawer();
+  }
+  A.setActiveState = setActiveState;
+
+  globalSelect.addEventListener("change", () => setActiveState(globalSelect.value, { source: "verdict" }));
+  verdictQuick.addEventListener("click", e => {
+    const b = e.target.closest(".vq-chip");
+    if (b) setActiveState(b.dataset.pick, { source: "verdict" });
+  });
+
+  // 4-Act Story Spine Click Navigation
+  document.getElementById("storySpine").addEventListener("click", e => {
+    const card = e.target.closest(".act-card");
+    if (!card) return;
+    document.querySelectorAll("#storySpine .act-card").forEach(c => c.classList.toggle("active", c === card));
+    if (card.dataset.q && A.selectQ) A.selectQ(parseInt(card.dataset.q, 10));
+    const target = document.querySelector(card.dataset.target);
+    if (target) target.scrollIntoView({ behavior: "smooth" });
+  });
+
+  // Floating Presentation Companion Dock
+  dockStateBtn.addEventListener("click", () => document.getElementById("story").scrollIntoView({ behavior: "smooth" }));
+  document.getElementById("storyDock").addEventListener("click", e => {
+    const b = e.target.closest(".dock-btn");
+    if (b) {
+      const t = document.querySelector(b.dataset.jump);
+      if (t) t.scrollIntoView({ behavior: "smooth" });
+    }
+  });
+
+  /* =====================================================================
+     3. ARCHITECTURAL INTERACTIVE ERD BLUEPRINT STUDIO (SVG + LINEAGE)
+     ===================================================================== */
+  const ERD_NODES = [
+    {
+      id: "raw_four", layer: "raw", hdr: "erd-hdr-raw", x: 16, y: 42, w: 226, h: 120,
+      title: "raw_four_c / _2026", sub: "College Board · 4-Yr", rows: "51 × 26",
+      cols: [
+        { k: "PK", n: "state", t: "STRING" },
+        { k: "", n: "yr_2020_21…24_25", t: "FLOAT64" },
+        { k: "", n: "yr_2025_26 (51)", t: "FLOAT64" }
+      ],
+      sql: `-- Source: College Board Table CP-5 (Public 4-Year In-State)\nSELECT state, _2020_21, _2021_22, _2022_23, _2023_24, _2024_25\nFROM ba-777-g3.a03_tuition_wages.raw_four_c\n-- Joined with raw_four_2026 for 2025-26 published rates (n = 51)`,
+      note: "Wide-format College Board tables (one column per academic year) covering all 50 states + DC.",
+      sampleCols: ["state", "2020–21", "2022–23", "2024–25", "2025–26"],
+      sampleFn: d => [[d.s, fmt$(d.t4h[0]), fmt$(d.t4h[2]), fmt$(d.t4h[4]), fmt$(d.t4h[5])]]
+    },
+    {
+      id: "raw_two", layer: "raw", hdr: "erd-hdr-raw", x: 16, y: 182, w: 226, h: 120,
+      title: "raw_two_c / _2026", sub: "College Board · 2-Yr", rows: "51 × 26",
+      cols: [
+        { k: "PK", n: "state", t: "STRING" },
+        { k: "", n: "yr_2020_21…24_25", t: "FLOAT64" },
+        { k: "", n: "yr_2025_26 (49)", t: "FLOAT64" }
+      ],
+      sql: `-- Source: College Board Table CP-5 (Public 2-Year In-State)\n-- 49 states with valid 2-year rates (Alaska & DC are NULL)\nSELECT state, _2020_21, _2025_26\nFROM ba-777-g3.a03_tuition_wages.raw_two_c;`,
+      note: "Public two-year in-state tuition and required fees; 49 states have published prices (AK & DC excluded from 2-yr tests).",
+      sampleCols: ["state", "2020–21", "2022–23", "2024–25", "2025–26"],
+      sampleFn: d => [[d.s, fmt$(d.t2h[0]), fmt$(d.t2h[2]), fmt$(d.t2h[4]), fmt$(d.t2h[5])]]
+    },
+    {
+      id: "raw_oews", layer: "raw", hdr: "erd-hdr-raw", x: 16, y: 322, w: 226, h: 142,
+      title: "raw_oews_2020…25", sub: "BLS OEWS · 6 files", rows: "223,927",
+      cols: [
+        { k: "PK", n: "AREA_TITLE", t: "STRING" },
+        { k: "PK", n: "OCC_CODE", t: "STRING" },
+        { k: "", n: "A_MEAN / A_MEDIAN", t: "NUMERIC" },
+        { k: "", n: "H_MEAN", t: "NUMERIC" }
+      ],
+      sql: `-- Source: BLS OEWS May State Excel Files (state_M2020..M2025_dl.xlsx)\n-- 223,927 total occupation-by-state rows before filtering\nSELECT AREA_TITLE, PRIM_STATE, OCC_CODE, A_MEAN, A_MEDIAN, H_MEAN\nFROM ba-777-g3.a03_tuition_wages.raw_oews_2025\nWHERE OCC_CODE = '00-0000'; -- All Occupations`,
+      note: "Six annual BLS state occupation files totaling 223,927 rows; filtered to OCC_CODE = '00-0000' (All Occupations) and cast to numeric.",
+      sampleCols: ["AREA_TITLE", "OCC_CODE", "A_MEAN (25)", "A_MEDIAN (25)", "H_MEAN (25)"],
+      sampleFn: d => [[d.s, "00-0000", fmt$(d.wm), fmt$(d.wmed), "$" + d.hr.toFixed(2)]]
+    },
+    {
+      id: "tuition_clean", layer: "clean", hdr: "erd-hdr-clean", x: 312, y: 66, w: 228, h: 174,
+      title: "tuition_clean", sub: "Unpivoted · 6 yrs", rows: "306 rows",
+      cols: [
+        { k: "PK", n: "state", t: "STRING" },
+        { k: "PK", n: "academic_year", t: "STRING" },
+        { k: "FK", n: "start_year", t: "INT64" },
+        { k: "", n: "tuition_2yr_current", t: "FLOAT64" },
+        { k: "", n: "tuition_4yr_current", t: "FLOAT64" }
+      ],
+      sql: `-- Unpivoted to 1 row per (state, academic_year) across 2020–2025\n-- 51 places × 6 academic years = 306 rows\nCREATE OR REPLACE TABLE ba-777-g3.a03_tuition_wages.tuition_clean AS\nSELECT state, academic_year, start_year,\n       tuition_2yr_current, tuition_4yr_current\nFROM unpivoted_cp5 WHERE start_year BETWEEN 2020 AND 2025;`,
+      note: "Long-format tuition table: 1 row per place-year (51 × 6 = 306 rows). Primary join key: LOWER(TRIM(state)) + start_year.",
+      sampleCols: ["state", "academic_year", "start_year", "tuition_2yr", "tuition_4yr"],
+      sampleFn: d => [
+        [d.s, "2020–21", "2020", fmt$(d.t2h[0]), fmt$(d.t4h[0])],
+        [d.s, "2025–26", "2025", fmt$(d.t2), fmt$(d.t4)]
+      ]
+    },
+    {
+      id: "wage_clean", layer: "clean", hdr: "erd-hdr-clean", x: 312, y: 274, w: 228, h: 186,
+      title: "wage_2020…25_clean", sub: "Filtered · 6 tables", rows: "6 × 51",
+      cols: [
+        { k: "PK", n: "AREA_TITLE", t: "STRING" },
+        { k: "", n: "PRIM_STATE", t: "STRING" },
+        { k: "", n: "A_MEAN", t: "FLOAT64" },
+        { k: "", n: "A_MEDIAN", t: "FLOAT64" },
+        { k: "", n: "H_MEAN", t: "FLOAT64" }
+      ],
+      sql: `-- 6 validated annual state tables (51 rows each = 306 stacked)\nSELECT 2025 AS start_year, AREA_TITLE, PRIM_STATE,\n       CAST(A_MEAN AS FLOAT64) AS A_MEAN,\n       CAST(A_MEDIAN AS FLOAT64) AS A_MEDIAN,\n       CAST(H_MEAN AS FLOAT64) AS H_MEAN\nFROM raw_oews_2025 WHERE OCC_CODE = '00-0000' AND AREA_TYPE = 2;`,
+      note: "One clean table per May release (2020–2025), 51 state+DC rows each. Zero nulls across all 306 state-year wage records.",
+      sampleCols: ["AREA_TITLE", "year", "A_MEAN", "A_MEDIAN", "H_MEAN"],
+      sampleFn: d => [
+        [d.s, "2020", fmt$(d.wmh[0]), fmt$(d.wmedh[0]), "—"],
+        [d.s, "2025", fmt$(d.wm), fmt$(d.wmed), "$" + d.hr.toFixed(2)]
+      ]
+    },
+    {
+      id: "tuition_and_wages", layer: "join", hdr: "erd-hdr-join", x: 610, y: 146, w: 224, h: 204,
+      title: "tuition_and_wages", sub: "BigQuery View", rows: "306 rows",
+      cols: [
+        { k: "PK", n: "state", t: "STRING" },
+        { k: "PK", n: "start_year", t: "INT64" },
+        { k: "", n: "tuition_4yr / _2yr", t: "FLOAT64" },
+        { k: "", n: "A_MEAN / A_MEDIAN", t: "FLOAT64" },
+        { k: "", n: "H_MEAN", t: "FLOAT64" },
+        { k: "fx", n: "Q1–Q8 SQL Metrics", t: "DERIVED" }
+      ],
+      sql: `-- Master 1:1 Analytical Join (306 place-year rows)\nSELECT t.state, t.start_year, t.tuition_2yr_current, t.tuition_4yr_current,\n       w.A_MEAN, w.A_MEDIAN, w.H_MEAN,\n       ROUND(100 * SAFE_DIVIDE(t.tuition_4yr_current, w.A_MEDIAN), 2) AS burden_pct\nFROM tuition_clean t\nJOIN wages_stacked w\n  ON LOWER(TRIM(t.state)) = LOWER(TRIM(w.AREA_TITLE))\n AND t.start_year = w.start_year;`,
+      note: "Single source of truth joining tuition_clean 1:1 with stacked wage tables on normalized state + start_year. Powers all BigQuery Q1–Q8 queries.",
+      sampleCols: ["state", "yr", "4-Yr", "Median Pay", "Burden", "Q2 Gap"],
+      sampleFn: d => [[d.s, "2025", fmt$(d.t4), fmt$(d.wmed), fmtPct(d.bm), fmtPP(d.gap)]]
+    },
+    {
+      id: "college_panel", layer: "tab", hdr: "erd-hdr-tab", x: 902, y: 128, w: 206, h: 240,
+      title: "Extract.CollegePanel", sub: "Tableau .hyper", rows: "600 rows",
+      cols: [
+        { k: "PK", n: "state", t: "STRING" },
+        { k: "PK", n: "start_year", t: "INT64" },
+        { k: "PK", n: "sector", t: "2yr|4yr" },
+        { k: "", n: "tuition / savings", t: "DOUBLE" },
+        { k: "", n: "burden / share / gap", t: "DOUBLE" },
+        { k: "", n: "hours / shortfall", t: "DOUBLE" },
+        { k: "→", n: "4 Dashboards + Web", t: "OUTPUT" }
+      ],
+      sql: `-- Tableau Extract Grain: 1 row per (state, start_year, sector)\n-- 51 × 6 Four-year (306) + 49 × 6 Two-year (294) = 600 rows\n-- Feeds: 4 Analytical Dashboards + Method Dashboard + 4-Point Storyboard\n--        + This Interactive Web Application (0 mismatches verified)`,
+      note: "Reshaped sector-grain Tableau Hyper extract embedded inside A03-Public-Tuition-and-Wages.twbx — verified to 0.00 discrepancy with this web app.",
+      sampleCols: ["state", "sector", "tuition", "hours", "shortfall", "savings"],
+      sampleFn: d => [
+        [d.s, "Four-year", fmt$(d.t4), d.h4.toFixed(1) + "h", fmt$(d.sf4), d.sav != null ? fmt$(d.sav) : "—"],
+        [d.s, "Two-year", d.t2 != null ? fmt$(d.t2) : "n/a", d.h2 != null ? d.h2.toFixed(1) + "h" : "—", d.sf2 != null ? fmt$(d.sf2) : "—", "—"]
+      ]
+    }
+  ];
+
+  const ERD_EDGES = [
+    { id: "e1", from: "raw_four", to: "tuition_clean", d: "M 242 102 C 276 102, 278 126, 312 126", lbl: "UNPIVOT 1:6", lx: 277, ly: 96, card: "1:N" },
+    { id: "e2", from: "raw_two", to: "tuition_clean", d: "M 242 242 C 276 242, 278 196, 312 196", lbl: "UNPIVOT 1:6", lx: 277, ly: 236, card: "1:N" },
+    { id: "e3", from: "raw_oews", to: "wage_clean", d: "M 242 392 C 276 392, 278 376, 312 376", lbl: "OCC 00-0000", lx: 277, ly: 368, card: "N:1" },
+    { id: "e4", from: "tuition_clean", to: "tuition_and_wages", d: "M 540 156 C 575 156, 575 210, 610 210", lbl: "1:1 JOIN", lx: 575, ly: 168, card: "1:1" },
+    { id: "e5", from: "wage_clean", to: "tuition_and_wages", d: "M 540 356 C 575 356, 575 294, 610 294", lbl: "1:1 JOIN", lx: 575, ly: 342, card: "1:1" },
+    { id: "e6", from: "tuition_and_wages", to: "college_panel", d: "M 834 248 C 868 248, 868 248, 902 248", lbl: "×2 SECTORS", lx: 868, ly: 232, card: "1:2" }
+  ];
+
+  // Question-level lineage rules (which tables, edges, and columns light up!)
+  const LINEAGE = {
+    all: {
+      nodes: ["raw_four", "raw_two", "raw_oews", "tuition_clean", "wage_clean", "tuition_and_wages", "college_panel"],
+      edges: ["e1", "e2", "e3", "e4", "e5", "e6"],
+      cols: [],
+      summary: "Showing full end-to-end architecture across all 10 raw tables, 7 cleaned tables, BigQuery view (306 rows), and Tableau extract (600 rows)."
+    },
+    q12: {
+      nodes: ["raw_four", "raw_two", "raw_oews", "tuition_clean", "wage_clean", "tuition_and_wages", "college_panel"],
+      edges: ["e1", "e2", "e3", "e4", "e5", "e6"],
+      cols: ["tuition_4yr_current", "tuition_2yr_current", "A_MEAN", "start_year", "burden / share / gap"],
+      summary: "Q1–Q2 Lineage: Unpivots 2020–25 tuition (4-yr & 2-yr) and joins A_MEAN (2020 vs 2025) to measure the +$884 gap widening & 5 exception states."
+    },
+    q34: {
+      nodes: ["raw_four", "raw_two", "raw_oews", "tuition_clean", "wage_clean", "tuition_and_wages", "college_panel"],
+      edges: ["e1", "e2", "e3", "e4", "e5", "e6"],
+      cols: ["tuition_2yr_current", "tuition_4yr_current", "A_MEAN", "start_year", "sector"],
+      summary: "Q3–Q4 Lineage: Computes STDDEV_POP across 5 YoY rates (Q3) and 2025–26 sector quartiles/IQR across 100 state-sector observations (Q4)."
+    },
+    q56: {
+      nodes: ["raw_four", "raw_oews", "tuition_clean", "wage_clean", "tuition_and_wages", "college_panel"],
+      edges: ["e1", "e3", "e4", "e5", "e6"],
+      cols: ["tuition_4yr_current", "A_MEDIAN", "A_MEAN", "burden / share / gap"],
+      summary: "Q5–Q6 Lineage: Notice raw_two dims out — Q5 pairs 2025 4-yr tuition with A_MEDIAN (PA 34.19% vs DC 9.43%), Q6 pairs with A_MEAN wage groups."
+    },
+    q78: {
+      nodes: ["raw_four", "raw_two", "raw_oews", "tuition_clean", "wage_clean", "tuition_and_wages", "college_panel"],
+      edges: ["e1", "e2", "e3", "e4", "e5", "e6"],
+      cols: ["tuition_2yr_current", "tuition_4yr_current", "H_MEAN", "tuition / savings", "hours / shortfall"],
+      summary: "Q7–Q8 Lineage: Computes in-state 4-yr minus 2-yr savings (CT $12,135; med $6,828) and 450 hrs × H_MEAN work coverage (VT −$3,160 shortfall)."
+    }
+  };
+
+  const erdCanvasScroll = document.getElementById("erdCanvasScroll");
+  const erdInspector = document.getElementById("erdInspector");
+  let curLineage = "all";
+  let selectedEntity = "tuition_and_wages";
+  let hoverEntity = null;
+
+  let erdMounted = false;
+
+  function mountERDSVG() {
+    const stageHeaders = [
+      { x: 129, t: "01 · RAW INGESTION (10 TABLES)" },
+      { x: 426, t: "02 · CLEANED LAYER (7 TABLES)" },
+      { x: 722, t: "03 · BIGQUERY JOIN (1:1)" },
+      { x: 1005, t: "04 · TABLEAU EXTRACT" }
+    ];
+
+    erdCanvasScroll.innerHTML = `
+      <svg class="erd-svg-stage" viewBox="0 0 1124 484" role="img" aria-label="Interactive BigQuery to Tableau Entity-Relationship Diagram">
+        <defs>
+          <marker id="cf-one" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto">
+            <line x1="6" y1="1.5" x2="6" y2="10.5" stroke="#41b89e" stroke-width="1.8" />
+            <line x1="10" y1="1.5" x2="10" y2="10.5" stroke="#41b89e" stroke-width="1.8" />
+          </marker>
+          <marker id="cf-many" viewBox="0 0 14 14" refX="12" refY="7" markerWidth="9" markerHeight="9" orient="auto">
+            <path d="M 1,7 L 12,2.2 M 1,7 L 12,7 M 1,7 L 12,11.8" stroke="#e86258" stroke-width="1.5" fill="none" />
+          </marker>
+        </defs>
+
+        ${[277, 575, 868].map(x => `<line x1="${x}" y1="12" x2="${x}" y2="472" stroke="#1b293a" stroke-dasharray="3 5" stroke-width="1" />`).join("")}
+        ${stageHeaders.map(h => `<text x="${h.x}" y="22" text-anchor="middle" style="font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.1em;fill:#6f8aa8">${h.t}</text>`).join("")}
+
+        ${ERD_EDGES.map(e => {
+          const endMark = e.card === "1:1" || e.card === "N:1" ? "url(#cf-one)" : "url(#cf-many)";
+          return `
+            <path d="${e.d}" class="erd-edge lit" data-edge="${e.id}" marker-end="${endMark}" />
+            <path d="${e.d}" class="erd-flow-dash" data-flow="${e.id}" />
+            <g data-elbl="${e.id}">
+              <rect x="${e.lx - 38}" y="${e.ly - 10}" width="76" height="17" rx="4" class="erd-edge-pill" />
+              <text x="${e.lx}" y="${e.ly + 2}" class="erd-edge-txt">${e.lbl}</text>
+            </g>
+          `;
+        }).join("")}
+
+        ${ERD_NODES.map(n => `
+          <g class="erd-ent" data-ent="${n.id}">
+            <rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="10" class="erd-card-bg" />
+            <path d="M ${n.x + 10} ${n.y} H ${n.x + n.w - 10} Q ${n.x + n.w} ${n.y} ${n.x + n.w} ${n.y + 10} V ${n.y + 42} H ${n.x} V ${n.y + 10} Q ${n.x} ${n.y} ${n.x + 10} ${n.y} Z" class="${n.hdr}" />
+            <text x="${n.x + 12}" y="${n.y + 19}" class="erd-card-lbl">${n.title}</text>
+            <text x="${n.x + 12}" y="${n.y + 34}" class="erd-card-meta">${n.sub}</text>
+            <rect x="${n.x + n.w - 64}" y="${n.y + 22}" width="54" height="15" rx="4" fill="rgba(0,0,0,0.4)" />
+            <text x="${n.x + n.w - 37}" y="${n.y + 33}" text-anchor="middle" style="font-family:'JetBrains Mono',monospace;font-size:8.6px;font-weight:700;fill:#79f2d0">${n.rows}</text>
+            ${n.cols.map((c, idx) => {
+              const cy = n.y + 62 + idx * 21;
+              const kCol = c.k === "PK" ? "#f2c464" : c.k === "FK" ? "#79f2d0" : c.k === "fx" ? "#ff9c94" : "#5e7794";
+              return `
+                <line x1="${n.x + 10}" y1="${cy - 13}" x2="${n.x + n.w - 10}" y2="${cy - 13}" stroke="rgba(255,255,255,0.05)" />
+                <text x="${n.x + 12}" y="${cy}" style="font-family:'JetBrains Mono',monospace;font-size:8.8px;font-weight:700;fill:${kCol}">${c.k || "·"}</text>
+                <text x="${n.x + 30}" y="${cy}" class="erd-col-name" data-col="${c.n}">${c.n}</text>
+                <text x="${n.x + n.w - 10}" y="${cy}" class="erd-col-type">${c.t}</text>
+              `;
+            }).join("")}
+          </g>
+        `).join("")}
+      </svg>
+    `;
+
+    erdCanvasScroll.querySelectorAll(".erd-ent").forEach(g => {
+      g.addEventListener("pointerenter", () => { hoverEntity = g.dataset.ent; updateERDClasses(); });
+      g.addEventListener("pointerleave", () => { hoverEntity = null; updateERDClasses(); });
+      g.addEventListener("click", () => { selectedEntity = g.dataset.ent; updateERDClasses(); renderERDDrawer(); });
+    });
+    erdMounted = true;
+  }
+
+  function updateERDClasses() {
+    if (!erdMounted) mountERDSVG();
+    const lin = LINEAGE[curLineage];
+    let litNodes = new Set(lin.nodes);
+    let litEdges = new Set(lin.edges);
+    if (hoverEntity) {
+      litNodes = new Set([hoverEntity]);
+      litEdges = new Set();
+      ERD_EDGES.forEach(e => {
+        if (e.from === hoverEntity || e.to === hoverEntity) {
+          litEdges.add(e.id);
+          litNodes.add(e.from);
+          litNodes.add(e.to);
+        }
+      });
+    }
+    const hot = curLineage !== "all" || Boolean(hoverEntity);
+
+    erdCanvasScroll.querySelectorAll(".erd-ent").forEach(g => {
+      const id = g.dataset.ent;
+      const isLit = litNodes.has(id);
+      g.classList.toggle("dim", !isLit);
+      g.classList.toggle("sel", selectedEntity === id);
+      g.classList.toggle("lit", isLit && hot && selectedEntity !== id);
+    });
+    erdCanvasScroll.querySelectorAll("[data-edge]").forEach(p => {
+      const isLit = litEdges.has(p.dataset.edge);
+      p.classList.toggle("dim", !isLit);
+      p.classList.toggle("lit", isLit && !hot);
+      p.classList.toggle("lit-hot", isLit && hot);
+    });
+    erdCanvasScroll.querySelectorAll("[data-flow]").forEach(p => {
+      const isLit = litEdges.has(p.dataset.flow);
+      p.classList.toggle("dim", !isLit);
+      p.classList.toggle("hot", hot);
+    });
+    erdCanvasScroll.querySelectorAll("[data-elbl]").forEach(g => {
+      g.setAttribute("opacity", litEdges.has(g.dataset.elbl) ? "1" : "0.2");
+    });
+    erdCanvasScroll.querySelectorAll("[data-col]").forEach(t => {
+      t.classList.toggle("erd-col-hi", lin.cols.includes(t.dataset.col));
+    });
+  }
+
+  function renderERDSVG() { updateERDClasses(); }
+
+  function renderERDDrawer() {
+    const node = ERD_NODES.find(n => n.id === selectedEntity) || ERD_NODES[5];
+    const d = BY_NAME[A.activeState] || BY_NAME["Massachusetts"];
+    const lin = LINEAGE[curLineage];
+    const rows = node.sampleFn(d);
+
+    erdInspector.innerHTML = `
+      <div class="erd-insp-head">
+        <div>
+          <span class="mono" style="font-size:10.5px;color:#f2c464;letter-spacing:.08em;text-transform:uppercase">INSPECTING ENTITY · ${node.sub}</span>
+          <div style="font-size:16px;font-weight:700;color:#fff;margin-top:2px">${node.title} <span style="font-family:var(--font-mono);font-size:12px;color:#79f2d0;margin-left:8px">(${node.rows})</span></div>
+          <div style="font-size:12.5px;color:#9ab0c4;margin-top:3px">${node.note}</div>
+        </div>
+        <div style="font-family:var(--font-mono);font-size:11px;padding:6px 10px;border-radius:6px;background:rgba(232,98,88,0.16);border:1px solid rgba(232,98,88,0.35);color:#ffb0a9;max-width:360px">
+          ${lin.summary}
+        </div>
+      </div>
+      <div class="erd-drawer-grid">
+        <div>
+          <div class="mono" style="font-size:10.5px;color:#7f95ae;margin-bottom:7px;text-transform:uppercase">Live Row Preview for Your Selected State: <b style="color:#f2c464">${d.s} (${d.c})</b></div>
+          <div style="overflow-x:auto">
+            <table class="erd-insp-table">
+              <thead><tr>${node.sampleCols.map(c => `<th>${c}</th>`).join("")}</tr></thead>
+              <tbody>${rows.map(r => `<tr>${r.map(v => `<td>${v}</td>`).join("")}</tr>`).join("")}</tbody>
+            </table>
+          </div>
+        </div>
+        <div>
+          <div class="mono" style="font-size:10.5px;color:#7f95ae;margin-bottom:7px;text-transform:uppercase">BigQuery / Extract Transform Logic</div>
+          <pre class="erd-sql-code">${node.sql}</pre>
+        </div>
+      </div>
+    `;
+  }
+
+  A.refreshERDDrawer = renderERDDrawer;
+
+  document.getElementById("erdLineagePills").addEventListener("click", e => {
+    const b = e.target.closest(".erd-lpill");
+    if (!b) return;
+    document.querySelectorAll("#erdLineagePills .erd-lpill").forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    curLineage = b.dataset.lin;
+    renderERDSVG();
+    renderERDDrawer();
+  });
+
+  // Boot everything in sync!
+  setActiveState(A.activeState, { source: "init" });
+  renderERDSVG();
+  renderERDDrawer();
 })();
 
 </script>

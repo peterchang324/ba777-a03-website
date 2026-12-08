@@ -235,7 +235,10 @@
     const tile = e.target.closest(".st-tile");
     if (!tile) return;
     if (e.shiftKey) stateB = tile.dataset.state;
-    else stateA = tile.dataset.state;
+    else {
+      stateA = tile.dataset.state;
+      if (A.setActiveState) A.setActiveState(stateA, { source: "atlas" });
+    }
     renderAtlasMap();
     renderDossier();
   });
@@ -249,11 +252,12 @@
     renderAtlasMap();
   });
 
-  A.focusStateInAtlas = function (name, scroll) {
+  A.focusStateInAtlas = function (name, scroll, fromGlobal) {
     if (!BY_NAME[name]) return;
     stateA = name;
     renderAtlasMap();
     renderDossier();
+    if (!fromGlobal && A.setActiveState) A.setActiveState(name, { source: "atlas" });
     if (scroll) document.getElementById("atlas").scrollIntoView({ behavior: "smooth" });
   };
 
@@ -565,12 +569,14 @@
             <text x="${xOf(34.5).toFixed(1)}" y="${(yOf(35.8)).toFixed(1)}" class="svg-axis" text-anchor="end" fill="var(--vermilion)">Tuition growth = Wage growth</text>
             ${DATA.map(d => {
               const hot = d.gap > 0;
+              const isAct = d.s === A.activeState;
               const cx = xOf(d.wg).toFixed(1), cy = yOf(d.tg).toFixed(1);
               const off = q2Off[d.c] || [9, 4];
               return `
-                <circle class="svg-dot" data-st="${d.s}" cx="${cx}" cy="${cy}" r="${hot ? 7 : 5}"
-                  fill="${hot ? "var(--vermilion)" : "var(--viridian)"}" fill-opacity="${hot ? 0.95 : 0.72}" stroke="var(--surface)" stroke-width="1.4" />
-                ${q2Off[d.c] ? `<text x="${(+cx + off[0]).toFixed(1)}" y="${(+cy + off[1]).toFixed(1)}" class="svg-axis" style="font-weight:700;fill:${hot ? "var(--vermilion)" : "var(--ink)"}">${d.c}</text>` : ""}
+                ${isAct ? `<circle class="active-ping" cx="${cx}" cy="${cy}" r="9" />` : ""}
+                <circle class="svg-dot" data-st="${d.s}" cx="${cx}" cy="${cy}" r="${hot || isAct ? 7 : 5}"
+                  fill="${hot ? "var(--vermilion)" : "var(--viridian)"}" fill-opacity="${hot || isAct ? 0.98 : 0.72}" stroke="${isAct ? "var(--ochre)" : "var(--surface)"}" stroke-width="${isAct ? 2.4 : 1.4}" />
+                ${q2Off[d.c] || isAct ? `<text x="${(+cx + off[0]).toFixed(1)}" y="${(+cy + off[1]).toFixed(1)}" class="svg-axis" style="font-weight:700;fill:${isAct ? "var(--ochre)" : hot ? "var(--vermilion)" : "var(--ink)"}">${d.c}</text>` : ""}
               `;
             }).join("")}
             <text x="${W / 2}" y="${H - 4}" class="svg-axis" text-anchor="middle">Annual Mean Wage Growth 2020→2025 (%)</text>
@@ -805,11 +811,13 @@
         <text x="${(benchX + 6).toFixed(1)}" y="${pT + 14}" class="svg-axis" fill="var(--ochre)" style="font-weight:700">Benchmark $67,387</text>
         ${DATA.map(d => {
           const cx = xOf(d.wm).toFixed(1), cy = yOf(d.t4).toFixed(1);
+          const isAct = d.s === A.activeState;
           const col = d.wg_hi ? "var(--navy)" : "var(--viridian)";
-          const showLbl = ["DC", "MA", "NY", "CA", "VT", "PA", "FL", "MS", "NJ"].includes(d.c);
+          const showLbl = isAct || ["DC", "MA", "NY", "CA", "VT", "PA", "FL", "MS", "NJ"].includes(d.c);
           return `
-            <circle class="svg-dot" data-st="${d.s}" cx="${cx}" cy="${cy}" r="5.6" fill="${col}" fill-opacity="0.86" stroke="var(--surface)" stroke-width="1.3" />
-            ${showLbl ? `<text x="${(+cx + 8).toFixed(1)}" y="${(+cy + 4).toFixed(1)}" class="svg-axis" style="font-weight:700;fill:var(--ink)">${d.c}</text>` : ""}
+            ${isAct ? `<circle class="active-ping" cx="${cx}" cy="${cy}" r="9" />` : ""}
+            <circle class="svg-dot" data-st="${d.s}" cx="${cx}" cy="${cy}" r="${isAct ? 7.2 : 5.6}" fill="${col}" fill-opacity="${isAct ? 1 : 0.86}" stroke="${isAct ? "var(--ochre)" : "var(--surface)"}" stroke-width="${isAct ? 2.4 : 1.3}" />
+            ${showLbl ? `<text x="${(+cx + 8).toFixed(1)}" y="${(+cy + 4).toFixed(1)}" class="svg-axis" style="font-weight:700;fill:${isAct ? "var(--ochre)" : "var(--ink)"}">${d.c}</text>` : ""}
           `;
         }).join("")}
         <text x="${W / 2}" y="${H - 4}" class="svg-axis" text-anchor="middle">Local Annual Mean Wage, May 2025 ($)</text>
@@ -949,6 +957,12 @@
       `;
     });
   }
+
+  A.syncQState = function (name) {
+    if (!BY_NAME[name]) return;
+    qState.q1Overlay = name;
+    renderQStage();
+  };
 
   renderQStage();
 })();

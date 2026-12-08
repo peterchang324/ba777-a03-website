@@ -185,7 +185,7 @@
         }
       });
     }, { rootMargin: "-30% 0px -60% 0px" });
-    ["overview", "atlas", "findings", "explorer", "spotlight", "calculator", "method", "files"].forEach(id => {
+    ["overview", "story", "atlas", "findings", "explorer", "spotlight", "calculator", "method", "files"].forEach(id => {
       const el = document.getElementById(id);
       if (el) spy.observe(el);
     });
@@ -411,30 +411,41 @@
       : heroMode === "race" ? ["MO", "WY", "CT", "NJ", "MN", "GA"]
       : ["CT", "MI", "CA", "VT", "SD"];
 
+    const activeName = window.__A03__.activeState || "Massachusetts";
     nodes.forEach(n => {
       const isHov = n === hoverNode;
+      const isAct = n.d.s === activeName;
       const fill = palette[n.col] || palette.navy;
       ctx.save();
+      if (isAct) {
+        const pulse = 9 + Math.sin(performance.now() * 0.005) * 4;
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, pulse, 0, Math.PI * 2);
+        ctx.strokeStyle = palette.ochre;
+        ctx.lineWidth = 2;
+        ctx.globalAlpha = 0.72;
+        ctx.stroke();
+      }
       ctx.beginPath();
-      ctx.arc(n.x, n.y, isHov ? n.r + 3.5 : n.r, 0, Math.PI * 2);
+      ctx.arc(n.x, n.y, isHov ? n.r + 3.5 : isAct ? n.r + 2 : n.r, 0, Math.PI * 2);
       ctx.fillStyle = fill;
-      ctx.globalAlpha = isHov ? 1 : 0.86;
+      ctx.globalAlpha = isHov || isAct ? 1 : 0.84;
       ctx.fill();
-      if (isHov) {
-        ctx.lineWidth = 2.5;
-        ctx.strokeStyle = cInk;
+      if (isHov || isAct) {
+        ctx.lineWidth = 2.4;
+        ctx.strokeStyle = isAct ? palette.ochre : cInk;
         ctx.stroke();
       }
       ctx.restore();
 
-      if (isHov || KEY_LABELS.includes(n.d.c)) {
-        const off = isHov ? [n.r + 6, 4] : (LABEL_OFF[n.d.c] || [n.r + 4, 3.5]);
+      if (isHov || isAct || KEY_LABELS.includes(n.d.c)) {
+        const off = isHov ? [n.r + 6, 4] : (LABEL_OFF[n.d.c] || [n.r + 6, 3.5]);
         ctx.save();
-        ctx.font = (isHov ? '700 11px ' : '600 9.5px ') + '"JetBrains Mono", monospace';
+        ctx.font = (isHov || isAct ? '700 11px ' : '600 9.5px ') + '"JetBrains Mono", monospace';
         ctx.lineWidth = 3;
         ctx.strokeStyle = cPaper;
         ctx.strokeText(n.d.c, n.x + off[0], n.y + off[1]);
-        ctx.fillStyle = isHov ? cInk : cMuted;
+        ctx.fillStyle = isHov ? cInk : isAct ? palette.ochre : cMuted;
         ctx.fillText(n.d.c, n.x + off[0], n.y + off[1]);
         ctx.restore();
       }
@@ -707,13 +718,15 @@
 
   const rTuition = document.getElementById("rTuition");
   const rPay = document.getElementById("rPay");
+  const rAid = document.getElementById("rAid");
   const rHrs = document.getElementById("rHrs");
   const rWks = document.getElementById("rWks");
+  const rTax = document.getElementById("rTax");
   const nWage = document.getElementById("nWage");
   const nGoal = document.getElementById("nGoal");
   const sortedBurden = [...DATA].sort((a, b) => a.bm - b.bm);
 
-  function loadSimState(stateName, tier) {
+  function loadSimState(stateName, tier, fromGlobal) {
     const d = BY_NAME[stateName];
     if (!d) return;
     simSelect.value = d.s;
@@ -726,15 +739,20 @@
     nWage.value = d.hr.toFixed(2);
     nGoal.value = tVal;
     updateSimulator();
+    if (window.__A03__.renderPathway) window.__A03__.renderPathway(d.s);
+    if (!fromGlobal && window.__A03__.setActiveState) window.__A03__.setActiveState(d.s, { source: "sim" });
   }
   window.__A03__.loadSimState = loadSimState;
 
   function updateSimulator() {
     const t = +rTuition.value;
     const p = +rPay.value;
+    const aid = rAid ? +rAid.value : 0;
+    const netT = Math.max(0, t - aid);
     document.getElementById("oTuition").textContent = fmt$(t);
     document.getElementById("oPay").textContent = fmt$(p);
-    const burden = (t / p) * 100;
+    if (document.getElementById("oAid")) document.getElementById("oAid").textContent = aid > 0 ? "−" + fmt$(aid) : "$0";
+    const burden = (netT / p) * 100;
     const burden2 = Math.round(burden * 100) / 100;
     document.getElementById("burdenNum").textContent = burden.toFixed(2) + "%";
 
@@ -746,7 +764,7 @@
     rankEl.style.color = burden >= 28 ? "var(--vermilion)" : burden <= 16 ? "var(--viridian)" : "var(--ink)";
 
     // Draw live 51-state rank dot strip
-    const minB = 5, maxB = 38;
+    const minB = 0, maxB = 38;
     const xOf = v => clamp(((v - minB) / (maxB - minB)) * 100, 1, 99);
     const ux = xOf(burden);
     document.getElementById("burdenStrip").innerHTML = `
@@ -761,44 +779,57 @@
     `;
     const nearest = [...DATA].sort((a, b) => Math.abs(a.bm - burden) - Math.abs(b.bm - burden))[0];
     document.getElementById("burdenText").innerHTML =
-      `Closest real 2025–26 match: <b>${nearest.s}</b> (${nearest.bm.toFixed(2)}%). ` +
+      (aid > 0 ? `Net tuition after ${fmt$(aid)} grant aid: <b>${fmt$(netT)}</b>. ` : "") +
+      `Closest 2025–26 sticker match: <b>${nearest.s}</b> (${nearest.bm.toFixed(2)}%). ` +
       (burden > 34.19 ? "Exceeds Pennsylvania — heavier than every place in the study." :
         burden < 9.43 ? "Lighter than Washington, DC — the lowest burden in the study." :
           `Sits ${(34.19 - burden).toFixed(1)} pp below Pennsylvania and ${(burden - 9.43).toFixed(1)} pp above DC.`);
 
-    // Q8 Work Planner
+    // Q8 Work Planner (supports optional tax withholding)
     const h = +rHrs.value, w = +rWks.value;
+    const tax = rTax ? +rTax.value : 0;
     const wage = Math.max(1, parseFloat(nWage.value) || 0);
-    const goal = Math.max(1, parseFloat(nGoal.value) || 0);
+    const goal = Math.max(1, (parseFloat(nGoal.value) || 0) - aid);
     document.getElementById("oHrs").textContent = h + " hrs";
     document.getElementById("oWks").textContent = w + " wks";
-    const earned = h * w * wage;
+    if (document.getElementById("oTax")) document.getElementById("oTax").textContent = tax === 0 ? "0% (Gross)" : tax + "% Tax";
+    const effWage = wage * (1 - tax / 100);
+    const earned = h * w * effWage;
     const pct = (earned / goal) * 100;
     const diff = earned - goal;
     document.getElementById("earnNum").textContent = fmt$(earned);
     const badge = document.getElementById("earnBadge");
-    badge.textContent = `${Math.round(pct)}% of Tuition`;
+    badge.textContent = `${Math.round(pct)}% of ${aid > 0 ? "Net" : "Tuition"}`;
     badge.style.color = diff >= 0 ? "var(--viridian)" : "var(--vermilion)";
     const bar = document.getElementById("earnBar");
     bar.style.width = clamp(pct, 0, 100).toFixed(1) + "%";
     bar.style.background = diff >= 0 ? "var(--viridian)" : "var(--vermilion)";
-    const hrsNeeded = goal / wage;
+    const hrsNeeded = goal / Math.max(0.01, effWage);
     const hrsPerWkNeeded = hrsNeeded / w;
     document.getElementById("earnText").innerHTML = diff >= 0
-      ? `<b>Covered with ${fmt$(diff)} to spare</b> across ${h * w} gross hours (${hrsNeeded.toFixed(0)} hrs required at $${wage.toFixed(2)}/hr).`
-      : `<b>Short by ${fmt$(Math.abs(diff))}</b>. You would need <b>${hrsPerWkNeeded.toFixed(1)} hrs/wk</b> over ${w} weeks (or ${Math.ceil(hrsNeeded - h * w)} extra hours) before tax.`;
+      ? `<b>Covered with ${fmt$(diff)} to spare</b> across ${h * w} ${tax > 0 ? "after-tax" : "gross"} hours (${hrsNeeded.toFixed(0)} hrs required at $${effWage.toFixed(2)}/hr).`
+      : `<b>Short by ${fmt$(Math.abs(diff))}</b>. You would need <b>${hrsPerWkNeeded.toFixed(1)} hrs/wk</b> over ${w} weeks (or ${Math.ceil(hrsNeeded - h * w)} extra hours)${tax > 0 ? " after " + tax + "% tax" : " before tax"}.`;
   }
 
-  [rTuition, rPay, rHrs, rWks, nWage, nGoal].forEach(el => el.addEventListener("input", updateSimulator));
+  [rTuition, rPay, rAid, rHrs, rWks, rTax, nWage, nGoal].filter(Boolean).forEach(el => el.addEventListener("input", updateSimulator));
+  const resetBtn = document.getElementById("resetSimBaseline");
+  if (resetBtn) {
+    resetBtn.addEventListener("click", () => {
+      if (rAid) rAid.value = 0;
+      if (rTax) rTax.value = 0;
+      rHrs.value = 15; rWks.value = 30;
+      loadSimState(simSelect.value, simTier, true);
+    });
+  }
   document.querySelectorAll(".preset-bar .pill-btn").forEach(b => b.addEventListener("click", () => loadSimState(b.dataset.preset, simTier)));
   simSelect.addEventListener("change", () => loadSimState(simSelect.value, simTier));
   document.getElementById("simTierSeg").addEventListener("click", e => {
     const b = e.target.closest(".seg-btn");
     if (b) loadSimState(simSelect.value, b.dataset.tier);
   });
-  loadSimState("Massachusetts", "4yr");
+  loadSimState("Massachusetts", "4yr", true);
 
-  /* ================= Interactive ERD Inspector ================= */
+  /* ================= Legacy ERD guard (upgraded in app-story-erd.js) ================= */
   const ERD_STAGES = {
     raw: {
       title: "Raw Input Layer — 10 BigQuery Tables",
@@ -865,11 +896,13 @@
       </div>
     `;
   }
-  document.getElementById("erdFlow").addEventListener("click", e => {
-    const n = e.target.closest(".erd-node");
-    if (n) renderERD(n.dataset.stage);
-  });
-  renderERD("raw");
+  if (document.getElementById("erdFlow")) {
+    document.getElementById("erdFlow").addEventListener("click", e => {
+      const n = e.target.closest(".erd-node");
+      if (n) renderERD(n.dataset.stage);
+    });
+    renderERD("raw");
+  }
 
   /* ================= ⌘K State Search Command Palette ================= */
   const cmdBackdrop = document.getElementById("cmdBackdrop");
