@@ -2,11 +2,18 @@
 import pathlib, json
 
 base = pathlib.Path(__file__).resolve().parent
-css = (base / "src/styles.css").read_text(encoding="utf-8") + "\n" + (base / "src/styles-v2.css").read_text(encoding="utf-8")
+css = (
+    (base / "src/styles.css").read_text(encoding="utf-8")
+    + "\n"
+    + (base / "src/styles-v2.css").read_text(encoding="utf-8")
+    + "\n"
+    + (base / "src/styles-chat.css").read_text(encoding="utf-8")
+)
 body = (base / "src/body.html").read_text(encoding="utf-8")
 js_core = (base / "src/app-core.js").read_text(encoding="utf-8")
 js_qlab = (base / "src/app-atlas-qlab.js").read_text(encoding="utf-8")
 js_story_erd = (base / "src/app-story-erd.js").read_text(encoding="utf-8")
+js_chat = (base / "src/app-chat.js").read_text(encoding="utf-8")
 states_json = (base / "src/states_51.json").read_text(encoding="utf-8")
 
 assert len(json.loads(states_json)) == 51
@@ -38,6 +45,9 @@ html = f"""<!doctype html>
 </script>
 <script>
 {js_story_erd}
+</script>
+<script>
+{js_chat}
 </script>
 </body>
 </html>

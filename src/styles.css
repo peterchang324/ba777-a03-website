@@ -776,10 +776,9 @@ section.band {
 /* SECTION 02: FINDINGS BENTO WITH MICRO-PLAYABLES */
 .bento {
   display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
+  grid-template-columns: 1fr;
   gap: 20px;
 }
-@media (max-width: 900px) { .bento { grid-template-columns: 1fr; } }
 .bento-card {
   background: var(--surface);
   border: 1px solid var(--rule);
@@ -789,7 +788,25 @@ section.band {
   flex-direction: column;
   gap: 14px;
 }
-.bento-side { display: grid; gap: 20px; }
+.bento-card.bento-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: 34px;
+}
+.bento-copy { display: flex; flex-direction: column; gap: 14px; }
+.bento-feature .mini-lab { margin-top: 0; }
+.bento-side { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.scrub-years { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--muted); margin-top: 4px; }
+@media (max-width: 1020px) {
+  .bento-card.bento-feature, .bento-side { grid-template-columns: minmax(0, 1fr); }
+  .bento-card.bento-feature { gap: 16px; }
+}
+@media (max-width: 560px) {
+  .bento-card { padding: 20px 16px; }
+  .scrub-years span:not(:first-child):not(:last-child) { display: none; }
+  .mini-lab-head { flex-wrap: wrap; }
+}
 .bento-num {
   font-family: var(--font-mono);
   font-size: 11px;

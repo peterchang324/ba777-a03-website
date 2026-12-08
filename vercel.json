@@ -1,0 +1,8 @@
+{
+  "functions": {
+    "api/ask.js": {
+      "includeFiles": "files/A03-Public-Tuition-and-Wages.ipynb",
+      "maxDuration": 30
+    }
+  }
+}

@@ -789,10 +789,9 @@ section.band {
 /* SECTION 02: FINDINGS BENTO WITH MICRO-PLAYABLES */
 .bento {
   display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
+  grid-template-columns: 1fr;
   gap: 20px;
 }
-@media (max-width: 900px) { .bento { grid-template-columns: 1fr; } }
 .bento-card {
   background: var(--surface);
   border: 1px solid var(--rule);
@@ -802,7 +801,25 @@ section.band {
   flex-direction: column;
   gap: 14px;
 }
-.bento-side { display: grid; gap: 20px; }
+.bento-card.bento-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: 34px;
+}
+.bento-copy { display: flex; flex-direction: column; gap: 14px; }
+.bento-feature .mini-lab { margin-top: 0; }
+.bento-side { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.scrub-years { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--muted); margin-top: 4px; }
+@media (max-width: 1020px) {
+  .bento-card.bento-feature, .bento-side { grid-template-columns: minmax(0, 1fr); }
+  .bento-card.bento-feature { gap: 16px; }
+}
+@media (max-width: 560px) {
+  .bento-card { padding: 20px 16px; }
+  .scrub-years span:not(:first-child):not(:last-child) { display: none; }
+  .mini-lab-head { flex-wrap: wrap; }
+}
 .bento-num {
   font-family: var(--font-mono);
   font-size: 11px;
@@ -1752,6 +1769,142 @@ footer b { color: var(--ink); }
   animation: statePing 1.9s ease-out infinite;
 }
 
+/* Floating Colab research desk */
+.ask-fab {
+  position: fixed;
+  left: 18px;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  z-index: 760;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  background: var(--callout-bg);
+  color: #f5f0e7;
+  font: 700 11px var(--font-mono);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: var(--shadow-lg);
+}
+.ask-fab:hover { transform: translateY(-2px); }
+.ask-fab-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--vermilion); }
+.ask-fab kbd { color: #b7c6d8; padding: 2px 4px; border: 1px solid #596573; border-radius: 4px; }
+
+.ask-panel {
+  position: fixed;
+  left: 18px;
+  bottom: calc(max(18px, env(safe-area-inset-bottom)) + 54px);
+  z-index: 770;
+  width: min(410px, calc(100vw - 36px));
+  height: min(510px, calc(100dvh - 100px));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--rule-strong);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+}
+.ask-panel[hidden] { display: none; }
+.ask-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  background: var(--callout-bg);
+  color: #eef3f8;
+}
+.ask-head b { display: block; font: 600 18px var(--font-serif); }
+.ask-status { color: #b7c6d8; font: 10px var(--font-mono); }
+.ask-icon-btn, .ask-send {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  font: 700 18px var(--font-sans);
+  cursor: pointer;
+}
+.ask-icon-btn:hover { background: rgba(255, 255, 255, 0.12); }
+.ask-log {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.ask-msg { max-width: 95%; align-self: flex-start; }
+.ask-msg.user { align-self: flex-end; }
+.ask-bubble {
+  padding: 9px 11px;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.ask-msg.user .ask-bubble { background: var(--vermilion-soft); }
+.ask-cites { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.ask-cite {
+  padding: 2px 7px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 999px;
+  color: var(--muted);
+  font: 700 10px var(--font-mono);
+}
+.ask-cite:hover { color: var(--vermilion); }
+.ask-form {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  border-top: 1px solid var(--rule);
+  padding: 10px 12px 6px;
+}
+.ask-form textarea {
+  flex: 1;
+  min-width: 0;
+  resize: none;
+  border: 1px solid var(--rule-strong);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 8px 10px;
+  font: 14px / 1.4 var(--font-sans);
+}
+.ask-send { background: var(--vermilion); color: white; }
+.ask-send:disabled { opacity: 0.5; cursor: wait; }
+.ask-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  min-height: 26px;
+  padding: 0 12px 8px;
+  color: var(--muted);
+  font: 10px / 1.4 var(--font-mono);
+}
+.ask-foot a { flex: 0 0 auto; text-decoration: underline; }
+.ask-fab:focus-visible, .ask-panel :focus-visible { outline: 2px solid var(--ochre); outline-offset: 2px; }
+
+@media (max-width: 560px) {
+  .ask-panel, .ask-fab { left: 12px; }
+  .ask-panel { width: calc(100vw - 24px); }
+  .ask-form textarea { font-size: 16px; }
+}
+
 </style>
 </head>
 <body>
@@ -2022,10 +2175,12 @@ footer b { color: var(--ink); }
 
       <div class="bento">
         <!-- Finding 1 + Interactive 2020-2025 Year Scrubber -->
-        <article class="bento-card tactile reveal">
-          <span class="bento-num">Finding 01 · Q1 + Q7 — The Tier Gap</span>
-          <h3>The four-year premium stretched $884 wider in five years</h3>
-          <p>Between 2020–21 and 2025–26, average four-year tuition rose <b>+$1,461</b> (+13.7%) while two-year tuition rose <b>+$577</b> (+12.6%) — roughly <b>2.5× faster</b> in dollars. Starting in-state at a two-year college now saves a median <b>$6,828/year</b> (up to <b>$12,135</b> in Connecticut).</p>
+        <article class="bento-card bento-feature tactile reveal">
+          <div class="bento-copy">
+            <span class="bento-num">Finding 01 · Q1 + Q7 — The Tier Gap</span>
+            <h3>The four-year premium stretched $884 wider in five years</h3>
+            <p>Between 2020–21 and 2025–26, average four-year tuition rose <b>+$1,461</b> (+13.7%) while two-year tuition rose <b>+$577</b> (+12.6%) — roughly <b>2.5× faster</b> in dollars. Starting in-state at a two-year college now saves a median <b>$6,828/year</b> (up to <b>$12,135</b> in Connecticut).</p>
+          </div>
 
           <div class="mini-lab" data-cursor="SCRUB YEAR">
             <div class="mini-lab-head">
@@ -2049,7 +2204,7 @@ footer b { color: var(--ink); }
             </div>
             <div style="margin-top:12px">
               <input type="range" id="yearScrubber" min="0" max="5" step="1" value="5" aria-label="Scrub academic year from 2020-21 to 2025-26">
-              <div class="mono" style="display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);margin-top:4px">
+              <div class="mono scrub-years">
                 <span>2020–21</span><span>2021–22</span><span>2022–23</span><span>2023–24</span><span>2024–25</span><span>2025–26</span>
               </div>
             </div>
@@ -2364,7 +2519,7 @@ footer b { color: var(--ink); }
             <div><b>A03-Public-Tuition-and-Wages on Tableau Public</b><small>Interactive dashboards in your browser, no download needed</small></div>
             <span class="mono">↗</span>
           </a>
-          <a class="file-row" href="https://colab.research.google.com/drive/1t8NsCw4kPINq4ZZonjV3adfTUt2VyID4#scrollTo=dkJ-5RGvLD2F" target="_blank" rel="noopener">
+          <a class="file-row" id="colabNotebook" href="https://colab.research.google.com/drive/1t8NsCw4kPINq4ZZonjV3adfTUt2VyID4#scrollTo=dkJ-5RGvLD2F" target="_blank" rel="noopener">
             <div><b>Open Notebook in Google Colab</b><small>Interactive cloud notebook view</small></div>
             <span class="mono">↗</span>
           </a>
@@ -2415,6 +2570,37 @@ footer b { color: var(--ink); }
     </div>
   </div>
 </footer>
+
+<!-- A03 Research Desk · Colab Q&A with Gemini -->
+<button class="ask-fab" id="askFab" type="button" aria-expanded="false" aria-controls="askPanel" data-cursor="ASK A03">
+  <span class="ask-fab-dot" aria-hidden="true"></span>
+  <span>Ask A03</span>
+  <kbd>⌘J</kbd>
+</button>
+
+<section class="ask-panel" id="askPanel" role="dialog" aria-label="Ask the A03 research desk" hidden>
+  <header class="ask-head">
+    <div>
+      <b>Research Desk</b>
+      <span class="ask-status">Gemini · Colab notebook</span>
+    </div>
+    <button class="ask-icon-btn" id="askCloseBtn" type="button" aria-label="Close research desk">×</button>
+  </header>
+
+  <div class="ask-log" id="askLog" role="log" aria-label="Conversation">
+    <div class="ask-msg assistant"><div class="ask-bubble">Ask about the findings, the SQL, or the methodology in our Colab notebook. 也可以用中文提問。</div></div>
+  </div>
+
+  <form class="ask-form" id="askForm" autocomplete="off">
+    <textarea id="askInput" rows="2" maxlength="1000" required placeholder="Which five states were Q2 exceptions?" aria-label="Your question" enterkeyhint="send"></textarea>
+    <button class="ask-send" id="askSend" type="submit" aria-label="Send question">↑</button>
+  </form>
+
+  <div class="ask-foot">
+    <span id="askStatus" role="status"></span>
+    <a href="#files">Source notebook ↗</a>
+  </div>
+</section>
 
 <!-- Floating Active-State & Demo Quick-Jump Dock -->
 <div class="story-dock" id="storyDock" aria-label="Quick navigation and active state">
@@ -4914,6 +5100,118 @@ footer b { color: var(--ink); }
   setActiveState(A.activeState, { source: "init" });
   renderERDSVG();
   renderERDDrawer();
+})();
+
+</script>
+<script>
+(function () {
+  "use strict";
+
+  const fab = document.getElementById("askFab");
+  const panel = document.getElementById("askPanel");
+  const form = document.getElementById("askForm");
+  const input = document.getElementById("askInput");
+  const send = document.getElementById("askSend");
+  const log = document.getElementById("askLog");
+  const status = document.getElementById("askStatus");
+  const notebookUrl = document.getElementById("colabNotebook").href;
+  let previousExchange;
+
+  function setOpen(open) {
+    panel.hidden = !open;
+    fab.setAttribute("aria-expanded", String(open));
+    (open ? input : fab).focus();
+  }
+
+  function appendMessage(role, text, sources = []) {
+    const message = document.createElement("div");
+    message.className = `ask-msg ${role}`;
+    const bubble = document.createElement("div");
+    bubble.className = "ask-bubble";
+    bubble.textContent = text;
+    message.append(bubble);
+    if (sources.length) {
+      const links = document.createElement("div");
+      links.className = "ask-cites";
+      for (const source of sources) {
+        const link = document.createElement("a");
+        const url = new URL(notebookUrl);
+        url.hash = source.id ? `scrollTo=${source.id}` : "";
+        link.href = url;
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.className = "ask-cite";
+        link.textContent = `Colab · Cell ${source.cell}`;
+        links.append(link);
+      }
+      message.append(links);
+    }
+    log.append(message);
+    log.scrollTop = log.scrollHeight;
+  }
+
+  fab.addEventListener("click", () => setOpen(panel.hidden));
+  document.getElementById("askCloseBtn").addEventListener("click", () => setOpen(false));
+  panel.querySelector(".ask-foot a").addEventListener("click", () => setOpen(false));
+  document.addEventListener("keydown", event => {
+    if (event.defaultPrevented || event.isComposing) return;
+    if (event.key === "Escape" && !panel.hidden && panel.contains(document.activeElement)) {
+      setOpen(false);
+    } else if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "j") {
+      event.preventDefault();
+      setOpen(panel.hidden);
+    }
+  });
+  input.addEventListener("keydown", event => {
+    if (event.key === "Enter" && !event.shiftKey && !event.isComposing && event.keyCode !== 229) {
+      event.preventDefault();
+      if (!send.disabled) form.requestSubmit();
+    }
+  });
+
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    const question = input.value.trim();
+    if (send.disabled || !question) return;
+    const zh = /[\u3400-\u9fff]/.test(question);
+    if (location.protocol === "file:") {
+      status.textContent = zh ? "請使用網站線上版提問。" : "Open the live website to ask Gemini.";
+      return;
+    }
+    send.disabled = true;
+    appendMessage("user", question);
+    input.value = "";
+    status.textContent = zh ? "正在查閱 Colab 筆記本…" : "Reading the Colab notebook…";
+
+    try {
+      const response = await fetch("/api/ask", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question, previousExchange }),
+        signal: AbortSignal.timeout(27000)
+      });
+      const result = await response.json();
+      if (!response.ok) {
+        if (result.error === "not_configured") {
+          status.textContent = zh ? "網站尚未啟用 Gemini。" : "Gemini has not been configured on this site.";
+        } else if (response.status === 429) {
+          status.textContent = zh ? "提問太頻繁，請稍後再試。" : "Too many requests. Try again shortly.";
+        } else {
+          throw new Error("Research Desk request failed");
+        }
+        if (!input.value) input.value = question;
+        return;
+      }
+      appendMessage("assistant", result.answer, result.sources);
+      previousExchange = { question, answer: result.answer };
+      status.textContent = "";
+    } catch {
+      status.textContent = zh ? "暫時無法取得回答，請再試一次。" : "Couldn't get an answer. Try again.";
+      if (!input.value) input.value = question;
+    } finally {
+      send.disabled = false;
+    }
+  });
 })();
 
 </script>

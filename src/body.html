@@ -265,10 +265,12 @@
 
       <div class="bento">
         <!-- Finding 1 + Interactive 2020-2025 Year Scrubber -->
-        <article class="bento-card tactile reveal">
-          <span class="bento-num">Finding 01 · Q1 + Q7 — The Tier Gap</span>
-          <h3>The four-year premium stretched $884 wider in five years</h3>
-          <p>Between 2020–21 and 2025–26, average four-year tuition rose <b>+$1,461</b> (+13.7%) while two-year tuition rose <b>+$577</b> (+12.6%) — roughly <b>2.5× faster</b> in dollars. Starting in-state at a two-year college now saves a median <b>$6,828/year</b> (up to <b>$12,135</b> in Connecticut).</p>
+        <article class="bento-card bento-feature tactile reveal">
+          <div class="bento-copy">
+            <span class="bento-num">Finding 01 · Q1 + Q7 — The Tier Gap</span>
+            <h3>The four-year premium stretched $884 wider in five years</h3>
+            <p>Between 2020–21 and 2025–26, average four-year tuition rose <b>+$1,461</b> (+13.7%) while two-year tuition rose <b>+$577</b> (+12.6%) — roughly <b>2.5× faster</b> in dollars. Starting in-state at a two-year college now saves a median <b>$6,828/year</b> (up to <b>$12,135</b> in Connecticut).</p>
+          </div>
 
           <div class="mini-lab" data-cursor="SCRUB YEAR">
             <div class="mini-lab-head">
@@ -292,7 +294,7 @@
             </div>
             <div style="margin-top:12px">
               <input type="range" id="yearScrubber" min="0" max="5" step="1" value="5" aria-label="Scrub academic year from 2020-21 to 2025-26">
-              <div class="mono" style="display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);margin-top:4px">
+              <div class="mono scrub-years">
                 <span>2020–21</span><span>2021–22</span><span>2022–23</span><span>2023–24</span><span>2024–25</span><span>2025–26</span>
               </div>
             </div>
@@ -607,7 +609,7 @@
             <div><b>A03-Public-Tuition-and-Wages on Tableau Public</b><small>Interactive dashboards in your browser, no download needed</small></div>
             <span class="mono">↗</span>
           </a>
-          <a class="file-row" href="https://colab.research.google.com/drive/1t8NsCw4kPINq4ZZonjV3adfTUt2VyID4#scrollTo=dkJ-5RGvLD2F" target="_blank" rel="noopener">
+          <a class="file-row" id="colabNotebook" href="https://colab.research.google.com/drive/1t8NsCw4kPINq4ZZonjV3adfTUt2VyID4#scrollTo=dkJ-5RGvLD2F" target="_blank" rel="noopener">
             <div><b>Open Notebook in Google Colab</b><small>Interactive cloud notebook view</small></div>
             <span class="mono">↗</span>
           </a>
@@ -658,6 +660,37 @@
     </div>
   </div>
 </footer>
+
+<!-- A03 Research Desk · Colab Q&A with Gemini -->
+<button class="ask-fab" id="askFab" type="button" aria-expanded="false" aria-controls="askPanel" data-cursor="ASK A03">
+  <span class="ask-fab-dot" aria-hidden="true"></span>
+  <span>Ask A03</span>
+  <kbd>⌘J</kbd>
+</button>
+
+<section class="ask-panel" id="askPanel" role="dialog" aria-label="Ask the A03 research desk" hidden>
+  <header class="ask-head">
+    <div>
+      <b>Research Desk</b>
+      <span class="ask-status">Gemini · Colab notebook</span>
+    </div>
+    <button class="ask-icon-btn" id="askCloseBtn" type="button" aria-label="Close research desk">×</button>
+  </header>
+
+  <div class="ask-log" id="askLog" role="log" aria-label="Conversation">
+    <div class="ask-msg assistant"><div class="ask-bubble">Ask about the findings, the SQL, or the methodology in our Colab notebook. 也可以用中文提問。</div></div>
+  </div>
+
+  <form class="ask-form" id="askForm" autocomplete="off">
+    <textarea id="askInput" rows="2" maxlength="1000" required placeholder="Which five states were Q2 exceptions?" aria-label="Your question" enterkeyhint="send"></textarea>
+    <button class="ask-send" id="askSend" type="submit" aria-label="Send question">↑</button>
+  </form>
+
+  <div class="ask-foot">
+    <span id="askStatus" role="status"></span>
+    <a href="#files">Source notebook ↗</a>
+  </div>
+</section>
 
 <!-- Floating Active-State & Demo Quick-Jump Dock -->
 <div class="story-dock" id="storyDock" aria-label="Quick navigation and active state">
