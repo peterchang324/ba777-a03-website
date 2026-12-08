@@ -67,15 +67,14 @@
     event.preventDefault();
     const question = input.value.trim();
     if (send.disabled || !question) return;
-    const zh = /[\u3400-\u9fff]/.test(question);
     if (location.protocol === "file:") {
-      status.textContent = zh ? "請使用網站線上版提問。" : "Open the live website to ask Gemini.";
+      status.textContent = "Open the live website to ask Gemini.";
       return;
     }
     send.disabled = true;
     appendMessage("user", question);
     input.value = "";
-    status.textContent = zh ? "正在查閱 Colab 筆記本…" : "Reading the Colab notebook…";
+    status.textContent = "Reading the Colab notebook…";
 
     try {
       const response = await fetch("/api/ask", {
@@ -87,9 +86,9 @@
       const result = await response.json();
       if (!response.ok) {
         if (result.error === "not_configured") {
-          status.textContent = zh ? "網站尚未啟用 Gemini。" : "Gemini has not been configured on this site.";
+          status.textContent = "Gemini has not been configured on this site.";
         } else if (response.status === 429) {
-          status.textContent = zh ? "提問太頻繁，請稍後再試。" : "Too many requests. Try again shortly.";
+          status.textContent = "Too many requests. Try again shortly.";
         } else {
           throw new Error("Research Desk request failed");
         }
@@ -100,7 +99,7 @@
       previousExchange = { question, answer: result.answer };
       status.textContent = "";
     } catch {
-      status.textContent = zh ? "暫時無法取得回答，請再試一次。" : "Couldn't get an answer. Try again.";
+      status.textContent = "Couldn't get an answer. Try again.";
       if (!input.value) input.value = question;
     } finally {
       send.disabled = false;
