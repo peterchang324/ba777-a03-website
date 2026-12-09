@@ -60,10 +60,10 @@
   const railThemeLabel = document.getElementById("railThemeLabel");
   function applyTheme(mode) {
     document.documentElement.setAttribute("data-theme", mode);
-    themeLabel.textContent = mode === "dark" ? "Paper" : "Ink";
-    themeIcon.textContent = mode === "dark" ? "☀" : "◐";
-    if (railThemeIcon) railThemeIcon.textContent = mode === "dark" ? "☀" : "◐";
-    if (railThemeLabel) railThemeLabel.textContent = mode === "dark" ? "Paper" : "Ink";
+    themeLabel.textContent = mode === "dark" ? "Light Mode" : "Dark Mode";
+    themeIcon.textContent = mode === "dark" ? "☀" : "☾";
+    if (railThemeIcon) railThemeIcon.textContent = mode === "dark" ? "☀" : "☾";
+    if (railThemeLabel) railThemeLabel.textContent = mode === "dark" ? "Light Mode" : "Dark Mode";
     try { localStorage.setItem("a03-theme", mode); } catch (_) {}
     if (window.__A03__.onThemeChange) window.__A03__.onThemeChange(mode);
   }
