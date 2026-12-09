@@ -57,11 +57,13 @@
   const themeLabel = document.getElementById("themeLabel");
   const themeIcon = document.getElementById("themeIcon");
   const railThemeIcon = document.getElementById("railThemeIcon");
+  const railThemeLabel = document.getElementById("railThemeLabel");
   function applyTheme(mode) {
     document.documentElement.setAttribute("data-theme", mode);
     themeLabel.textContent = mode === "dark" ? "Paper" : "Ink";
     themeIcon.textContent = mode === "dark" ? "☀" : "◐";
     if (railThemeIcon) railThemeIcon.textContent = mode === "dark" ? "☀" : "◐";
+    if (railThemeLabel) railThemeLabel.textContent = mode === "dark" ? "Paper" : "Ink";
     try { localStorage.setItem("a03-theme", mode); } catch (_) {}
     if (window.__A03__.onThemeChange) window.__A03__.onThemeChange(mode);
   }

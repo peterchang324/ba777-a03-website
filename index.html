@@ -1831,17 +1831,23 @@ footer b { color: var(--ink); }
   border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 .rail-btn {
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
   height: 32px;
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 5px;
   background: rgba(255, 255, 255, 0.05);
   color: #cfd8e3;
-  font: 700 12px var(--font-mono);
+  font: 700 11px var(--font-mono);
+  letter-spacing: 0.02em;
   cursor: pointer;
   transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
+.rail-btn svg { flex: 0 0 auto; }
+#railThemeIcon { font-size: 14px; line-height: 1; }
+.rail-btn-label { line-height: 1; }
 .rail-btn:hover {
   background: rgba(255, 255, 255, 0.12);
   color: #fff;
@@ -1878,6 +1884,8 @@ footer b { color: var(--ink); }
   }
   .rail-link.active::before { left: 1px; top: 7px; bottom: 7px; }
   .rail-actions { grid-template-columns: 1fr; }
+  .rail-btn { gap: 0; }
+  .rail-btn-label { display: none; }
 }
 @media (max-width: 1359px) {
   .side-rail { display: none; }
@@ -2766,8 +2774,14 @@ select.chart-select,
     <a class="rail-link" href="#files" data-label="Files" aria-label="Files"><span class="rail-dot"></span><span class="rail-label">Files</span></a>
   </nav>
   <div class="rail-actions">
-    <button class="rail-btn" id="railCmd" type="button" aria-label="Find state" title="Find state (⌘K)">⌕</button>
-    <button class="rail-btn" id="railTheme" type="button" aria-label="Switch paper or dark theme" title="Switch theme"><span id="railThemeIcon">◐</span></button>
+    <button class="rail-btn" id="railCmd" type="button" aria-label="Find state" title="Find state (⌘K)">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+      <span class="rail-btn-label">Find</span>
+    </button>
+    <button class="rail-btn" id="railTheme" type="button" aria-label="Switch paper or dark theme" title="Switch theme">
+      <span id="railThemeIcon">◐</span>
+      <span class="rail-btn-label" id="railThemeLabel">Ink</span>
+    </button>
   </div>
 </aside>
 
@@ -2832,11 +2846,13 @@ select.chart-select,
   const themeLabel = document.getElementById("themeLabel");
   const themeIcon = document.getElementById("themeIcon");
   const railThemeIcon = document.getElementById("railThemeIcon");
+  const railThemeLabel = document.getElementById("railThemeLabel");
   function applyTheme(mode) {
     document.documentElement.setAttribute("data-theme", mode);
     themeLabel.textContent = mode === "dark" ? "Paper" : "Ink";
     themeIcon.textContent = mode === "dark" ? "☀" : "◐";
     if (railThemeIcon) railThemeIcon.textContent = mode === "dark" ? "☀" : "◐";
+    if (railThemeLabel) railThemeLabel.textContent = mode === "dark" ? "Paper" : "Ink";
     try { localStorage.setItem("a03-theme", mode); } catch (_) {}
     if (window.__A03__.onThemeChange) window.__A03__.onThemeChange(mode);
   }
