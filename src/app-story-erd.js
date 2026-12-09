@@ -10,7 +10,6 @@
   const globalSelect = document.getElementById("globalStateSelect");
   const verdictBody = document.getElementById("verdictBody");
   const verdictQuick = document.getElementById("verdictQuick");
-  const dockStateBtn = document.getElementById("dockStateBtn");
 
   globalSelect.innerHTML = DATA.map(d => `<option value="${d.s}">${d.s} (${d.c})</option>`).join("");
 
@@ -165,7 +164,6 @@
     const d = BY_NAME[name];
     globalSelect.value = name;
     verdictQuick.querySelectorAll(".vq-chip").forEach(b => b.classList.toggle("active", b.dataset.pick === name));
-    dockStateBtn.textContent = d.c;
     renderVerdict(name);
     renderPathway(name);
 
@@ -197,16 +195,6 @@
     if (card.dataset.q && A.selectQ) A.selectQ(parseInt(card.dataset.q, 10));
     const target = document.querySelector(card.dataset.target);
     if (target) target.scrollIntoView({ behavior: "smooth" });
-  });
-
-  // Floating Presentation Companion Dock
-  dockStateBtn.addEventListener("click", () => document.getElementById("story").scrollIntoView({ behavior: "smooth" }));
-  document.getElementById("storyDock").addEventListener("click", e => {
-    const b = e.target.closest(".dock-btn");
-    if (b) {
-      const t = document.querySelector(b.dataset.jump);
-      if (t) t.scrollIntoView({ behavior: "smooth" });
-    }
   });
 
   /* =====================================================================

@@ -14,9 +14,10 @@
   </div>
 </div>
 
-<!-- Sticky Editorial Masthead -->
+<div class="read-wire" id="readWire"></div>
+
+<!-- Editorial Masthead -->
 <header class="masthead">
-  <div class="read-wire" id="readWire"></div>
   <div class="wrap mast-in">
     <a class="brand" href="#overview" data-cursor="TOP">
       <span class="brand-mark">A03</span>
@@ -695,11 +696,24 @@
   </div>
 </section>
 
-<!-- Floating Active-State & Demo Quick-Jump Dock -->
-<div class="story-dock" id="storyDock" aria-label="Quick navigation and active state">
-  <button class="dock-state" id="dockStateBtn" type="button" title="Jump to Your State Verdict">MA</button>
-  <button class="dock-btn" data-jump="#atlas" type="button">Atlas</button>
-  <button class="dock-btn" data-jump="#explorer" type="button">Q1–Q7</button>
-  <button class="dock-btn" data-jump="#calculator" type="button">Sim</button>
-  <button class="dock-btn" data-jump="#method" type="button">ERD</button>
-</div>
+<!-- Right-side index: replaces the top bar after it scrolls away -->
+<aside class="side-rail" id="sideRail" aria-label="Section index">
+  <div class="rail-head">
+    <a class="rail-mark" href="#overview" aria-label="Back to top">A03</a>
+    <span>Index</span>
+  </div>
+  <nav class="rail-nav" aria-label="Section shortcuts">
+    <a class="rail-link active" href="#overview" data-label="Overview" aria-label="Overview"><span class="rail-dot"></span><span class="rail-label">Overview</span></a>
+    <a class="rail-link" href="#story" data-label="My State" aria-label="My State"><span class="rail-dot"></span><span class="rail-label">My State</span></a>
+    <a class="rail-link" href="#atlas" data-label="Atlas" aria-label="Atlas"><span class="rail-dot"></span><span class="rail-label">Atlas</span></a>
+    <a class="rail-link" href="#explorer" data-label="Q1–Q7" aria-label="Q1 to Q7"><span class="rail-dot"></span><span class="rail-label">Q1–Q7</span></a>
+    <a class="rail-link" href="#spotlight" data-label="Spotlight" aria-label="Spotlight"><span class="rail-dot"></span><span class="rail-label">Spotlight</span></a>
+    <a class="rail-link" href="#calculator" data-label="Simulator" aria-label="Simulator"><span class="rail-dot"></span><span class="rail-label">Simulator</span></a>
+    <a class="rail-link" href="#method" data-label="ERD" aria-label="ERD"><span class="rail-dot"></span><span class="rail-label">ERD</span></a>
+    <a class="rail-link" href="#files" data-label="Files" aria-label="Files"><span class="rail-dot"></span><span class="rail-label">Files</span></a>
+  </nav>
+  <div class="rail-actions">
+    <button class="rail-btn" id="railCmd" type="button" aria-label="Find state" title="Find state (⌘K)">⌕</button>
+    <button class="rail-btn" id="railTheme" type="button" aria-label="Switch paper or dark theme" title="Switch theme"><span id="railThemeIcon">◐</span></button>
+  </div>
+</aside>

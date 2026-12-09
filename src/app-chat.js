@@ -10,12 +10,11 @@
   const status = document.getElementById("askStatus");
   const notebookUrl = document.getElementById("colabNotebook").href;
   const sections = [...document.querySelectorAll("main > section[id]")];
-  const masthead = document.querySelector(".masthead");
   const history = [];
   let pendingQuestion;
 
   function currentPage() {
-    const readingLine = masthead.getBoundingClientRect().bottom + innerHeight * 0.15;
+    const readingLine = innerHeight * 0.2;
     const section = (sections.findLast(part => part.getBoundingClientRect().top <= readingLine) ?? sections[0]).id;
     const tab = document.querySelector('#qRail [aria-selected="true"]');
     const view = { state: window.__A03__.activeState };

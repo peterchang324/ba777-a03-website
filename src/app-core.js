@@ -56,10 +56,12 @@
   const themeBtn = document.getElementById("themeToggle");
   const themeLabel = document.getElementById("themeLabel");
   const themeIcon = document.getElementById("themeIcon");
+  const railThemeIcon = document.getElementById("railThemeIcon");
   function applyTheme(mode) {
     document.documentElement.setAttribute("data-theme", mode);
     themeLabel.textContent = mode === "dark" ? "Paper" : "Ink";
     themeIcon.textContent = mode === "dark" ? "☀" : "◐";
+    if (railThemeIcon) railThemeIcon.textContent = mode === "dark" ? "☀" : "◐";
     try { localStorage.setItem("a03-theme", mode); } catch (_) {}
     if (window.__A03__.onThemeChange) window.__A03__.onThemeChange(mode);
   }
@@ -69,6 +71,7 @@
     const cur = document.documentElement.getAttribute("data-theme");
     applyTheme(cur === "dark" ? "light" : "dark");
   });
+  document.getElementById("railTheme").addEventListener("click", () => themeBtn.click());
 
   /* ================= Editorial Telemetry Cursor + Tactile Specular + Magnetic ================= */
   const ring = document.getElementById("cursorRing");
@@ -168,20 +171,33 @@
 
   /* ================= Reading Wire + Scrollspy + Reveal + Count-Up ================= */
   const wire = document.getElementById("readWire");
+  const sideRail = document.getElementById("sideRail");
+  const masthead = document.querySelector(".masthead");
+  function syncSideRail() {
+    if (!sideRail || !masthead) return;
+    sideRail.classList.toggle("show", window.scrollY > masthead.offsetHeight + 28);
+  }
   window.addEventListener("scroll", () => {
     const h = document.documentElement.scrollHeight - window.innerHeight;
     const pct = h > 0 ? clamp(window.scrollY / h * 100, 0, 100) : 0;
     wire.style.width = pct.toFixed(2) + "%";
+    syncSideRail();
   }, { passive: true });
+  window.addEventListener("resize", syncSideRail);
+  syncSideRail();
 
-  const navLinks = [...document.querySelectorAll(".nav a")];
-  const navMap = Object.fromEntries(navLinks.map(a => [a.getAttribute("href").slice(1), a]));
+  const navLinks = [...document.querySelectorAll(".nav a, .rail-nav a")];
+  const navMap = {};
+  navLinks.forEach(a => {
+    const id = a.getAttribute("href").slice(1);
+    (navMap[id] ||= []).push(a);
+  });
   if ("IntersectionObserver" in window) {
     const spy = new IntersectionObserver(entries => {
       entries.forEach(en => {
         if (en.isIntersecting) {
           navLinks.forEach(a => a.classList.remove("active"));
-          if (navMap[en.target.id]) navMap[en.target.id].classList.add("active");
+          (navMap[en.target.id] || []).forEach(a => a.classList.add("active"));
         }
       });
     }, { rootMargin: "-30% 0px -60% 0px" });
@@ -939,6 +955,7 @@
   }
   document.getElementById("openCmd").addEventListener("click", openCmd);
   document.getElementById("atlasSearchBtn").addEventListener("click", openCmd);
+  document.getElementById("railCmd").addEventListener("click", openCmd);
   cmdBackdrop.addEventListener("click", e => { if (e.target === cmdBackdrop) closeCmd(); });
   cmdInput.addEventListener("input", () => renderCmdResults(cmdInput.value));
   cmdResults.addEventListener("click", e => {

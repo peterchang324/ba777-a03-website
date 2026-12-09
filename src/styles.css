@@ -183,10 +183,9 @@ h1, h2, h3, h4 { font-family: var(--font-serif); font-weight: 600; color: var(--
 .hud-tip .ht-row b { font-family: var(--font-mono); color: #fff; font-weight: 600; }
 .hud-tip .ht-foot { margin-top: 7px; padding-top: 6px; border-top: 1px dashed rgba(255,255,255,0.14); font-size: 11px; color: #9ab0c4; }
 
-/* Sticky Masthead + Reading Wire */
+/* Editorial Masthead + Reading Wire */
 .masthead {
-  position: sticky;
-  top: 0;
+  position: relative;
   z-index: 500;
   background: color-mix(in srgb, var(--paper) 88%, transparent);
   backdrop-filter: blur(14px);
@@ -194,14 +193,18 @@ h1, h2, h3, h4 { font-family: var(--font-serif); font-weight: 600; color: var(--
   border-bottom: 1px solid var(--rule);
 }
 .read-wire {
-  position: absolute;
-  bottom: -1px;
+  position: fixed;
+  top: 0;
   left: 0;
+  z-index: 920;
   height: 2px;
   width: 0%;
   background: linear-gradient(90deg, var(--vermilion), var(--ochre), var(--viridian));
   pointer-events: none;
   transition: width 0.08s linear;
+}
+@media (max-width: 1359px) {
+  .masthead { position: sticky; top: 0; }
 }
 .mast-in {
   display: flex;
@@ -579,7 +582,10 @@ h1, h2, h3, h4 { font-family: var(--font-serif); font-weight: 600; color: var(--
 section.band {
   padding: 68px 0;
   border-bottom: 1px solid var(--rule);
-  scroll-margin-top: 66px;
+  scroll-margin-top: 20px;
+}
+@media (max-width: 1359px) {
+  section.band { scroll-margin-top: 66px; }
 }
 .sec-head {
   display: flex;
