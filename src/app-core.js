@@ -55,14 +55,10 @@
   /* ================= Theme Switch (Archival Paper ↔ Pressroom Ink) ================= */
   const themeBtn = document.getElementById("themeToggle");
   const themeLabel = document.getElementById("themeLabel");
-  const themeIcon = document.getElementById("themeIcon");
-  const railThemeIcon = document.getElementById("railThemeIcon");
   const railThemeLabel = document.getElementById("railThemeLabel");
   function applyTheme(mode) {
     document.documentElement.setAttribute("data-theme", mode);
     themeLabel.textContent = mode === "dark" ? "Light Mode" : "Dark Mode";
-    themeIcon.textContent = mode === "dark" ? "☀" : "☾";
-    if (railThemeIcon) railThemeIcon.textContent = mode === "dark" ? "☀" : "☾";
     if (railThemeLabel) railThemeLabel.textContent = mode === "dark" ? "Light Mode" : "Dark Mode";
     try { localStorage.setItem("a03-theme", mode); } catch (_) {}
     if (window.__A03__.onThemeChange) window.__A03__.onThemeChange(mode);

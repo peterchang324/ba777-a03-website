@@ -535,7 +535,6 @@
   transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 .rail-btn svg { flex: 0 0 auto; }
-#railThemeIcon { font-size: 14px; line-height: 1; }
 .rail-btn-label { line-height: 1; }
 .rail-btn:hover {
   background: rgba(255, 255, 255, 0.12);
