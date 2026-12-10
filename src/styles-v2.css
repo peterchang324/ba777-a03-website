@@ -541,7 +541,31 @@
   color: #fff;
   border-color: rgba(255, 255, 255, 0.28);
 }
-@media (max-width: 1439px) {
+.rail-qr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+}
+.rail-qr img {
+  display: block;
+  width: 100%;
+  height: auto;
+  padding: 4px;
+  border-radius: 5px;
+  background: #fff;
+  box-sizing: border-box;
+}
+.rail-qr span {
+  font: 600 8px var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #7f95ae;
+  line-height: 1;
+}
+.rail-qr:hover span { color: #fff; }
+@media (max-width: 1359px) {
   .side-rail { width: 46px; padding: 8px 4px; gap: 7px; }
   .rail-head { justify-content: center; padding-bottom: 7px; }
   .rail-head > span { display: none; }
